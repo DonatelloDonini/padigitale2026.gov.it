@@ -15,14 +15,14 @@ const titilliumWeb = Titillium_Web({
 const robotoMono = Roboto_Mono({
   subsets: ["latin"],
   display: "swap",
-  preload: true,
+  preload: false,
   variable: "--font-roboto-mono",
 });
 
 const lora = Lora({
   subsets: ["latin"],
   display: "swap",
-  preload: true,
+  preload: false,
   variable: "--font-lora",
 });
 
