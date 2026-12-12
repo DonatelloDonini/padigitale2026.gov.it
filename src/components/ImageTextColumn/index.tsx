@@ -65,6 +65,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
           {image && (
             <Col className="pe-0 pe-md-3 mb-0 text-center" lg="6">
               <SRCImage
+                referrerPolicy="strict-origin-when-cross-origin"
                 data={image.responsiveImage as ResponsiveImageType}
                 sizes="(max-width: 991px) 100vw, 50vw"
               />

@@ -154,6 +154,7 @@ export function Hero({ props }: { props: HeroRecord }) {
           {image?.responsiveImage && (
             <div className={"h-100 w-100"}>
               <SRCImage
+                referrerPolicy="strict-origin-when-cross-origin"
                 data={image?.responsiveImage}
                 imgClassName={cn("hero-image")}
                 imgStyle={heroImageStyle}

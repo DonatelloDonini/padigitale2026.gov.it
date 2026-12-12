@@ -12,6 +12,7 @@ export function Immagine({ props }: { props: ImmagineRecord }) {
   return (
     <div className="w-100 my-5 text-center">
       <SRCImage
+        referrerPolicy="strict-origin-when-cross-origin"
         data={immagine.responsiveImage as ResponsiveImageType}
         sizes="100vw"
       />
