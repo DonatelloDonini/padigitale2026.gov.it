@@ -6,7 +6,7 @@
       "name": "next-starter-designkit",
       "dependencies": {
         "@datocms/cda-client": "0.3.2",
-        "@datocms/cma-client": "6.8.0",
+        "@datocms/cma-client": "6.11.0",
         "@google-recaptcha/react": "2.5.3",
         "@marsidev/react-turnstile": "1.7.0",
         "@socialgouv/matomo-next": "1.14.2",
@@ -142,7 +142,7 @@
 
     "@datocms/cda-client": ["@datocms/cda-client@0.3.2", "", { "dependencies": { "@0no-co/graphql.web": "^1.0.11" } }, "sha512-4lxe00OsUyc9sq9kBhT4RTFwTZoRnlPChIrYRwv1aR+Sd3UhPfKPaxknM9uRi8ntqwPAb5A28zaF8z7ahASBVg=="],
 
-    "@datocms/cma-client": ["@datocms/cma-client@6.8.0", "", { "dependencies": { "@datocms/rest-client-utils": "^6.1.0", "datocms-structured-text-utils": "^6.0.1", "uuid": "^11.1.1" } }, "sha512-TkcaVOvR2LBXaWUR4hPsKOK64/ZoQ5r/igcCWE+e3fp+ndsbxMM8E8BlDE03rRiY/jYok4vWOFouWt4CqncaNQ=="],
+    "@datocms/cma-client": ["@datocms/cma-client@6.11.0", "", { "dependencies": { "@datocms/rest-client-utils": "^6.1.0", "datocms-structured-text-utils": "^6.0.1", "uuid": "^11.1.1" } }, "sha512-PSKfOP8s/mZzFwNkIXSV2ZGdpk0GZsj5gLqmpri0VW//fA3QZCgrE+CjG1gwSiYIlpJdYEqgI5HH83qYLT4uyg=="],
 
     "@datocms/content-link": ["@datocms/content-link@0.3.24", "", {}, "sha512-EtRNHMJgIv0MhWwjsyuVBpwhvRoJY4oHVPf4mWCTm/zzVRHLlDRnOhtPno2LnK5/7q/ZViYadNmBcVYTVtbZWQ=="],
 
