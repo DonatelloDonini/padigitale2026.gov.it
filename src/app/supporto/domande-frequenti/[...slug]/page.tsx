@@ -35,17 +35,18 @@ export async function generateMetadata({
     const exceptionSlug = `domande-frequenti/${fullSlug}`;
     const pageData = await getSupportoData(exceptionSlug);
 
-    if (pageData) {
-      const seo = pageData.page.seo;
+    const seo = pageData?.page?.seo;
+    if (seo) {
       return toNextMetadata(seo as SeoOrFaviconTag[]);
     }
   } else {
     const pageData = await faq(fullSlugForCheck);
 
-    const seo = pageData.faq?.seo;
-    const nextSeo = toNextMetadata(seo as SeoOrFaviconTag[]);
-
-    return nextSeo;
+    // Missing FAQ (unpublished/deleted): fall through to the not-found metadata
+    const seo = pageData?.faq?.seo;
+    if (seo) {
+      return toNextMetadata(seo as SeoOrFaviconTag[]);
+    }
   }
 
   return {
