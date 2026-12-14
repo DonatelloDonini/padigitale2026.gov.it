@@ -97,7 +97,7 @@ export function FormValutazione({ id }: { id: string }) {
             <CardBody className="p-4 p-md-5">
               {status === "success" ? (
                 <div className="alert alert-success mb-0" role="alert">
-                  <h4 className="alert-heading">Feedback inviato!</h4>
+                  <h2 className="alert-heading h4">Feedback inviato!</h2>
                   <p>{message}</p>
                   <hr />
                   <Button color="primary" onClick={resetForm}>

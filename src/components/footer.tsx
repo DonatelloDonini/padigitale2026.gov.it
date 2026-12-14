@@ -37,9 +37,9 @@ export default function Footer({ props }: { props: FooterQuery }) {
             <Row className="clearfix">
               <Col sm={12} className="px-0">
                 <div className="px-3 py-2 py-lg-4 d-lg-flex align-items-center gap-4">
-                  <h4 className="h4 mb-0 text-secondary">
+                  <h2 className="h4 mb-0 text-secondary">
                     Con il contributo di
-                  </h4>
+                  </h2>
                   <div className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2 me-4">
                     <Link
                       prefetch={false}
@@ -212,7 +212,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
       </div>
       <div className="it-footer-small-prints clearfix">
         <div className="container">
-          <h3 className="visually-hidden">Sezione Link Utili</h3>
+          <h2 className="visually-hidden">Sezione Link Utili</h2>
           <ul className="it-footer-small-prints-list list-inline px-0 mb-0 d-flex flex-column flex-md-row">
             {linkUtili.map((link) => (
               <li key={link.id} className="list-inline-item">
