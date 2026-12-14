@@ -57,9 +57,9 @@ function AnnullaIscrizioneContent() {
         <div className="row justify-content-center">
           <div className="col-md-8">
             <div className="alert alert-warning" role="alert">
-              <h4 className="alert-heading">
+              <h1 className="alert-heading h4">
                 Annullare l&apos;iscrizione agli aggiornamenti?
-              </h4>
+              </h1>
               <p>
                 Annullando l&apos;iscrizione non riceverai ulteriori
                 comunicazioni o aggiornamenti da PA Digitale 2026.
@@ -108,9 +108,9 @@ function AnnullaIscrizioneContent() {
         <div className="col-md-8">
           {status === "success" ? (
             <div className="alert alert-success" role="alert">
-              <h4 className="alert-heading">
+              <h1 className="alert-heading h4">
                 Iscrizione aggiornamenti annullata
-              </h4>
+              </h1>
               <p>{message}</p>
               <hr />
               <p className="mb-0">
@@ -124,7 +124,9 @@ function AnnullaIscrizioneContent() {
             </div>
           ) : (
             <div className="alert alert-danger" role="alert">
-              <h4 className="alert-heading">Errore durante la disiscrizione</h4>
+              <h1 className="alert-heading h4">
+                Errore durante la disiscrizione
+              </h1>
               <p>{message}</p>
               <hr />
               <p className="mb-0">

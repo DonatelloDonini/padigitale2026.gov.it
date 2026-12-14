@@ -240,7 +240,9 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
         <div className="row">
           <div className="col-12 col-md-10">
             <div className="alert alert-success" role="alert">
-              <h4 className="alert-heading">Richiesta di assistenza inviata</h4>
+              <h3 className="alert-heading h4">
+                Richiesta di assistenza inviata
+              </h3>
               <p>{message}</p>
               <hr />
               <Button color="primary" onClick={resetForm}>

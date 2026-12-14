@@ -67,7 +67,7 @@ function ConfermaContent() {
         <div className="col-md-8">
           {status === "success" ? (
             <div className="alert alert-success" role="alert">
-              <h4 className="alert-heading">Indirizzo confermato</h4>
+              <h1 className="alert-heading h4">Indirizzo confermato</h1>
               <p>{message}</p>
               <hr />
               <p className="mb-0">Grazie per esserti iscritto!</p>
@@ -79,7 +79,7 @@ function ConfermaContent() {
             </div>
           ) : (
             <div className="alert alert-danger" role="alert">
-              <h4 className="alert-heading">Errore durante la conferma</h4>
+              <h1 className="alert-heading h4">Errore durante la conferma</h1>
               <p>{message}</p>
               <hr />
               <p className="mb-0">

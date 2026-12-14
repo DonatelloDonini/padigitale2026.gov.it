@@ -334,8 +334,15 @@ export function CardsGrid({
     }
   }
 
-  const cardTitleTag: ElementType = (singleCardsTitleTag ||
-    "h4") as ElementType;
+  // Card titles must not skip heading levels: h3 below the section h2,
+  // h2 when the grid has no title. A non-heading tag set in the CMS is kept.
+  const cardTitleTag: ElementType = (
+    singleCardsTitleTag && !/^h[1-6]$/.test(singleCardsTitleTag)
+      ? singleCardsTitleTag
+      : title
+        ? "h3"
+        : "h2"
+  ) as ElementType;
   // const SectionTitleTag:ElementType = (titleHtmlTag || "h2") as ElementType;
 
   let colClasses = "";
@@ -402,7 +409,7 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <section className={"row"} aria-label="Lista avvisi">
+                <div className={"row"}>
                   {announcements.map((announcement) => {
                     return (
                       <div
@@ -431,17 +438,14 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </section>
+                </div>
               );
             })()) ||
             (__typename === "CardsGridAnnouncementRecord" &&
               fetchedAnnouncements !== null &&
               announcements &&
               announcements.length === 0 && (
-                <Row
-                  role="region"
-                  aria-label="Non ci sono avvisi aperti al momento"
-                >
+                <Row>
                   <Col
                     className={cn({ "text-center": alignment === "center" })}
                   >
@@ -469,10 +473,7 @@ export function CardsGrid({
             (__typename === "CardsGridAnnouncementRecord" &&
               fetchedAnnouncements !== null &&
               allAnnouncementsClosed && (
-                <Row
-                  role="region"
-                  aria-label="Non ci sono avvisi aperti al momento"
-                >
+                <Row>
                   <Col
                     className={cn({ "text-center": alignment === "center" })}
                   >
@@ -504,7 +505,7 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <section className={"row"} aria-label="Lista risorse">
+                <div className={"row"}>
                   {resources.map((resource) => {
                     return (
                       <div
@@ -518,7 +519,7 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </section>
+                </div>
               );
             })()) ||
             ""}
@@ -584,7 +585,7 @@ export function CardsGrid({
 
               return (
                 <>
-                  <section aria-label="Lista notizie" aria-live="polite">
+                  <div aria-live="polite">
                     <ul
                       className={
                         "row h-100 list-unstyled list-inherit-type mb-0"
@@ -618,7 +619,7 @@ export function CardsGrid({
                         );
                       })}
                     </ul>
-                  </section>
+                  </div>
 
                   {news.length > itemsPerPage && (
                     <Col
@@ -720,7 +721,7 @@ export function CardsGrid({
               }
 
               return (
-                <section className={"row h-100"} aria-label="Lista contenuti">
+                <div className={"row h-100"}>
                   {cards.map((card, idx) => {
                     if (card.__typename === "CardGenericRecord") {
                       return (
@@ -784,7 +785,7 @@ export function CardsGrid({
                     }
                     return null;
                   })}
-                </section>
+                </div>
               );
             })()) ||
             ""}
@@ -802,7 +803,7 @@ export function CardsGrid({
               }
 
               return (
-                <section className={"row h-100"} aria-label="Lista linee guida">
+                <div className={"row h-100"}>
                   {guidelines.map((card) => {
                     const props = {
                       __typename: "CardAttachmentRecord" as const,
@@ -827,7 +828,7 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </section>
+                </div>
               );
             })()) ||
             ""}

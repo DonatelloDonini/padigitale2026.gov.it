@@ -23,12 +23,7 @@ export default function CenterHeader({
   const subtitle = header?.subtitle || "";
 
   return (
-    <Header
-      theme={theme || ""}
-      type="center"
-      role="banner"
-      aria-label="Header centrale del sito"
-    >
+    <Header theme={theme || ""} type="center">
       <HeaderContent className={"px-0"}>
         <Link
           prefetch={false}

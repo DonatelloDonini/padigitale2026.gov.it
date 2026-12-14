@@ -166,7 +166,7 @@ export function FormTo({ props }: { props: FormToRecord }) {
         <div className="row">
           <div className="col-12 col-md-10">
             <div className="alert alert-success" role="alert">
-              <h4 className="alert-heading">Messaggio inviato!</h4>
+              <h3 className="alert-heading h4">Messaggio inviato!</h3>
               <p>{message}</p>
               <hr />
               <Button color="primary" onClick={resetForm}>

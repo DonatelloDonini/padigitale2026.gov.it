@@ -174,7 +174,7 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
         <div className={cn("", { "py-4": title || subtitle })}>
           {titleBig
             ? title && <h2 className={"col-12 mb-3 h2"}>{title}</h2>
-            : title && <h3 className={"col-12 mb-3 h3"}>{title}</h3>}
+            : title && <h2 className={"col-12 mb-3 h3"}>{title}</h2>}
           {subtitle && <p className={"col-12"}>{subtitle}</p>}
 
           {chartData?.data && chartData.data.length > 0 && (

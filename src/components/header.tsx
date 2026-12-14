@@ -13,7 +13,7 @@ export default function Header({ props }: { props: HeaderQuery }) {
           <span>Vai al contenuto principale</span>
         </SkiplinkItem>
       </div>
-      <Headers>
+      <Headers role="banner">
         <SlimHeader theme="light" />
         <div className="it-nav-wrapper">
           <CenterHeader theme="light" props={props} />

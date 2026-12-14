@@ -187,7 +187,7 @@ export function NavScroll({
         </button>
         <div className="menu-wrapper">
           <div className="link-list-wrapper">
-            {title && <h3>{title}</h3>}
+            {title && <h2 className="h3 navscroll-title">{title}</h2>}
             <div className="progress" aria-hidden={true} role={"presentation"}>
               <div
                 className="progress-bar it-navscroll-progressbar"

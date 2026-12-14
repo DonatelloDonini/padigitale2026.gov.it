@@ -10,6 +10,8 @@ export const AXE_TAGS = [
   "wcag21a",
   "wcag21aa",
   "wcag22aa",
+  // Non-WCAG rules also checked by Lighthouse (e.g. heading-order).
+  "best-practice",
 ];
 
 // Third-party containers/iframes excluded from the analysis.

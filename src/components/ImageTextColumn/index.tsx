@@ -26,7 +26,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
           <Col className="pe-0 pe-md-3 mb-5 mb-lg-0" lg="6">
             <Row>
               <Col md="6">
-                <h4>Accesso semplificato alle opportunità</h4>
+                <h3 className="h4">Accesso semplificato alle opportunità</h3>
                 <p>
                   Tutti gli avvisi di finanziamento vengono pubblicati sul sito
                   di PA digitale 2026 e via newsletter. Grazie a un processo
@@ -35,7 +35,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
                 </p>
               </Col>
               <Col md="6">
-                <h4>Monitoraggio di progetti e obiettivi</h4>
+                <h3 className="h4">Monitoraggio di progetti e obiettivi</h3>
                 <p>
                   La piattaforma effettua automaticamente i controlli di
                   ammissibilità, riducendo i tempi di risposta e la
@@ -45,7 +45,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
             </Row>
             <Row>
               <Col md="6">
-                <h4>Gestione di candidature e finanziamenti</h4>
+                <h3 className="h4">Gestione di candidature e finanziamenti</h3>
                 <p>
                   La piattaforma raccoglie e monitora i dati sull’avanzamento e
                   il completamento dei progetti, condividendole con le PA e
@@ -53,7 +53,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
                 </p>
               </Col>
               <Col md="6">
-                <h4>Assistenza dedicata</h4>
+                <h3 className="h4">Assistenza dedicata</h3>
                 <p>
                   Risorse online e team dedicati offrono supporto e consulenza
                   alle PA in tutte le fasi di un progetto, dalla candidatura

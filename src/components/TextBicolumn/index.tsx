@@ -19,7 +19,7 @@ export function TextBicolumn({ props }: { props: TextBicolumnRecord }) {
         </Row>
         <Row>
           <Col className="pe-0 pe-md-3 mb-md-3" md="6">
-            <h4>Finanziamenti pertinenti</h4>
+            <h3 className="h4">Finanziamenti pertinenti</h3>
             <p>
               Grazie a un profilo dedicato, le PA possono trovare gli avvisi di
               finanziamento rivolti alla propria tipologia di amministrazione,
@@ -27,7 +27,7 @@ export function TextBicolumn({ props }: { props: TextBicolumnRecord }) {
             </p>
           </Col>
           <Col className="pe-0 pe-md-3 mb-md-3" md="6">
-            <h4>Risorse progettuali a disposizione</h4>
+            <h3 className="h4">Risorse progettuali a disposizione</h3>
             <p>
               Sul sito di PA digitale 2026, sono disponibili guide,
               presentazioni e registrazioni di webinar per aiutare le PA a
@@ -38,7 +38,7 @@ export function TextBicolumn({ props }: { props: TextBicolumnRecord }) {
         </Row>
         <Row>
           <Col className="pe-0 pe-md-3 mb-md-3" md="6">
-            <h4>Tutto in un unico posto</h4>
+            <h3 className="h4">Tutto in un unico posto</h3>
             <p>
               Tramite area riservata, le PA possono facilmente gestire le
               singole iniziative finanziate, produrre i dati relativi
@@ -47,7 +47,7 @@ export function TextBicolumn({ props }: { props: TextBicolumnRecord }) {
             </p>
           </Col>
           <Col className="pe-0 pe-md-3 mb-md-3" md="6">
-            <h4>Contatto diretto con il supporto</h4>
+            <h3 className="h4">Contatto diretto con il supporto</h3>
             <p>
               Oltre al team help desk per supporto su specifiche candidature,
               ogni PA ha un referente diretto sul territorio a cui chiedere

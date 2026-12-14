@@ -99,6 +99,26 @@ $utilities: (
   }
 }
 
+// NavScroll title is an h2 (heading order): mirror bootstrap-italia's
+// `.navbar.it-navscroll-wrapper h3` styles.
+.navbar.it-navscroll-wrapper .navscroll-title {
+  color: $color-text-base;
+  font-weight: $sidebar-heading-font-weight;
+  font-size: $sidebar-heading-text-size;
+  letter-spacing: $sidebar-heading-letter-spacing;
+  text-transform: uppercase;
+  margin-top: $sidebar-heading-margin-top;
+  margin-bottom: $sidebar-heading-bottom-margin;
+  padding-left: $v-gap * 3;
+  padding-right: $v-gap * 3;
+}
+
+// Alert headings rendered as h1 (standalone pages): undo the h1-only
+// letter-spacing that the `.h4` visual class does not reset.
+.alert h1.alert-heading {
+  letter-spacing: normal;
+}
+
 .it-grid-list-wrapper .grid-row {
   margin-left: -8px;
   margin-right: -8px;

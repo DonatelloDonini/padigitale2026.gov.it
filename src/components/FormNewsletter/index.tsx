@@ -112,7 +112,7 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
         <div className="row">
           <div className="col-12 col-md-10">
             <div className="alert alert-success" role="alert">
-              <h4 className="alert-heading">Iscrizione completata!</h4>
+              <h2 className="alert-heading h4">Iscrizione completata!</h2>
               <p>{message}</p>
               <hr />
               <Button color="primary" onClick={resetForm}>

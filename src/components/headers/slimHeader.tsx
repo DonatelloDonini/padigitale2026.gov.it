@@ -16,13 +16,7 @@ import Link from "next/link";
 
 export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
   return (
-    <Header
-      theme={theme || ""}
-      type="slim"
-      className={"px-md-4"}
-      role="banner"
-      aria-label="Header principale del sito"
-    >
+    <Header theme={theme || ""} type="slim" className={"px-md-4"}>
       <HeaderContent className={"px-0"}>
         <HeaderBrand responsive href="/" className={"fw-semibold"}>
           Dipartimento per la trasformazione digitale
