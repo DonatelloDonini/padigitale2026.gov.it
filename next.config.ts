@@ -2,6 +2,9 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Publish browser source maps for production debugging and Lighthouse insights.
+  productionBrowserSourceMaps: true,
+
   sassOptions: {
     // Resolve the Splide source styles used by Bootstrap Italia’s carousel.
     loadPaths: [fileURLToPath(new URL("./node_modules/", import.meta.url))],
