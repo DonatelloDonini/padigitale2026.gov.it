@@ -81,6 +81,18 @@ export async function indexEntity(
   algoliaDocument.title = entity_content?.title || "";
   algoliaDocument.slug = entity_content?.slug || "";
 
+  // News with an external link have no internal page: index the external URL
+  if (
+    content_type === "news" &&
+    entity_content &&
+    "externalLink" in entity_content &&
+    entity_content.externalLink
+  ) {
+    algoliaDocument.slug = "";
+    algoliaDocument.url = entity_content.externalLink;
+    algoliaDocument.target = "_blank";
+  }
+
   // Loop che scorre tutti i componenti e ne estrae solo le parti da indicizzare
   entity_content?.body.forEach((el) => {
     switch (el.__typename) {

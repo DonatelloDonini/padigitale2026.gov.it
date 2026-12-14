@@ -423,7 +423,8 @@ async function fetchAllSitemapRecords(): Promise<SitemapRecord[]> {
   ]);
   return [
     ...pages.allPages,
-    ...news.allNews,
+    // News with an external link redirect away: keep them out of the sitemap
+    ...news.allNews.filter((n) => !n.externalLink),
     ...supportos.allSupportos,
     ...faqs.allFaqs,
     ...resources.allResources,

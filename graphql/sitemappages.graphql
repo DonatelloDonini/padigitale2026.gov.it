@@ -8,6 +8,7 @@ query SitemapPages {
 query SitemapNews {
   allNews(first: 5000) {
     slug
+    externalLink
     _updatedAt
   }
 }

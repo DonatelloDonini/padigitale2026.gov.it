@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 import { generateNewsStaticParams, getNewsData } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
@@ -46,6 +46,10 @@ export default async function NewsPage({
   if (!pageData) return notFound();
 
   const { page } = pageData;
+
+  // News pointing to an external page have no body: redirect (temporary,
+  // editors may later add content and remove the link)
+  if (page.externalLink) redirect(page.externalLink);
 
   return <ModularContent content={{ page }} pageContentType="news" />;
 }

@@ -12,6 +12,8 @@ export type AlgoliaDocument = {
   title?: string;
   content_type?: ContentType;
   slug?: string;
+  url?: string;
+  target?: string;
   content?: string[];
 };
 

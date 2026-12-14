@@ -159,27 +159,31 @@ export async function generateSupportoStaticParams() {
 export async function generateNewsStaticParams() {
   const news = (await getAllNewsWithOption(false)) as AllNewsQuery;
 
-  return news.allNews.filter(hasSlug).map((news) => {
-    let cleanSlug: string;
+  // News with an external link redirect away: no need to prerender them
+  return news.allNews
+    .filter(hasSlug)
+    .filter((news) => !news.externalLink)
+    .map((news) => {
+      let cleanSlug: string;
 
-    if (news.slug.startsWith("notizie/")) {
-      // Se il slug già inizia con "notizie/", rimuovi il prefisso
-      cleanSlug = news.slug.replace("notizie/", "");
-    } else {
-      // Altrimenti usa il slug così com'è
-      cleanSlug = news.slug;
-    }
+      if (news.slug.startsWith("notizie/")) {
+        // Se il slug già inizia con "notizie/", rimuovi il prefisso
+        cleanSlug = news.slug.replace("notizie/", "");
+      } else {
+        // Altrimenti usa il slug così com'è
+        cleanSlug = news.slug;
+      }
 
-    // Se il cleanSlug contiene ancora "/", prendi solo l'ultima parte
-    if (cleanSlug.includes("/")) {
-      cleanSlug = cleanSlug.split("/").pop() || cleanSlug;
-    }
+      // Se il cleanSlug contiene ancora "/", prendi solo l'ultima parte
+      if (cleanSlug.includes("/")) {
+        cleanSlug = cleanSlug.split("/").pop() || cleanSlug;
+      }
 
-    return {
-      slug: [cleanSlug],
-      customUpdateDate: news.customUpdateDate,
-    };
-  });
+      return {
+        slug: [cleanSlug],
+        customUpdateDate: news.customUpdateDate,
+      };
+    });
 }
 
 // Funzione per generare parametri statici specifici per le risorse

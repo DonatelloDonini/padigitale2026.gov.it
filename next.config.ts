@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      {
+        source: "/avvisi",
+        destination:
+          "https://areariservata.padigitale2026.gov.it/Pa_digitale2026_avvisi",
+        permanent: true,
+      },
       { source: "/iniziativa", destination: "/progetto", permanent: true },
       {
         source: "/iniziativa/presentazione-progetti/",

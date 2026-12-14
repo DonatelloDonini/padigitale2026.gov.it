@@ -6,7 +6,6 @@ const FIXED_PATHS = [
   "/",
   "/progetto",
   "/misure",
-  "/avvisi",
   "/enti",
   "/enti/comuni",
   "/novita",

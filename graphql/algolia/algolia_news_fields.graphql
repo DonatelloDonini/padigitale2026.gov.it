@@ -3,6 +3,7 @@ fragment NewsFields on NewsRecord {
   id
   title
   slug
+  externalLink
   seo {
     noIndex
   }

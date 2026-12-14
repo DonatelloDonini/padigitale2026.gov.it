@@ -453,7 +453,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                             hit.content_type,
                           )}`
                         : ""
-                    }`}
+                    }${hit.target === "_blank" ? ", si apre in una nuova scheda" : ""}`}
                   >
                     <div>
                       <h3
