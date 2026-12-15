@@ -27,12 +27,7 @@ function hasSlug<T extends { slug?: string | null }>(
 }
 
 export type PageContentType =
-  | "page"
-  | "faq"
-  | "news"
-  | "resource"
-  | "supporto"
-  | "dati";
+  "page" | "faq" | "news" | "resource" | "supporto" | "dati";
 
 // Helper per le pagine normali
 export async function getPageData(slug: string) {

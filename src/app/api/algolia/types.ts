@@ -1,11 +1,5 @@
 export type ContentType =
-  | "page"
-  | "update"
-  | "resource"
-  | "news"
-  | "supporto"
-  | "faq"
-  | "dati";
+  "page" | "update" | "resource" | "news" | "supporto" | "faq" | "dati";
 
 export type AlgoliaDocument = {
   id?: string;

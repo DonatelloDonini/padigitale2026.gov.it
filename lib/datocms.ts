@@ -1338,12 +1338,7 @@ export async function getAlgoliaFaq(id: string) {
 }
 
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 /**
  * Sends a log message to Better Stack with metadata and caller information

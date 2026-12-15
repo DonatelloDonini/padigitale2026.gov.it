@@ -3,12 +3,7 @@
 import { createContext, useContext } from "react";
 
 export type PageContentType =
-  | "page"
-  | "faq"
-  | "news"
-  | "resource"
-  | "supporto"
-  | "dati";
+  "page" | "faq" | "news" | "resource" | "supporto" | "dati";
 
 const PageContentTypeContext = createContext<PageContentType>("page");
 
