@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       {
         source: "/avvisi",
         destination:
+          process.env.AVVISI_URL ||
           "https://areariservata.padigitale2026.gov.it/Pa_digitale2026_avvisi",
         permanent: true,
       },
