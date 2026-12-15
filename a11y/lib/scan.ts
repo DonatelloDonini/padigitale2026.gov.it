@@ -12,6 +12,9 @@ export const AXE_TAGS = [
   "wcag22aa",
   // Non-WCAG rules also checked by Lighthouse (e.g. heading-order).
   "best-practice",
+  // Rules still in development in axe-core, disabled by default (e.g.
+  // p-as-heading, td-has-header, css-orientation-lock).
+  "experimental",
 ];
 
 // Third-party containers/iframes excluded from the analysis.
