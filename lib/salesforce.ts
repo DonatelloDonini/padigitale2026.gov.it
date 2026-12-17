@@ -1,4 +1,4 @@
-import { createClient } from "redis";
+import { unstable_cache } from "next/cache";
 import { connectToSalesforce, getSalesforceConfig } from "./salesforce-auth";
 import type { PAdigitale2026 } from "./salesforce-schema";
 
@@ -36,161 +36,90 @@ function toAvviso(record: FundingProgram, misura?: string | null) {
 
 export type Avviso = ReturnType<typeof toAvviso>;
 
+/** Cache tag of the avvisi list; revalidate it when avvisi change. */
+export const AVVISI_CACHE_TAG = "avvisi";
+
+/** Seconds after which the cached avvisi list is refreshed in background. */
+const AVVISI_CACHE_REVALIDATE = 3600;
+
 /**
- * Recupera tutti gli avvisi in una lista di oggetti JSON.
- * @param n Il numero di avvisi da recuperare. Se 0, recupera tutti.
- * @param sort Specifica se ricevere i risultati ordinati per data ASC o DESC.
- * @param beneficiari Se specificato, filtra gli avvisi per i beneficiari indicati.
- * @param useCache Se true, utilizza la cache Redis (default: true).
- * @param cacheTTL Time to live della cache in secondi (default: 3600 = 1 ora).
- * @returns Tutti gli avvisi in formato JSON.
+ * Fetches all avvisi from Salesforce, with the name of their parent misura.
+ * Throws on failure, so errors are never cached.
+ */
+async function fetchAllAvvisi(): Promise<Avviso[]> {
+  const conn = await connectToSalesforce();
+
+  const records = await conn
+    .sobject("outfunds__Funding_Program__c")
+    .find<FundingProgram>({})
+    .autoFetch(true);
+
+  const misure = records.filter(
+    (r) => r.outfunds__Parent_Funding_Program__c === null,
+  );
+
+  return records
+    .filter((r) => r.outfunds__Parent_Funding_Program__c !== null)
+    .map((r) =>
+      toAvviso(
+        r,
+        misure.find(({ Id }) => r.outfunds__Parent_Funding_Program__c === Id)
+          ?.Name,
+      ),
+    );
+}
+
+/**
+ * Returns all avvisi from the Next.js data cache, falling back to Salesforce.
+ *
+ * The whole list is cached once and filtered in memory by the callers. The
+ * cache key includes the Salesforce org host because environments connected
+ * to different orgs (e.g. production and a sandbox) may share the cache.
+ */
+function getCachedAvvisi(): Promise<Avviso[]> {
+  const orgHost = new URL(getSalesforceConfig().loginUrl).host;
+  return unstable_cache(fetchAllAvvisi, ["avvisi", orgHost], {
+    tags: [AVVISI_CACHE_TAG],
+    revalidate: AVVISI_CACHE_REVALIDATE,
+  })();
+}
+
+/**
+ * Retrieves the avvisi, sorted by end date.
+ * @param n Maximum number of avvisi to return. If 0, returns all of them.
+ * @param sort Sort order by end date, ASC or DESC.
+ * @param beneficiari If set, keeps only avvisi for these beneficiaries.
+ * @param useCache If false, reads straight from Salesforce (default: true).
+ * @returns The avvisi, or an empty array on error.
  */
 export async function getAvvisi(
   n: number = 0,
   sort: Sort = "DESC",
   beneficiari?: string[],
   useCache: boolean = true,
-  cacheTTL: number = 3600,
 ): Promise<Avviso[]> {
-  let redis: ReturnType<typeof createClient> | null = null;
-
   try {
-    const salesforceConfig = getSalesforceConfig();
+    let avvisi = useCache ? await getCachedAvvisi() : await fetchAllAvvisi();
 
-    if (useCache) {
-      try {
-        redis = createClient({ url: process.env.REDIS_URL });
-        await redis.connect();
-      } catch (error) {
-        console.warn(
-          "Redis connection failed, proceeding without cache:",
-          error,
-        );
-        useCache = false;
-      }
-    }
-
-    // Genera una chiave di cache basata sui parametri
-    const cacheKey = `avvisi:${n}:${sort}:${beneficiari?.join(",") || "all"}`;
-
-    // Prova a recuperare dalla cache
-    if (useCache && redis) {
-      try {
-        const cachedData = await redis.get(cacheKey);
-        if (cachedData) {
-          console.log("Cache hit for key:", cacheKey);
-          return JSON.parse(cachedData) as Avviso[];
-        }
-      } catch (cacheError) {
-        console.warn("Cache read error:", cacheError);
-      }
-    }
-
-    console.log("Cache miss, fetching from Salesforce...");
-
-    const conn = await connectToSalesforce(salesforceConfig);
-
-    const records = await conn
-      .sobject("outfunds__Funding_Program__c")
-      .find<FundingProgram>({})
-      .autoFetch(true);
-
-    const misure = records.filter(
-      (r) => r.outfunds__Parent_Funding_Program__c === null,
-    );
-
-    let avvisi = records
-      .filter((r) => r.outfunds__Parent_Funding_Program__c !== null)
-      .map((r) =>
-        toAvviso(
-          r,
-          misure.find(({ Id }) => r.outfunds__Parent_Funding_Program__c === Id)
-            ?.Name,
-        ),
-      );
-
-    // Filtra per beneficiari se specificati
     if (beneficiari && beneficiari.length > 0) {
+      const wanted = beneficiari.map((b) => b.trim().toLowerCase());
       avvisi = avvisi.filter((avviso) =>
         avviso.beneficiari?.some((b) =>
-          beneficiari.some(
-            (beneficiario) =>
-              b.trim().toLowerCase() === beneficiario.trim().toLowerCase(),
-          ),
+          wanted.includes(b.trim().toLowerCase()),
         ),
       );
     }
 
-    // Ordina gli avvisi per data (endDate)
-    const sortedAvvisi = avvisi.sort((a, b) => {
+    // Sort a copy: the cached array must not be mutated.
+    const sorted = [...avvisi].sort((a, b) => {
       const dateA = new Date(a.endDate || "").getTime();
       const dateB = new Date(b.endDate || "").getTime();
-
-      // Se sort è ASC, ordina in modo crescente, altrimenti in modo decrescente
       return sort === "ASC" ? dateA - dateB : dateB - dateA;
     });
 
-    // Limita il numero di risultati a n
-    const result = n > 0 ? sortedAvvisi.slice(0, n) : sortedAvvisi;
-
-    // Salva nella cache
-    if (useCache && redis) {
-      try {
-        await redis.set(cacheKey, JSON.stringify(result), { EX: cacheTTL });
-        console.log("Data cached with key:", cacheKey, "TTL:", cacheTTL);
-      } catch (cacheError) {
-        console.warn("Cache write error:", cacheError);
-      }
-    }
-
-    return result;
+    return n > 0 ? sorted.slice(0, n) : sorted;
   } catch (error) {
     console.error(error);
-    // Restituisci un array vuoto in caso di errore
     return [];
-  } finally {
-    // Chiudi la connessione Redis se aperta
-    if (redis) {
-      try {
-        await redis.quit();
-      } catch (error) {
-        console.warn("Error closing Redis connection:", error);
-      }
-    }
-  }
-}
-
-/**
- * Invalida la cache per tutti gli avvisi o per una chiave specifica
- * @param specificKey Chiave specifica da invalidare (opzionale)
- */
-export async function invalidateAvvisiCache(specificKey?: string) {
-  let redis: ReturnType<typeof createClient> | null = null;
-  try {
-    redis = createClient({ url: process.env.REDIS_URL });
-    await redis.connect();
-
-    if (specificKey) {
-      // Invalida una chiave specifica
-      await redis.del(specificKey);
-      console.log("Cache invalidated for key:", specificKey);
-    } else {
-      // Invalida tutte le chiavi che iniziano con "avvisi:"
-      const keys = await redis.keys("avvisi:*");
-      if (keys.length > 0) {
-        await redis.del(keys);
-        console.log("All avvisi cache invalidated. Keys removed:", keys.length);
-      }
-    }
-  } catch (error) {
-    console.error("Error invalidating cache:", error);
-  } finally {
-    if (redis) {
-      try {
-        await redis.quit();
-      } catch (error) {
-        console.warn("Error closing Redis connection:", error);
-      }
-    }
   }
 }

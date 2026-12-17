@@ -3,12 +3,13 @@ import { getAvvisi } from "@/lib/salesforce";
 
 export const runtime = "nodejs";
 
-// Bounds for the public query parameters, to keep the Redis cache key space small.
+// Bounds for the public query parameters, to keep the CDN cache key space small.
 const MAX_LIMIT = 100;
 const MAX_BENEFICIARI = 20;
 const MAX_BENEFICIARIO_LENGTH = 200;
 
-// Avvisi are cached in Redis for one hour; a short CDN cache absorbs bursts.
+// Avvisi are in the Next.js data cache for one hour; a short CDN cache
+// absorbs bursts.
 const CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=600";
 
 /**

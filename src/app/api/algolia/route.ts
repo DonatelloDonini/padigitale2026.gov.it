@@ -1,5 +1,7 @@
 import type { Algoliasearch } from "algoliasearch";
 import { algoliasearch } from "algoliasearch";
+import { revalidateTag } from "next/cache";
+import { AVVISI_CACHE_TAG } from "@/lib/salesforce";
 import { indexAvvisi, indexEntity, removeEntity } from "./functions_entity";
 import type { ContentType, WebhookPayload } from "./types";
 
@@ -38,6 +40,8 @@ export async function POST(request: Request) {
 
     switch (data.event_type) {
       case "avvisi":
+        // Avvisi changed: refresh the cached list read by the site too.
+        revalidateTag(AVVISI_CACHE_TAG, "max");
         return Response.json(await indexAvvisi(algoliaClient));
       case "publish":
         return Response.json(

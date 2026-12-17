@@ -184,7 +184,8 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
     throw Error("process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME must be defined.");
   }
 
-  const avvisi = await getAvvisi();
+  // Read straight from Salesforce: the index must not lag behind the cache.
+  const avvisi = await getAvvisi(0, "DESC", undefined, false);
 
   algoliaClient.batch({
     indexName: process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME,
