@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import type { VideoPlayerRecord } from "@/graphql/generated";
 
 export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
-  const { id, videoSources, poster, transcription, transcriptionLabel } = props;
+  const { id, title, videoSources, poster, transcription, transcriptionLabel } =
+    props;
   const [isClient, setIsClient] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
@@ -53,12 +54,21 @@ export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
     const player = instance.player;
     instanceRef.current = instance;
 
+    // Video.js makes every player a "region" landmark named "Lettore video":
+    // with several players on a page the landmarks are indistinguishable (axe
+    // landmark-unique). Expose the player as a named group instead.
+    const playerEl = player.el();
+    playerEl.setAttribute("role", "group");
+    if (title?.trim()) {
+      playerEl.setAttribute("aria-label", `Lettore video: ${title.trim()}`);
+    }
+
     return () => {
       instanceRef.current = null;
       instance.dispose();
       player.dispose();
     };
-  }, [id, isClient, poster?.url, videoSources, youtubeUrl]);
+  }, [id, isClient, poster?.url, title, videoSources, youtubeUrl]);
 
   useEffect(() => {
     const button = consentRef.current;

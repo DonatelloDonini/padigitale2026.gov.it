@@ -4,7 +4,6 @@ import classNames from "classnames/bind";
 import {
   Accordion,
   AccordionBody,
-  AccordionHeader,
   AccordionItem,
   Select,
 } from "design-react-kit";
@@ -315,40 +314,44 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
               }
             }
             // Gli altri casi: mostra normalmente
+            const accordionId = createSlug(
+              item.titleMisura?.slug ?? index.toString(),
+            );
+            const isActive = collapseElementOpen === accordionId;
             return (
               <Accordion
-                id={createSlug(item.titleMisura?.slug ?? index.toString())}
+                id={accordionId}
                 iconLeft
                 key={item.id}
                 className={cn("border-0")}
               >
                 <AccordionItem>
-                  <AccordionHeader
-                    className={cn("custom-accordion-header")}
-                    active={
-                      collapseElementOpen ===
-                      createSlug(item.titleMisura?.slug ?? index.toString())
-                    }
-                    onToggle={() => {
-                      setIsUserClick(true);
-                      setCollapseElement(
-                        collapseElementOpen !==
-                          createSlug(item.titleMisura?.slug ?? index.toString())
-                          ? createSlug(
-                              item.titleMisura?.slug ?? index.toString(),
-                            )
-                          : "",
-                      );
-                    }}
-                  >
-                    {item.titleMisura?.label}
-                  </AccordionHeader>
+                  {/* design-react-kit's AccordionHeader renders a <div>: use a
+                      heading so the resource cards' <h3> titles follow an <h2>
+                      (axe heading-order). */}
+                  <h2 className="accordion-header">
+                    <button
+                      type="button"
+                      id={`${accordionId}-heading`}
+                      className={cn(
+                        "custom-accordion-header",
+                        "accordion-button",
+                        { collapsed: !isActive },
+                      )}
+                      aria-expanded={isActive}
+                      aria-controls={`${accordionId}-body`}
+                      onClick={() => {
+                        setIsUserClick(true);
+                        setCollapseElement(isActive ? "" : accordionId);
+                      }}
+                    >
+                      {item.titleMisura?.label}
+                    </button>
+                  </h2>
                   <AccordionBody
+                    id={`${accordionId}-body`}
                     className={cn("custom-accordion-body")}
-                    active={
-                      collapseElementOpen ===
-                      createSlug(item.titleMisura?.slug ?? index.toString())
-                    }
+                    active={isActive}
                   >
                     {item.resources && (
                       <>
@@ -394,9 +397,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                             );
                           })}
                         </ul>
-                        {!visibleCards[
-                          createSlug(item.titleMisura?.slug ?? index.toString())
-                        ] && (
+                        {!visibleCards[accordionId] && (
                           <div className="row">
                             <div
                               className="col-12 py-1"

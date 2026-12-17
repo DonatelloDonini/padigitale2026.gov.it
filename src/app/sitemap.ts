@@ -11,7 +11,7 @@ const domain = process.env.NEXT_PUBLIC_DOMAIN;
 export const revalidate = 3600;
 
 // Slugs (normalized) that must not appear in the sitemap
-const EXCLUDED_SLUGS = ["notizie"]; // redirect
+const EXCLUDED_SLUGS = ["notizie", "avvisi"]; // redirects (see next.config.ts)
 const EXCLUDED_PREFIXES = ["design"]; // internal pages (matches "design" and "design/...")
 
 function isExcluded(slug: string): boolean {
