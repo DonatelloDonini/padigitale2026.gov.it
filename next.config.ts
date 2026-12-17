@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+import { ACCESSIBILITY_STATEMENT_URL } from "./lib/links";
 
 const nextConfig: NextConfig = {
   // Publish browser source maps for production debugging and Lighthouse insights.
@@ -28,6 +29,13 @@ const nextConfig: NextConfig = {
           process.env.AVVISI_URL ||
           "https://areariservata.padigitale2026.gov.it/Pa_digitale2026_avvisi",
         permanent: true,
+      },
+      // Empty CMS page: the statement is published by AgID. Temporary because
+      // the AgID URL changes when the statement is renewed.
+      {
+        source: "/dichiarazione-di-accessibilita",
+        destination: ACCESSIBILITY_STATEMENT_URL,
+        permanent: false,
       },
       { source: "/iniziativa", destination: "/progetto", permanent: true },
       {
