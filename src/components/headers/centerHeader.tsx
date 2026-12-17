@@ -48,12 +48,15 @@ export default function CenterHeader({
           />
           <div>
             <span className="visually-hidden d-sm-none">{title}</span>
-            <h1
+            {/* The site name is not a heading: each page provides its own h1.
+                A div, not a p, to avoid axe p-as-heading. letterSpacing keeps
+                the -1px Bootstrap Italia applies to h1. */}
+            <div
               className="mb-0 d-none d-sm-block h3"
-              style={{ fontSize: "2rem" }}
+              style={{ fontSize: "2rem", letterSpacing: "-1px" }}
             >
               {title}
-            </h1>
+            </div>
             <p
               className="mb-0 d-none d-lg-block h6 fw-normal"
               style={{ fontSize: "1rem" }}
