@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import {
   type ElementType,
   Fragment,
-  startTransition,
   useCallback,
   useEffect,
   useMemo,
@@ -41,7 +40,6 @@ import {
 import { CardNews, newsCardLayoutEnum } from "@/src/components/CardNews";
 import { CardResource } from "@/src/components/CardResource";
 import { CardService } from "@/src/components/CardService";
-import { fetchAnnouncements } from "@/src/components/CardsGrid/actions";
 import { usePages } from "@/src/contexts/PagesContext";
 import styles from "./index.module.scss";
 
@@ -209,14 +207,46 @@ export function CardsGrid({
     );
   }, [fetchedAnnouncements]);
 
-  useEffect(() => {
-    if (__typename === "CardsGridAnnouncementRecord") {
-      startTransition(async () => {
-        const updatedViews = await fetchAnnouncements(props);
-        setFetchedAnnouncements(updatedViews);
-      });
+  // Query string for /api/avvisi; null when this grid does not show avvisi.
+  const announcementsQuery = useMemo(() => {
+    if (props.__typename !== "CardsGridAnnouncementRecord") {
+      return null;
     }
-  }, [props, __typename]);
+    const params = new URLSearchParams();
+    const limit = props.sectionFields?.number;
+    if (limit !== null && limit !== undefined) {
+      params.set("limit", String(limit));
+    }
+    for (const beneficiario of props.beneficiari ?? []) {
+      if (beneficiario.label) {
+        params.append("beneficiario", beneficiario.label);
+      }
+    }
+    return params.toString();
+  }, [props]);
+
+  useEffect(() => {
+    if (announcementsQuery === null) {
+      return;
+    }
+    const controller = new AbortController();
+    fetch(`/api/avvisi?${announcementsQuery}`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Unexpected status ${response.status}`);
+        }
+        return response.json() as Promise<Avviso[]>;
+      })
+      .then(setFetchedAnnouncements)
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+        console.error("Error fetching announcements:", error);
+        setFetchedAnnouncements([]);
+      });
+    return () => controller.abort();
+  }, [announcementsQuery]);
 
   if (__typename === "CardsGridAnnouncementRecord") {
     borderOnTop =
