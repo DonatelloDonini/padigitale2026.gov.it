@@ -2,64 +2,6 @@
 
 query Supporto($slug: String) {
   supporto(filter: { slug: { eq: $slug } }) {
-    _createdAt
-    _updatedAt
-    id
-    title
-    slug
-    nascondiValutazione
-    body {
-      ... on HeroRecord {
-        ...HeroFragment
-      }
-      ... on SplitBannerRecord {
-        ...SplitBannerFragment
-      }
-      ... on BannerRecord {
-        ...BannerFragment
-      }
-      ... on RichTextSectionRecord {
-        ...RichTextSectionFragment
-      }
-      ... on VideoPlayerRecord {
-        ...VideoPlayerFragment
-      }
-      ... on CardsGridGenericRecord {
-        ...CardsGridGenericFragment
-      }
-      ... on CardsGridAttachmentRecord {
-        ...CardsGridAttachmentFragment
-      }
-      ... on CardsGridServiceRecord {
-        ...CardsGridServiceFragment
-      }
-      ... on CardsGridNewsRecord {
-        ...CardsGridNewsFragment
-      }
-      ... on CardsGridResourceRecord {
-        ...CardsGridResourceFragment
-      }
-      ... on CardsGridAnnouncementRecord {
-        ...CardsGridAnnouncementFragment
-      }
-      ... on CardsGridImageRecord {
-        ...CardsGridImagesFragment
-      }
-      ... on LayoutSidebarRecord {
-        ...LayoutSidebarFragment
-      }
-      ... on LayoutSidebarFilterRecord {
-        ...LayoutSidebarFilterFragment
-      }
-      ... on TableListRecord {
-        ...TableListFragment
-      }
-      ... on TableListUpdateRecord {
-        ...TableListUpdateFragment
-      }
-      ... on ImmagineRecord {
-        ...ImmagineFragment
-      }
-    }
+    ...SupportoContent
   }
 }

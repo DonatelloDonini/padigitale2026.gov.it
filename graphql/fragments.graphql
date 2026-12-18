@@ -986,3 +986,499 @@ fragment TableFragment on TableRecord {
   id
   table
 }
+
+fragment PageContent on PageRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  customUpdateDate
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridGuidelineRecord {
+      ...CardsGridGuidelineFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on TableListFaqRecord {
+      ...TableListFaqFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on AccordionsFilterRecord {
+      ...AccordionsFilterFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on BloccoGraficoRecord {
+      ...BloccoGraficoFragment
+    }
+    ... on SelectGraficoRecord {
+      ...SelectGraficoFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on CardsListFilterRecord {
+      ...CardsListFilterFragment
+    }
+    ... on FormAssistanceRecord {
+      ...FormAssistanceFragment
+    }
+    ... on FormNewsletterRecord {
+      ...FormNewsletterFragment
+    }
+    ... on FormToRecord {
+      ...FormToFragment
+    }
+    ... on HeroSearchRecord {
+      ...HeroSearchFragment
+    }
+    ... on ImageTextColumnRecord {
+      ...ImageTextColumnFragment
+    }
+    ... on InstantSearchFaqRecord {
+      ...InstantSearchFaqFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on TabsWrapRecord {
+      ...TabsWrapFragment
+    }
+    ... on TextBicolumnRecord {
+      ...TextBicolumnFragment
+    }
+    ... on TextColumnRecord {
+      ...TextColumnFragment
+    }
+    ... on TimelineRecord {
+      ...TimelineFragment
+    }
+  }
+}
+
+fragment FaqContent on FaqRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  customUpdateDate
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  category {
+    label
+    slug
+  }
+  beneficiari {
+    label
+    labelSalesforce
+  }
+  misura {
+    label
+    slug
+    basePath
+    idSalesforce
+    pacchetto
+    ancora
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on TableListFaqRecord {
+      ...TableListFaqFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+  }
+}
+
+fragment NewsContent on NewsRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  externalLink
+  summary
+  customUpdateDate
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+  }
+}
+
+fragment ResourceContent on ResourceRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  customUpdateDate
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridGuidelineRecord {
+      ...CardsGridGuidelineFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on AccordionsFilterRecord {
+      ...AccordionsFilterFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+  }
+}
+
+fragment SupportoContent on SupportoRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+    ... on FormToRecord {
+      ...FormToFragment
+    }
+    ... on FormAssistanceRecord {
+      ...FormAssistanceFragment
+    }
+  }
+}
+
+fragment DatiContent on DatiRecord {
+  _createdAt
+  _updatedAt
+  id
+  title
+  slug
+  nascondiValutazione
+  seo: _seoMetaTags {
+    attributes
+    content
+    tag
+  }
+  body {
+    ... on HeroRecord {
+      ...HeroFragment
+    }
+    ... on SplitBannerRecord {
+      ...SplitBannerFragment
+    }
+    ... on BannerRecord {
+      ...BannerFragment
+    }
+    ... on RichTextSectionRecord {
+      ...RichTextSectionFragment
+    }
+    ... on VideoPlayerRecord {
+      ...VideoPlayerFragment
+    }
+    ... on CardsGridGenericRecord {
+      ...CardsGridGenericFragment
+    }
+    ... on CardsGridAttachmentRecord {
+      ...CardsGridAttachmentFragment
+    }
+    ... on CardsGridServiceRecord {
+      ...CardsGridServiceFragment
+    }
+    ... on CardsGridNewsRecord {
+      ...CardsGridNewsFragment
+    }
+    ... on CardsGridResourceRecord {
+      ...CardsGridResourceFragment
+    }
+    ... on LayoutSidebarRecord {
+      ...LayoutSidebarFragment
+    }
+    ... on TableListRecord {
+      ...TableListFragment
+    }
+    ... on CardsGridAnnouncementRecord {
+      ...CardsGridAnnouncementFragment
+    }
+    ... on TableListUpdateRecord {
+      ...TableListUpdateFragment
+    }
+    ... on BloccoGraficoRecord {
+      ...BloccoGraficoFragment
+    }
+    ... on SelectGraficoRecord {
+      ...SelectGraficoFragment
+    }
+    ... on ImmagineRecord {
+      ...ImmagineFragment
+    }
+    ... on CardsGridImageRecord {
+      ...CardsGridImagesFragment
+    }
+    ... on LayoutSidebarFilterRecord {
+      ...LayoutSidebarFilterFragment
+    }
+    ... on TabsWrapRecord {
+      ...TabsWrapFragment
+    }
+  }
+}

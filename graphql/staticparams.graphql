@@ -1,0 +1,28 @@
+# Slug lists used by generateStaticParams: only the fields that are read there.
+query StaticParamsPages {
+  allPages(first: 5000) {
+    slug
+    customUpdateDate
+  }
+}
+
+query StaticParamsNews {
+  allNews(first: 5000) {
+    slug
+    externalLink
+    customUpdateDate
+  }
+}
+
+query StaticParamsSupportos {
+  allSupportos(first: 5000) {
+    slug
+  }
+}
+
+query StaticParamsResources {
+  allResources(first: 5000) {
+    slug
+    customUpdateDate
+  }
+}

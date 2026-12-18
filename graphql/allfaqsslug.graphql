@@ -1,10 +1,5 @@
-#import "./fragments.graphql"
-
 query AllFaqsSlug {
-  allFaqs(first: 500) {
+  allFaqs(first: 5000) {
     slug
-  }
-  _allFaqsMeta {
-    count
   }
 }

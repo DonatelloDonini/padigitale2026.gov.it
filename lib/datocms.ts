@@ -12,24 +12,7 @@ import {
   type AlgoliaPageQueryVariables,
   AlgoliaResourceDocument,
   type AlgoliaResourceQueryVariables,
-  AllDatisDocument,
-  AllEnteBeneficiariosDocument,
-  AllEntePromotoresDocument,
-  AllFaqsDocument,
   AllFaqsSlugDocument,
-  AllFilteredEnteBeneficiariosDocument,
-  type AllFilteredEnteBeneficiariosQueryVariables,
-  AllFilteredMisurasDocument,
-  type AllFilteredMisurasQueryVariables,
-  AllFilteredUpdatesDocument,
-  type AllFilteredUpdatesQueryVariables,
-  AllGuidelinesDocument,
-  AllMisurasDocument,
-  AllNewsDocument,
-  AllPagesDocument,
-  AllResourcesDocument,
-  AllSupportosDocument,
-  AllUpdatesDocument,
   ArgomentoDocument,
   type ArgomentoQueryVariables,
   BreadcrumbTitlesDocument,
@@ -51,6 +34,10 @@ import {
   SitemapPagesDocument,
   SitemapResourcesDocument,
   SitemapSupportosDocument,
+  StaticParamsNewsDocument,
+  StaticParamsPagesDocument,
+  StaticParamsResourcesDocument,
+  StaticParamsSupportosDocument,
   SupportoDocument,
   UpdateDocument,
   type UpdateQueryVariables,
@@ -86,26 +73,6 @@ function getOptions(referer: string) {
 }
 
 // Original cached functions
-export const getAllPages = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllPages called",
-      level: "info",
-      metadata: {
-        function: "getAllPages",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllPagesDocument,
-      getOptions(`fn_name:getAllPages`),
-    );
-  },
-  ["getAllPages"],
-  {
-    tags: ["pages"],
-  },
-);
-
 export const page = unstable_cache(
   async (slug: string) => {
     await sendPostToBetterStack({
@@ -127,51 +94,6 @@ export const page = unstable_cache(
   ["page"],
   {
     tags: ["pages"],
-  },
-);
-
-export const getAllFilteredUpdates = unstable_cache(
-  async (idBeneficiari: Array<string>) => {
-    await sendPostToBetterStack({
-      message: "getAllFilteredUpdates called",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredUpdates",
-        idBeneficiari,
-      },
-    });
-    return await executeQuery(AllFilteredUpdatesDocument, {
-      ...getOptions(
-        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`,
-      ),
-      variables: {
-        idBeneficiari: idBeneficiari,
-      } as AllFilteredUpdatesQueryVariables,
-    });
-  },
-  ["getAllFilteredUpdates"],
-  {
-    tags: ["updates"],
-  },
-);
-
-export const getAllSupportos = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllSupportos called",
-      level: "info",
-      metadata: {
-        function: "getAllSupportos",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllSupportosDocument,
-      getOptions(`fn_name:getAllSupportos`),
-    );
-  },
-  ["getAllSupportos"],
-  {
-    tags: ["supportos"],
   },
 );
 
@@ -199,26 +121,6 @@ export const supporto = unstable_cache(
   },
 );
 
-export const getAllFaqs = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllFaqs called",
-      level: "info",
-      metadata: {
-        function: "getAllFaqs",
-      },
-    });
-    return await executeQuery(
-      AllFaqsDocument,
-      getOptions(`fn_name:getAllFaqs`),
-    );
-  },
-  ["getAllFaqs"],
-  {
-    tags: ["faqs"],
-  },
-);
-
 export const faq = unstable_cache(
   async (slug: string) => {
     await sendPostToBetterStack({
@@ -240,26 +142,6 @@ export const faq = unstable_cache(
   ["faq"],
   {
     tags: ["faqs"],
-  },
-);
-
-export const getAllNews = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllNews called",
-      level: "info",
-      metadata: {
-        function: "getAllNews",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllNewsDocument,
-      getOptions(`fn_name:getAllNews`),
-    );
-  },
-  ["getAllNews"],
-  {
-    tags: ["news"],
   },
 );
 
@@ -334,26 +216,6 @@ export const news = unstable_cache(
   },
 );
 
-export const getAllDatis = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllDatis called",
-      level: "info",
-      metadata: {
-        function: "getAllDatis",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllDatisDocument,
-      getOptions(`fn_name:getAllDatis`),
-    );
-  },
-  ["getAllResources"],
-  {
-    tags: ["resources"],
-  },
-);
-
 export const dati = unstable_cache(
   async (slug: string) => {
     await sendPostToBetterStack({
@@ -375,26 +237,6 @@ export const dati = unstable_cache(
   ["dati"],
   {
     tags: ["dati"],
-  },
-);
-
-export const getAllResources = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllResources called",
-      level: "info",
-      metadata: {
-        function: "getAllResources",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllResourcesDocument,
-      getOptions(`fn_name:getAllResources`),
-    );
-  },
-  ["getAllResources"],
-  {
-    tags: ["resources"],
   },
 );
 
@@ -498,91 +340,6 @@ export const getSitemapPages = unstable_cache(
   },
 );
 
-export const getAllEnteBeneficiarios = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllEnteBeneficiarios called",
-      level: "info",
-      metadata: {
-        function: "getAllEnteBeneficiarios",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllEnteBeneficiariosDocument,
-      getOptions(`fn_name:getAllEnteBeneficiarios`),
-    );
-  },
-  ["getAllEnteBeneficiarios"],
-  {
-    tags: ["beneficiari"],
-  },
-);
-
-export const getAllFilteredEnteBeneficiarios = unstable_cache(
-  async (idBeneficiari: Array<string>) => {
-    await sendPostToBetterStack({
-      message: "getAllFilteredEnteBeneficiarios called",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredEnteBeneficiarios",
-        idBeneficiari,
-      },
-    });
-    return await executeQuery(AllFilteredEnteBeneficiariosDocument, {
-      ...getOptions(
-        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`,
-      ),
-      variables: {
-        idBeneficiari: idBeneficiari,
-      } as AllFilteredEnteBeneficiariosQueryVariables,
-    });
-  },
-  ["getAllFilteredEnteBeneficiarios"],
-  {
-    tags: ["beneficiari"],
-  },
-);
-
-export const getAllEntePromotores = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllEntePromotores called",
-      level: "info",
-      metadata: {
-        function: "getAllEntePromotores",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllEntePromotoresDocument,
-      getOptions(`fn_name:getAllEntePromotores`),
-    );
-  },
-  ["getAllEntePromotores"],
-  {
-    tags: ["promotores"],
-  },
-);
-
-export const getAllMisuras = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllMisuras called",
-      level: "info",
-      metadata: {
-        function: "getAllMisuras",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllMisurasDocument,
-      getOptions(`fn_name:getAllMisuras`),
-    );
-  },
-  ["getAllMisuras"],
-  {
-    tags: ["misura"],
-  },
-);
-
 export const misura = unstable_cache(
   async (id: string) => {
     await sendPostToBetterStack({
@@ -604,31 +361,6 @@ export const misura = unstable_cache(
   ["misura"],
   {
     tags: ["misura"],
-  },
-);
-
-export const getAllFilteredMisuras = unstable_cache(
-  async (idMisure: Array<string>) => {
-    await sendPostToBetterStack({
-      message: "getAllFilteredMisuras called",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredMisuras",
-        idMisure,
-      },
-    });
-    return await executeQuery(AllFilteredMisurasDocument, {
-      ...getOptions(
-        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`,
-      ),
-      variables: {
-        idMisure: idMisure,
-      } as AllFilteredMisurasQueryVariables,
-    });
-  },
-  ["getAllFilteredMisuras"],
-  {
-    tags: ["misure"],
   },
 );
 
@@ -656,26 +388,6 @@ export const update = unstable_cache(
   },
 );
 
-export const getAllUpdates = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllUpdates called",
-      level: "info",
-      metadata: {
-        function: "getAllUpdates",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllUpdatesDocument,
-      getOptions(`fn_name:getAllUpdates`),
-    );
-  },
-  ["getAllUpdates"],
-  {
-    tags: ["updates"],
-  },
-);
-
 export const guideline = unstable_cache(
   async (id: string) => {
     await sendPostToBetterStack({
@@ -695,26 +407,6 @@ export const guideline = unstable_cache(
     });
   },
   ["guideline"],
-  {
-    tags: ["guidelines"],
-  },
-);
-
-export const getAllGuidelines = unstable_cache(
-  async () => {
-    await sendPostToBetterStack({
-      message: "getAllGuidelines called",
-      level: "info",
-      metadata: {
-        function: "getAllGuidelines",
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllGuidelinesDocument,
-      getOptions(`fn_name:getAllGuidelines`),
-    );
-  },
-  ["getAllGuidelines"],
   {
     tags: ["guidelines"],
   },
@@ -745,25 +437,6 @@ export const argomento = unstable_cache(
 );
 
 // Wrapper functions with useCache parameter
-export async function getAllPagesWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllPages();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllPages called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllPages",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllPagesDocument,
-      getOptions(`fn_name:getAllPages`),
-    );
-  }
-}
-
 export async function pageWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await page(slug);
@@ -784,52 +457,6 @@ export async function pageWithOption(slug: string, useCache: boolean = true) {
         index: "2",
       } as PageQueryVariables,
     });
-  }
-}
-
-export async function getAllFilteredUpdatesWithOption(
-  idBeneficiari: Array<string>,
-  useCache: boolean = true,
-) {
-  if (useCache) {
-    return await getAllFilteredUpdates(idBeneficiari);
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllFilteredUpdates called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredUpdates",
-        idBeneficiari,
-        useCache: false,
-      },
-    });
-    return await executeQuery(AllFilteredUpdatesDocument, {
-      ...getOptions(
-        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`,
-      ),
-      variables: {
-        idBeneficiari: idBeneficiari,
-      } as AllFilteredUpdatesQueryVariables,
-    });
-  }
-}
-
-export async function getAllSupportosWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllSupportos();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllSupportos called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllSupportos",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllSupportosDocument,
-      getOptions(`fn_name:getAllSupportos`),
-    );
   }
 }
 
@@ -859,25 +486,7 @@ export async function supportoWithOption(
   }
 }
 
-export async function getAllFaqsWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllFaqs();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllFaqs called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllFaqs",
-        useCache: false,
-      },
-    });
-    return await executeQuery(
-      AllFaqsDocument,
-      getOptions(`fn_name:getAllFaqs`),
-    );
-  }
-}
-
+// Slug lists for generateStaticParams (build time, auto-paginated, no cache).
 export async function getAllFaqsSlug() {
   await sendPostToBetterStack({
     message: "getAllFaqsSlug called (no cache)",
@@ -887,9 +496,37 @@ export async function getAllFaqsSlug() {
       useCache: false,
     },
   });
-  return await executeQuery(
+  return await executeQueryWithAutoPagination(
     AllFaqsSlugDocument,
     getOptions(`fn_name:getAllFaqsSlug`),
+  );
+}
+
+export async function getPagesStaticParams() {
+  return await executeQueryWithAutoPagination(
+    StaticParamsPagesDocument,
+    getOptions(`fn_name:getPagesStaticParams`),
+  );
+}
+
+export async function getNewsStaticParams() {
+  return await executeQueryWithAutoPagination(
+    StaticParamsNewsDocument,
+    getOptions(`fn_name:getNewsStaticParams`),
+  );
+}
+
+export async function getSupportosStaticParams() {
+  return await executeQueryWithAutoPagination(
+    StaticParamsSupportosDocument,
+    getOptions(`fn_name:getSupportosStaticParams`),
+  );
+}
+
+export async function getResourcesStaticParams() {
+  return await executeQueryWithAutoPagination(
+    StaticParamsResourcesDocument,
+    getOptions(`fn_name:getResourcesStaticParams`),
   );
 }
 
@@ -916,25 +553,6 @@ export async function faqWithOption(slug: string, useCache: boolean = true) {
   }
 }
 
-export async function getAllNewsWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllNews();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllNews called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllNews",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllNewsDocument,
-      getOptions(`fn_name:getAllNews`),
-    );
-  }
-}
-
 export async function newsWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await news(slug);
@@ -958,25 +576,6 @@ export async function newsWithOption(slug: string, useCache: boolean = true) {
   }
 }
 
-export async function getAllDatisWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllDatis();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllDatis called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllDatis",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllDatisDocument,
-      getOptions(`fn_name:getAllDatis`),
-    );
-  }
-}
-
 export async function datiWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await dati(slug);
@@ -997,25 +596,6 @@ export async function datiWithOption(slug: string, useCache: boolean = true) {
         index: "2",
       } as PageQueryVariables,
     });
-  }
-}
-
-export async function getAllResourcesWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllResources();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllResources called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllResources",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllResourcesDocument,
-      getOptions(`fn_name:getAllResources`),
-    );
   }
 }
 
@@ -1093,92 +673,6 @@ export async function getSitemapPagesWithOption(useCache: boolean = true) {
   }
 }
 
-export async function getAllEnteBeneficiariosWithOption(
-  useCache: boolean = true,
-) {
-  if (useCache) {
-    return await getAllEnteBeneficiarios();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllEnteBeneficiarios called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllEnteBeneficiarios",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllEnteBeneficiariosDocument,
-      getOptions(`fn_name:getAllEnteBeneficiarios`),
-    );
-  }
-}
-
-export async function getAllFilteredEnteBeneficiariosWithOption(
-  idBeneficiari: Array<string>,
-  useCache: boolean = true,
-) {
-  if (useCache) {
-    return await getAllFilteredEnteBeneficiarios(idBeneficiari);
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllFilteredEnteBeneficiarios called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredEnteBeneficiarios",
-        idBeneficiari,
-        useCache: false,
-      },
-    });
-    return await executeQuery(AllFilteredEnteBeneficiariosDocument, {
-      ...getOptions(
-        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`,
-      ),
-      variables: {
-        idBeneficiari: idBeneficiari,
-      } as AllFilteredEnteBeneficiariosQueryVariables,
-    });
-  }
-}
-
-export async function getAllEntePromotoresWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllEntePromotores();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllEntePromotores called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllEntePromotores",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllEntePromotoresDocument,
-      getOptions(`fn_name:getAllEntePromotores`),
-    );
-  }
-}
-
-export async function getAllMisurasWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllMisuras();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllMisuras called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllMisuras",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllMisurasDocument,
-      getOptions(`fn_name:getAllMisuras`),
-    );
-  }
-}
-
 export async function misuraWithOption(id: string, useCache: boolean = true) {
   if (useCache) {
     return await misura(id);
@@ -1198,33 +692,6 @@ export async function misuraWithOption(id: string, useCache: boolean = true) {
         id: id,
         index: "2",
       } as MisuraQueryVariables,
-    });
-  }
-}
-
-export async function getAllFilteredMisurasWithOption(
-  idMisure: Array<string>,
-  useCache: boolean = true,
-) {
-  if (useCache) {
-    return await getAllFilteredMisuras(idMisure);
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllFilteredMisuras called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllFilteredMisuras",
-        idMisure,
-        useCache: false,
-      },
-    });
-    return await executeQuery(AllFilteredMisurasDocument, {
-      ...getOptions(
-        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`,
-      ),
-      variables: {
-        idMisure: idMisure,
-      } as AllFilteredMisurasQueryVariables,
     });
   }
 }
@@ -1252,25 +719,6 @@ export async function updateWithOption(id: string, useCache: boolean = true) {
   }
 }
 
-export async function getAllUpdatesWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllUpdates();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllUpdates called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllUpdates",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllUpdatesDocument,
-      getOptions(`fn_name:getAllUpdates`),
-    );
-  }
-}
-
 export async function guidelineWithOption(
   id: string,
   useCache: boolean = true,
@@ -1294,25 +742,6 @@ export async function guidelineWithOption(
         index: "2",
       } as UpdateQueryVariables,
     });
-  }
-}
-
-export async function getAllGuidelinesWithOption(useCache: boolean = true) {
-  if (useCache) {
-    return await getAllGuidelines();
-  } else {
-    await sendPostToBetterStack({
-      message: "getAllGuidelines called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getAllGuidelines",
-        useCache: false,
-      },
-    });
-    return await executeQueryWithAutoPagination(
-      AllGuidelinesDocument,
-      getOptions(`fn_name:getAllGuidelines`),
-    );
   }
 }
 

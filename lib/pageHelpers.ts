@@ -1,22 +1,15 @@
-import type {
-  AllDatisQuery,
-  AllFaqsQuery,
-  AllNewsQuery,
-  AllPagesQuery,
-  AllResourcesQuery,
-  AllSupportosQuery,
-} from "@/graphql/generated";
 import {
-  getAllDatis,
-  getAllFaqs,
+  dati,
+  faq,
   getAllFaqsSlug,
-  getAllNews,
-  getAllNewsWithOption,
-  getAllPages,
-  getAllResources,
-  getAllResourcesWithOption,
-  getAllSupportos,
-  getAllSupportosWithOption,
+  getNewsStaticParams,
+  getPagesStaticParams,
+  getResourcesStaticParams,
+  getSupportosStaticParams,
+  news,
+  page as pageQuery,
+  resource,
+  supporto,
 } from "@/lib/datocms";
 
 // Type guard that keeps only records with a non-empty slug
@@ -31,8 +24,7 @@ export type PageContentType =
 
 // Helper per le pagine normali
 export async function getPageData(slug: string) {
-  const pages = (await getAllPages()) as AllPagesQuery;
-  const page = pages.allPages.find((p) => p.slug === slug);
+  const { page } = await pageQuery(slug);
 
   if (!page) return null;
 
@@ -41,12 +33,8 @@ export async function getPageData(slug: string) {
 
 // Helper per le FAQ
 export async function getFaqData(slug: string) {
-  const faqs = (await getAllFaqs()) as AllFaqsQuery;
-
   // Cerca il slug completo (incluso il prefisso supporto/domande-frequenti/)
-  const fullSlug = `supporto/domande-frequenti/${slug}`;
-
-  const page = faqs.allFaqs.find((p) => p.slug === fullSlug);
+  const { faq: page } = await faq(`supporto/domande-frequenti/${slug}`);
 
   if (!page) return null;
 
@@ -55,8 +43,7 @@ export async function getFaqData(slug: string) {
 
 // Helper per le notizie
 export async function getNewsData(slug: string) {
-  const news = (await getAllNews()) as AllNewsQuery;
-  const page = news.allNews.find((p) => p.slug === slug);
+  const { news: page } = await news(slug);
 
   if (!page) return null;
 
@@ -65,12 +52,8 @@ export async function getNewsData(slug: string) {
 
 // Helper per le risorse
 export async function getResourceData(slug: string) {
-  const resources = (await getAllResources()) as AllResourcesQuery;
-
   // Cerca il slug completo (incluso il prefisso guide-e-risorse/)
-  const fullSlug = `guide-e-risorse/${slug}`;
-
-  const page = resources.allResources.find((p) => p.slug === fullSlug);
+  const { resource: page } = await resource(`guide-e-risorse/${slug}`);
 
   if (!page) return null;
 
@@ -92,12 +75,8 @@ const supportoFaqExceptions = [
 
 // Helper per il supporto
 export async function getSupportoData(slug: string) {
-  const supportos = (await getAllSupportos()) as AllSupportosQuery;
-
   // Cerca il slug completo (incluso il prefisso supporto/)
-  const fullSlug = `supporto/${slug}`;
-
-  const page = supportos.allSupportos.find((p) => p.slug === fullSlug);
+  const { supporto: page } = await supporto(`supporto/${slug}`);
 
   if (!page) return null;
 
@@ -106,8 +85,7 @@ export async function getSupportoData(slug: string) {
 
 // Helper per i dati (open-data)
 export async function getDatiData(slug: string) {
-  const datis = (await getAllDatis()) as AllDatisQuery;
-  const page = datis.allDatis.find((p) => p.slug === slug);
+  const { dati: page } = await dati(slug);
 
   if (!page) return null;
 
@@ -116,22 +94,19 @@ export async function getDatiData(slug: string) {
 
 // Funzione per generare parametri statici specifici per le FAQ
 export async function generateFaqStaticParams() {
-  const faqs = (await getAllFaqsSlug()) as AllFaqsQuery;
+  const faqs = await getAllFaqsSlug();
 
   return faqs.allFaqs
     .filter(hasSlug)
     .filter((faq) => !supportoFaqExceptions.includes(faq.slug))
     .map((faq) => ({
       slug: faq.slug.split("/").slice(2), // Rimuovi "supporto/domande-frequenti" dal slug
-      customUpdateDate: faq.customUpdateDate,
     }));
 }
 
 // Funzione per generare parametri statici specifici per il supporto
 export async function generateSupportoStaticParams() {
-  const supportos = (await getAllSupportosWithOption(
-    false,
-  )) as AllSupportosQuery;
+  const supportos = await getSupportosStaticParams();
 
   return supportos.allSupportos.filter(hasSlug).map((supporto) => {
     let cleanSlug: string;
@@ -152,7 +127,7 @@ export async function generateSupportoStaticParams() {
 
 // Funzione per generare parametri statici specifici per le notizie
 export async function generateNewsStaticParams() {
-  const news = (await getAllNewsWithOption(false)) as AllNewsQuery;
+  const news = await getNewsStaticParams();
 
   // News with an external link redirect away: no need to prerender them
   return news.allNews
@@ -183,9 +158,7 @@ export async function generateNewsStaticParams() {
 
 // Funzione per generare parametri statici specifici per le risorse
 export async function generateResourceStaticParams() {
-  const resources = (await getAllResourcesWithOption(
-    false,
-  )) as AllResourcesQuery;
+  const resources = await getResourcesStaticParams();
 
   return resources.allResources.filter(hasSlug).map((resource) => {
     let cleanSlug: string;
@@ -207,84 +180,10 @@ export async function generateResourceStaticParams() {
 
 // Funzione per generare parametri statici per le pagine normali
 export async function generatePageStaticParams() {
-  const pages = (await getAllPages()) as AllPagesQuery;
+  const pages = await getPagesStaticParams();
 
   return pages.allPages.filter(hasSlug).map((page) => ({
     slug: page.slug.split("/"),
     customUpdateDate: page.customUpdateDate,
   }));
-}
-
-// Funzione per generare tutti i parametri statici (per la route principale)
-export async function generateAllStaticParams() {
-  const [pages, faqs, supportos, news, resources] = await Promise.all([
-    getAllPages() as Promise<AllPagesQuery>,
-    getAllFaqs() as Promise<AllFaqsQuery>,
-    getAllSupportos() as Promise<AllSupportosQuery>,
-    getAllNews() as Promise<AllNewsQuery>,
-    getAllResources() as Promise<AllResourcesQuery>,
-  ]);
-
-  const params = [
-    // Pagine normali (escludendo la homepage e altre pagine speciali)
-    ...pages.allPages
-      .filter(hasSlug)
-      .filter((page) => {
-        // Escludi slug problematici
-        if (page.slug === "homepage" || page.slug === "" || page.slug === "/") {
-          return false;
-        }
-        // Escludi slug che iniziano con / o che potrebbero essere interpretati come homepage
-        if (page.slug.startsWith("/") || page.slug === "index") {
-          return false;
-        }
-        return true;
-      })
-      .map((page) => ({
-        slug: page.slug.split("/"),
-        customUpdateDate: page.customUpdateDate,
-      })),
-    // FAQ (escludendo le eccezioni)
-    ...faqs.allFaqs
-      .filter(hasSlug)
-      .filter((faq) => !supportoFaqExceptions.includes(faq.slug))
-      .map((faq) => ({
-        slug: faq.slug.split("/"),
-        customUpdateDate: faq.customUpdateDate,
-      })),
-    // Supporto - evita duplicazione del prefisso
-    ...supportos.allSupportos.filter(hasSlug).map((supporto) => {
-      // Se il slug già inizia con "supporto/", non aggiungere il prefisso
-      const fullSlug = supporto.slug.startsWith("supporto/")
-        ? supporto.slug
-        : `supporto/${supporto.slug}`;
-      return {
-        slug: fullSlug.split("/"),
-      };
-    }),
-    // Notizie - evita duplicazione del prefisso
-    ...news.allNews.filter(hasSlug).map((news) => {
-      // Se il slug già inizia con "notizie/", non aggiungere il prefisso
-      const fullSlug = news.slug.startsWith("notizie/")
-        ? news.slug
-        : `notizie/${news.slug}`;
-      return {
-        slug: fullSlug.split("/"),
-        customUpdateDate: news.customUpdateDate,
-      };
-    }),
-    // Risorse - evita duplicazione del prefisso
-    ...resources.allResources.filter(hasSlug).map((resource) => {
-      // Se il slug già inizia con "guide-e-risorse/", non aggiungere il prefisso
-      const fullSlug = resource.slug.startsWith("guide-e-risorse/")
-        ? resource.slug
-        : `guide-e-risorse/${resource.slug}`;
-      return {
-        slug: fullSlug.split("/"),
-        customUpdateDate: resource.customUpdateDate,
-      };
-    }),
-  ];
-
-  return params;
 }

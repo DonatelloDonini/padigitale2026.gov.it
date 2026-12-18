@@ -2,64 +2,6 @@
 
 query Dati($slug: String) {
   dati(filter: { slug: { eq: $slug } }) {
-    _createdAt
-    _updatedAt
-    id
-    title
-    slug
-    nascondiValutazione
-    body {
-      ... on HeroRecord {
-        ...HeroFragment
-      }
-      ... on SplitBannerRecord {
-        ...SplitBannerFragment
-      }
-      ... on BannerRecord {
-        ...BannerFragment
-      }
-      ... on RichTextSectionRecord {
-        ...RichTextSectionFragment
-      }
-      ... on VideoPlayerRecord {
-        ...VideoPlayerFragment
-      }
-      ... on CardsGridGenericRecord {
-        ...CardsGridGenericFragment
-      }
-      ... on CardsGridAttachmentRecord {
-        ...CardsGridAttachmentFragment
-      }
-      ... on CardsGridServiceRecord {
-        ...CardsGridServiceFragment
-      }
-      ... on CardsGridNewsRecord {
-        ...CardsGridNewsFragment
-      }
-      ... on CardsGridResourceRecord {
-        ...CardsGridResourceFragment
-      }
-      ... on LayoutSidebarRecord {
-        ...LayoutSidebarFragment
-      }
-      ... on TableListRecord {
-        ...TableListFragment
-      }
-      ... on CardsGridAnnouncementRecord {
-        ...CardsGridAnnouncementFragment
-      }
-      ... on TableListUpdateRecord {
-        ...TableListUpdateFragment
-      }
-      ... on BloccoGraficoRecord {
-        ...BloccoGraficoFragment
-      }
-      ... on SelectGraficoRecord {
-        ...SelectGraficoFragment
-      }
-      ... on ImmagineRecord {
-        ...ImmagineFragment
-      }
-    }
+    ...DatiContent
   }
 }

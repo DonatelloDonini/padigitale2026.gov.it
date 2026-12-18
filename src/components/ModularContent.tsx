@@ -2,11 +2,6 @@
 
 import type {
   AccordionsFilterRecord,
-  AllDatisQuery,
-  AllNewsQuery,
-  AllPagesQuery,
-  AllResourcesQuery,
-  AllSupportosQuery,
   BannerRecord,
   BloccoGraficoRecord,
   CardsGridAnnouncementRecord,
@@ -18,7 +13,8 @@ import type {
   CardsGridResourceRecord,
   CardsGridServiceRecord,
   CardsListFilterRecord,
-  FaqQuery,
+  DatiContentFragment,
+  FaqContentFragment,
   FormAssistanceRecord,
   FormNewsletterRecord,
   FormToRecord,
@@ -29,10 +25,13 @@ import type {
   InstantSearchFaqRecord,
   LayoutSidebarFilterFragmentFragment,
   LayoutSidebarFragmentFragment,
-  PageQuery,
+  NewsContentFragment,
+  PageContentFragment,
+  ResourceContentFragment,
   RichTextSectionFragmentFragment,
   SelectGraficoRecord,
   SplitBannerRecord,
+  SupportoContentFragment,
   TableListFaqRecord,
   TableListRecord,
   TableListUpdateRecord,
@@ -81,41 +80,39 @@ import FragmentRedirect from "./FragmentRedirect";
 
 type ModularContentProps =
   | {
-      content: PageQuery | { page: AllPagesQuery["allPages"][number] };
+      content: { page: PageContentFragment | null };
       pageContentType: "page";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
     }
   | {
-      content: { page: NonNullable<FaqQuery["faq"]> };
+      content: { page: FaqContentFragment };
       pageContentType: "faq";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
     }
   | {
-      content: { page: AllNewsQuery["allNews"][number] };
+      content: { page: NewsContentFragment };
       pageContentType: "news";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
     }
   | {
-      content: { page: AllResourcesQuery["allResources"][number] };
+      content: { page: ResourceContentFragment };
       pageContentType: "resource";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
     }
   | {
       content: {
-        page:
-          | AllSupportosQuery["allSupportos"][number]
-          | AllPagesQuery["allPages"][number];
+        page: SupportoContentFragment | PageContentFragment;
       };
       pageContentType: "supporto";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
     }
   | {
-      content: { page: AllDatisQuery["allDatis"][number] };
+      content: { page: DatiContentFragment };
       pageContentType: "dati";
       breadcrumbs: BreadcrumbItem[];
       blockData: BlockData;
