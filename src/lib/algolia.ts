@@ -2,7 +2,7 @@ import type {
   BaseHit,
   Hit,
   HitAttributeHighlightResult,
-} from "instantsearch.js";
+} from "react-instantsearch";
 
 /**
  * Returns a copy of the hit where the highlighted values of a multi-valued

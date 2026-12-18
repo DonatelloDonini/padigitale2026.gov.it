@@ -2,11 +2,12 @@
 
 import { liteClient as algoliasearch } from "algoliasearch/lite";
 import { Col, Container, Icon, Input, Row, Section } from "design-react-kit";
-import type { BaseHit, HitAttributeHighlightResult } from "instantsearch.js";
 import Link from "next/link";
 import {
+  type BaseHit,
   Configure,
   Highlight,
+  type HitAttributeHighlightResult,
   InstantSearch,
   useHits,
   useInstantSearch,
