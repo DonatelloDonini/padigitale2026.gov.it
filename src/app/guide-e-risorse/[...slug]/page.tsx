@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBlockData } from "@/lib/blockData";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import {
   generateResourceStaticParams,
@@ -54,6 +55,7 @@ export default async function ResourcePage({
   return (
     <ModularContent
       content={{ page }}
+      blockData={await getBlockData({ page })}
       pageContentType="resource"
       breadcrumbs={await getBreadcrumbs(`/guide-e-risorse/${fullSlug}`)}
     />

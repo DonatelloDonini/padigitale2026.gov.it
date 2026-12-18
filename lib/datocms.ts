@@ -38,13 +38,13 @@ import {
   FooterDocument,
   GuidelineDocument,
   HeaderDocument,
-  LayoutContextDocument,
   MisuraDocument,
   type MisuraQueryVariables,
   NewsDocument,
   PageDocument,
   type PageQueryVariables,
   ResourceDocument,
+  SharedCollectionsDocument,
   SitemapDatisDocument,
   SitemapFaqsDocument,
   SitemapNewsDocument,
@@ -263,21 +263,21 @@ export const getAllNews = unstable_cache(
   },
 );
 
-export const getLayoutContext = unstable_cache(
+export const getSharedCollections = unstable_cache(
   async () => {
     await sendPostToBetterStack({
-      message: "getLayoutContext called",
+      message: "getSharedCollections called",
       level: "info",
       metadata: {
-        function: "getLayoutContext",
+        function: "getSharedCollections",
       },
     });
     return await executeQueryWithAutoPagination(
-      LayoutContextDocument,
-      getOptions(`fn_name:getLayoutContext`),
+      SharedCollectionsDocument,
+      getOptions(`fn_name:getSharedCollections`),
     );
   },
-  ["getLayoutContext"],
+  ["getSharedCollections"],
   {
     tags: [
       "news",

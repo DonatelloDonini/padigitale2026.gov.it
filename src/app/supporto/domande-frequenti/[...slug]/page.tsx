@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBlockData } from "@/lib/blockData";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { faq, faqWithOption } from "@/lib/datocms";
 import { generateFaqStaticParams } from "@/lib/pageHelpers";
@@ -85,6 +86,7 @@ export default async function FaqPage({
     return (
       <ModularContent
         content={{ page }}
+        blockData={await getBlockData({ page })}
         pageContentType="supporto"
         breadcrumbs={
           await getBreadcrumbs(`/supporto/domande-frequenti/${fullSlug}`)
@@ -103,6 +105,7 @@ export default async function FaqPage({
   return (
     <ModularContent
       content={{ page: faq }}
+      blockData={await getBlockData({ page: faq })}
       pageContentType="faq"
       breadcrumbs={
         await getBreadcrumbs(`/supporto/domande-frequenti/${fullSlug}`)

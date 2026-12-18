@@ -1,6 +1,6 @@
 #import "./fragments.graphql"
 
-query LayoutContext {
+query SharedCollections {
   allNews(first: 500, orderBy: customUpdateDate_DESC) {
     id
     slug

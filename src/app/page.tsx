@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 import type { PageQuery } from "@/graphql/generated";
+import { getBlockData } from "@/lib/blockData";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { page } from "@/lib/datocms";
 import { ModularContent } from "@/src/components/ModularContent";
@@ -20,6 +21,7 @@ export default async function Page() {
   return (
     <ModularContent
       content={content}
+      blockData={await getBlockData(content)}
       pageContentType="page"
       breadcrumbs={await getBreadcrumbs("/")}
     />

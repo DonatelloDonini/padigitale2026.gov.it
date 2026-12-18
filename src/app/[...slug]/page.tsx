@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBlockData } from "@/lib/blockData";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import {
   generatePageStaticParams,
@@ -72,6 +73,7 @@ export default async function Page({
     return (
       <ModularContent
         content={{ page }}
+        blockData={await getBlockData({ page })}
         pageContentType="supporto"
         breadcrumbs={await getBreadcrumbs(`/${slug.join("/")}`)}
       />
@@ -88,6 +90,7 @@ export default async function Page({
   return (
     <ModularContent
       content={{ page }}
+      blockData={await getBlockData({ page })}
       pageContentType="page"
       breadcrumbs={await getBreadcrumbs(`/${slug.join("/")}`)}
     />

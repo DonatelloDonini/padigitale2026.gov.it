@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBlockData } from "@/lib/blockData";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { generateNewsStaticParams, getNewsData } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
@@ -55,6 +56,7 @@ export default async function NewsPage({
   return (
     <ModularContent
       content={{ page }}
+      blockData={await getBlockData({ page })}
       pageContentType="news"
       breadcrumbs={await getBreadcrumbs(`/novita/notizie/${fullSlug}`)}
     />

@@ -26,17 +26,12 @@ const lora = Lora({
   variable: "--font-lora",
 });
 
-import type {
-  FooterQuery,
-  HeaderQuery,
-  LayoutContextQuery,
-} from "@/graphql/generated";
-import { getFooter, getHeader, getLayoutContext } from "@/lib/datocms";
+import type { FooterQuery, HeaderQuery } from "@/graphql/generated";
+import { getFooter, getHeader } from "@/lib/datocms";
 import AgentforceMessaging from "@/src/components/AgentforceMessaging";
 import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
 import WebAnalyticsItalia from "@/src/components/WebAnalyticsItalia";
-import { PagesProvider } from "@/src/contexts/PagesContext";
 
 export const metadata: Metadata = {
   title: "PA digitale 2026",
@@ -51,18 +46,15 @@ export default async function RootLayout({
 }) {
   const footerProps = (await getFooter()) as FooterQuery;
   const headerProps = (await getHeader()) as HeaderQuery;
-  const layoutContext = (await getLayoutContext()) as LayoutContextQuery;
 
   return (
     <html lang="it">
       <body
         className={`${titilliumWeb.variable} ${robotoMono.variable} ${lora.variable}`}
       >
-        <PagesProvider data={layoutContext}>
-          <Header props={headerProps} />
-          <main id={"main"}>{children}</main>
-          <Footer props={footerProps} />
-        </PagesProvider>
+        <Header props={headerProps} />
+        <main id={"main"}>{children}</main>
+        <Footer props={footerProps} />
         <AgentforceMessaging />
         <WebAnalyticsItalia />
       </body>
