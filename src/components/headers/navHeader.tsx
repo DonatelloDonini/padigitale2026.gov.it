@@ -1,9 +1,10 @@
 "use client";
 import { Collapse, Header, HeaderToggler, Icon, Nav } from "design-react-kit";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { NavItem, NavLink } from "reactstrap";
 import type { HeaderQuery } from "@/graphql/generated";
+import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 import { useBreakpoint } from "@/src/hooks/useViewport";
 
 export default function NavHeader({
@@ -17,9 +18,27 @@ export default function NavHeader({
   const pathname = usePathname();
   const isDesktop = useBreakpoint("lg");
 
+  // Links navigate client-side now, so the page no longer reloads: close the
+  // mobile menu whenever the route changes (also on back/forward).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpenNav(false);
+  }
+
   useEffect(() => {
     if (isDesktop) setOpenNav(false);
   }, [isDesktop]);
+
+  // design-react-kit's track-focus marks mouse-focused elements with
+  // data-focus-mouse, and bootstrap-italia hides the bottom bar of such nav
+  // links. With client-side navigation the clicked link keeps the focus and is
+  // also the active one, so its active bar would disappear: drop the focus
+  // after a mouse click, as the page reload used to do. Keyboard activation
+  // (detail === 0) keeps the focus.
+  const blurAfterMouseClick = (event: MouseEvent<HTMLElement>) => {
+    if (event.detail > 0) event.currentTarget.blur();
+  };
 
   const mainLinks = props.header?.mainLinks || [];
   const secondaryLinks = props.header?.secondaryLinks || [];
@@ -114,6 +133,8 @@ export default function NavHeader({
                             active={isActiveLinkSpecific(link.slug, mainLinks)}
                           >
                             <NavLink
+                              tag={NoPrefetchLink}
+                              onClick={blurAfterMouseClick}
                               active={isActiveLinkSpecific(
                                 link.slug,
                                 mainLinks,
@@ -137,6 +158,8 @@ export default function NavHeader({
                             className={index === 0 ? "ms-lg-auto" : ""}
                           >
                             <NavLink
+                              tag={NoPrefetchLink}
+                              onClick={blurAfterMouseClick}
                               active={isActiveLinkSpecific(
                                 link.slug,
                                 secondaryLinks,

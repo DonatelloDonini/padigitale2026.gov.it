@@ -1,5 +1,6 @@
 import classNames from "classnames/bind";
 import { Hero as HeroComponent, HeroTitle } from "design-react-kit";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { DataHeroRecord } from "@/graphql/generated";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
@@ -81,21 +82,26 @@ export function HeroWithData({ props }: { props: HeroWithDataProps }) {
                   style={{ minWidth: "114px" }}
                 >
                   <div className="fw-normal h6">Argomento</div>
-                  <a className="fw-semibold h6" href={parentPath}>
+                  <Link
+                    prefetch={false}
+                    className="fw-semibold h6"
+                    href={parentPath}
+                  >
                     {argomento.label}
-                  </a>
+                  </Link>
                 </div>
               )}
               {misura && (
                 <div className={cn("text-secondary h6")}>
                   <div className="fw-normal h6">Misura</div>
-                  <a
+                  <Link
+                    prefetch={false}
                     className="fw-semibold h6"
                     // href={`${misura.basePath || ""}${misura.slug || ""}`}
                     href={`${parentPath}${misura.ancora || ""}`}
                   >
                     {misura.label}
-                  </a>
+                  </Link>
                 </div>
               )}
               {getBadge(props) && (

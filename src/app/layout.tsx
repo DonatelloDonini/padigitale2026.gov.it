@@ -48,7 +48,10 @@ export default async function RootLayout({
   const headerProps = (await getHeader()) as HeaderQuery;
 
   return (
-    <html lang="it">
+    // Bootstrap Italia sets `scroll-behavior: smooth` on :root; this attribute
+    // lets Next.js turn it off during route transitions, so client-side
+    // navigations land on the new page (or its #anchor) without animating.
+    <html lang="it" data-scroll-behavior="smooth">
       <body
         className={`${titilliumWeb.variable} ${robotoMono.variable} ${lora.variable}`}
       >

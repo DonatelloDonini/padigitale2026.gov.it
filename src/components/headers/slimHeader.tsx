@@ -13,12 +13,18 @@ import {
   // LinkListItem,
 } from "design-react-kit";
 import Link from "next/link";
+import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 
 export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
   return (
     <Header theme={theme || ""} type="slim" className={"px-md-4"}>
       <HeaderContent className={"px-0"}>
-        <HeaderBrand responsive href="/" className={"fw-semibold"}>
+        <HeaderBrand
+          responsive
+          tag={NoPrefetchLink}
+          href="/"
+          className={"fw-semibold"}
+        >
           Dipartimento per la trasformazione digitale
         </HeaderBrand>
         <HeaderRightZone>

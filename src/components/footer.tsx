@@ -17,6 +17,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { FooterQuery } from "@/graphql/generated";
 import { ACCESSIBILITY_STATEMENT_URL } from "@/lib/links";
+import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 
 export default function Footer({ props }: { props: FooterQuery }) {
   const footerData = props.footer;
@@ -197,10 +198,11 @@ export default function Footer({ props }: { props: FooterQuery }) {
                   </div>
                   <p>Ricevi via email le novità di PA digitale 2026.</p>
                   <Button
+                    tag={NoPrefetchLink}
                     className="btn-icon"
                     color="primary"
                     outline
-                    href={`/${linkNewsletter.slug}` || "#"}
+                    href={linkNewsletter.slug ? `/${linkNewsletter.slug}` : "#"}
                     title={`Vai alla pagina: ${linkNewsletter.title || ""}`}
                   >
                     <span>Iscriviti</span>

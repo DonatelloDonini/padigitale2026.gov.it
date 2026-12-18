@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Header,
-  HeaderContent,
-  HeaderRightZone,
-  HeaderSearch,
-} from "design-react-kit";
+import { Header, HeaderContent, HeaderRightZone, Icon } from "design-react-kit";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -67,14 +62,23 @@ export default function CenterHeader({
           </div>
         </Link>
         <HeaderRightZone>
-          <HeaderSearch
-            role={"search"}
-            href={"/cerca"}
-            iconName="it-search"
-            label="Cerca"
-            // aria-hidden="true"
+          {/* Same markup as design-react-kit's HeaderSearch, which renders a
+              plain <a> (full page reload): next/link navigates client-side.
+              <search> has an implicit search role (Safari 17+, Chrome 118+). */}
+          <search
+            className="it-search-wrapper"
             aria-label="Cerca negli avvisi, notizie, guide e risorse - Apri la pagina di ricerca"
-          />
+          >
+            <span className="d-none d-md-block">Cerca</span>
+            <Link
+              prefetch={false}
+              href="/cerca"
+              className="search-link rounded-icon"
+              aria-label="Cerca"
+            >
+              <Icon icon="it-search" />
+            </Link>
+          </search>
         </HeaderRightZone>
       </HeaderContent>
     </Header>
