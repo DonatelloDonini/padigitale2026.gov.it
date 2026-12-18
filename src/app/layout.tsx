@@ -27,35 +27,11 @@ const lora = Lora({
 });
 
 import type {
-  AllDatisQuery,
-  AllEnteBeneficiariosQuery,
-  AllEntePromotoresQuery,
-  AllFaqsQuery,
-  AllGuidelinesQuery,
-  AllMisurasQuery,
-  AllNewsQuery,
-  AllPagesQuery,
-  AllResourcesQuery,
-  AllSupportosQuery,
-  AllUpdatesQuery,
   FooterQuery,
   HeaderQuery,
+  LayoutContextQuery,
 } from "@/graphql/generated";
-import {
-  getAllDatis,
-  getAllEnteBeneficiarios,
-  getAllEntePromotores,
-  getAllFaqs,
-  getAllGuidelines,
-  getAllMisuras,
-  getAllNews,
-  getAllPages,
-  getAllResources,
-  getAllSupportos,
-  getAllUpdates,
-  getFooter,
-  getHeader,
-} from "@/lib/datocms";
+import { getFooter, getHeader, getLayoutContext } from "@/lib/datocms";
 import AgentforceMessaging from "@/src/components/AgentforceMessaging";
 import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
@@ -75,38 +51,14 @@ export default async function RootLayout({
 }) {
   const footerProps = (await getFooter()) as FooterQuery;
   const headerProps = (await getHeader()) as HeaderQuery;
-  const pages = (await getAllPages()) as AllPagesQuery;
-  const faqs = (await getAllFaqs()) as AllFaqsQuery;
-  const supportos = (await getAllSupportos()) as AllSupportosQuery;
-  const news = (await getAllNews()) as AllNewsQuery;
-  const resources = (await getAllResources()) as AllResourcesQuery;
-  const misuras = (await getAllMisuras()) as AllMisurasQuery;
-  const enteBeneficiarios =
-    (await getAllEnteBeneficiarios()) as AllEnteBeneficiariosQuery;
-  const entePromotores =
-    (await getAllEntePromotores()) as AllEntePromotoresQuery;
-  const updates = (await getAllUpdates()) as AllUpdatesQuery;
-  const datis = (await getAllDatis()) as AllDatisQuery;
-  const guidelines = (await getAllGuidelines()) as AllGuidelinesQuery;
+  const layoutContext = (await getLayoutContext()) as LayoutContextQuery;
 
   return (
     <html lang="it">
       <body
         className={`${titilliumWeb.variable} ${robotoMono.variable} ${lora.variable}`}
       >
-        <PagesProvider
-          pages={pages}
-          faqs={faqs}
-          supportos={supportos}
-          news={news}
-          resources={resources}
-          enteBeneficiarios={enteBeneficiarios}
-          entePromotores={entePromotores}
-          misuras={misuras}
-          updates={updates}
-          datis={datis}
-          guidelines={guidelines}
-        >
+        <PagesProvider data={layoutContext}>
           <Header props={headerProps} />
           <main id={"main"}>{children}</main>
           <Footer props={footerProps} />

@@ -37,6 +37,7 @@ import {
   FooterDocument,
   GuidelineDocument,
   HeaderDocument,
+  LayoutContextDocument,
   MisuraDocument,
   type MisuraQueryVariables,
   NewsDocument,
@@ -258,6 +259,38 @@ export const getAllNews = unstable_cache(
   ["getAllNews"],
   {
     tags: ["news"],
+  },
+);
+
+export const getLayoutContext = unstable_cache(
+  async () => {
+    await sendPostToBetterStack({
+      message: "getLayoutContext called",
+      level: "info",
+      metadata: {
+        function: "getLayoutContext",
+      },
+    });
+    return await executeQueryWithAutoPagination(
+      LayoutContextDocument,
+      getOptions(`fn_name:getLayoutContext`),
+    );
+  },
+  ["getLayoutContext"],
+  {
+    tags: [
+      "pages",
+      "faqs",
+      "supportos",
+      "resources",
+      "dati",
+      "news",
+      "updates",
+      "guidelines",
+      "misura",
+      "beneficiari",
+      "promotores",
+    ],
   },
 );
 

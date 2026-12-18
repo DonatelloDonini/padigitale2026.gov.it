@@ -1,32 +1,20 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import type {
-  AllDatisQuery,
-  AllEnteBeneficiariosQuery,
-  AllEntePromotoresQuery,
-  AllFaqsQuery,
-  AllGuidelinesQuery,
-  AllMisurasQuery,
-  AllNewsQuery,
-  AllPagesQuery,
-  AllResourcesQuery,
-  AllSupportosQuery,
-  AllUpdatesQuery,
-} from "@/graphql/generated";
+import { createContext, useContext, useMemo } from "react";
+import type { LayoutContextQuery } from "@/graphql/generated";
 
 interface PagesContextType {
-  pages: AllPagesQuery;
-  faqs: AllFaqsQuery;
-  supportos: AllSupportosQuery;
-  news: AllNewsQuery;
-  resources: AllResourcesQuery;
-  guidelines: AllGuidelinesQuery;
-  enteBeneficiarios: AllEnteBeneficiariosQuery;
-  entePromotores: AllEntePromotoresQuery;
-  misuras: AllMisurasQuery;
-  updates: AllUpdatesQuery;
-  datis: AllDatisQuery;
+  pages: Pick<LayoutContextQuery, "allPages">;
+  faqs: Pick<LayoutContextQuery, "allFaqs">;
+  supportos: Pick<LayoutContextQuery, "allSupportos">;
+  news: Pick<LayoutContextQuery, "allNews">;
+  resources: Pick<LayoutContextQuery, "allResources">;
+  guidelines: Pick<LayoutContextQuery, "allGuidelines">;
+  enteBeneficiarios: Pick<LayoutContextQuery, "allEnteBeneficiarios">;
+  entePromotores: Pick<LayoutContextQuery, "allEntePromotores">;
+  misuras: Pick<LayoutContextQuery, "allMisuras">;
+  updates: Pick<LayoutContextQuery, "allUpdates">;
+  datis: Pick<LayoutContextQuery, "allDatis">;
 }
 
 export const PagesContext = createContext<PagesContextType | null>(null);
@@ -43,50 +31,27 @@ export function usePages() {
 
 interface PagesProviderProps {
   children: React.ReactNode;
-  pages: AllPagesQuery;
-  faqs: AllFaqsQuery;
-  supportos: AllSupportosQuery;
-  news: AllNewsQuery;
-  resources: AllResourcesQuery;
-  guidelines: AllGuidelinesQuery;
-  enteBeneficiarios: AllEnteBeneficiariosQuery;
-  entePromotores: AllEntePromotoresQuery;
-  misuras: AllMisurasQuery;
-  updates: AllUpdatesQuery;
-  datis: AllDatisQuery;
+  data: LayoutContextQuery;
 }
 
-export function PagesProvider({
-  children,
-  pages,
-  faqs,
-  supportos,
-  news,
-  resources,
-  guidelines,
-  enteBeneficiarios,
-  entePromotores,
-  misuras,
-  updates,
-  datis,
-}: PagesProviderProps) {
+export function PagesProvider({ children, data }: PagesProviderProps) {
+  const value = useMemo<PagesContextType>(
+    () => ({
+      pages: { allPages: data.allPages },
+      faqs: { allFaqs: data.allFaqs },
+      supportos: { allSupportos: data.allSupportos },
+      news: { allNews: data.allNews },
+      resources: { allResources: data.allResources },
+      guidelines: { allGuidelines: data.allGuidelines },
+      enteBeneficiarios: { allEnteBeneficiarios: data.allEnteBeneficiarios },
+      entePromotores: { allEntePromotores: data.allEntePromotores },
+      misuras: { allMisuras: data.allMisuras },
+      updates: { allUpdates: data.allUpdates },
+      datis: { allDatis: data.allDatis },
+    }),
+    [data],
+  );
   return (
-    <PagesContext.Provider
-      value={{
-        pages,
-        faqs,
-        supportos,
-        news,
-        resources,
-        guidelines,
-        enteBeneficiarios,
-        entePromotores,
-        misuras,
-        updates,
-        datis,
-      }}
-    >
-      {children}
-    </PagesContext.Provider>
+    <PagesContext.Provider value={value}>{children}</PagesContext.Provider>
   );
 }

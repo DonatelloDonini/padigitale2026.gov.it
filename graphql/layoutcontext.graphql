@@ -1,0 +1,96 @@
+#import "./fragments.graphql"
+
+query LayoutContext {
+  allPages(first: 500) {
+    id
+    slug
+    title
+  }
+  allFaqs(first: 500) {
+    id
+    slug
+    title
+  }
+  allSupportos(first: 500) {
+    id
+    slug
+    title
+  }
+  allResources(first: 500) {
+    id
+    slug
+    title
+  }
+  allDatis(first: 500) {
+    id
+    slug
+    title
+  }
+  allNews(first: 500, orderBy: customUpdateDate_DESC) {
+    id
+    slug
+    title
+    summary
+    customUpdateDate
+    externalLink
+  }
+  allUpdates(first: 200, orderBy: customUpdateDate_DESC) {
+    __typename
+    _createdAt
+    _updatedAt
+    id
+    title
+    customUpdateDate
+    idAvvisoSalesforce
+    beneficiari {
+      label
+      id
+    }
+    cta {
+      ...ButtonFragment
+    }
+  }
+  allGuidelines(first: 200) {
+    __typename
+    _createdAt
+    _updatedAt
+    id
+    title
+    descrizione
+    customUpdateDate
+    allegato {
+      id
+      size
+      filename
+      url
+      format
+    }
+    beneficiari {
+      label
+      id
+      labelSalesforce
+    }
+    misura {
+      label
+      slug
+      basePath
+      idSalesforce
+      pacchetto
+    }
+  }
+  allMisuras(orderBy: label_ASC) {
+    label
+    id
+    pacchetto
+    idSalesforce
+  }
+  allEnteBeneficiarios(orderBy: label_ASC) {
+    label
+    labelSalesforce
+    id
+  }
+  allEntePromotores(orderBy: label_ASC) {
+    label
+    id
+  }
+}
