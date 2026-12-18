@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { generateNewsStaticParams, getNewsData } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
 
@@ -51,5 +52,11 @@ export default async function NewsPage({
   // editors may later add content and remove the link)
   if (page.externalLink) redirect(page.externalLink);
 
-  return <ModularContent content={{ page }} pageContentType="news" />;
+  return (
+    <ModularContent
+      content={{ page }}
+      pageContentType="news"
+      breadcrumbs={await getBreadcrumbs(`/novita/notizie/${fullSlug}`)}
+    />
+  );
 }

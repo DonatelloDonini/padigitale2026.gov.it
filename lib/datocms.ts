@@ -32,6 +32,7 @@ import {
   AllUpdatesDocument,
   ArgomentoDocument,
   type ArgomentoQueryVariables,
+  BreadcrumbTitlesDocument,
   DatiDocument,
   FaqDocument,
   FooterDocument,
@@ -279,11 +280,6 @@ export const getLayoutContext = unstable_cache(
   ["getLayoutContext"],
   {
     tags: [
-      "pages",
-      "faqs",
-      "supportos",
-      "resources",
-      "dati",
       "news",
       "updates",
       "guidelines",
@@ -291,6 +287,26 @@ export const getLayoutContext = unstable_cache(
       "beneficiari",
       "promotores",
     ],
+  },
+);
+
+export const getBreadcrumbTitles = unstable_cache(
+  async () => {
+    await sendPostToBetterStack({
+      message: "getBreadcrumbTitles called",
+      level: "info",
+      metadata: {
+        function: "getBreadcrumbTitles",
+      },
+    });
+    return await executeQueryWithAutoPagination(
+      BreadcrumbTitlesDocument,
+      getOptions(`fn_name:getBreadcrumbTitles`),
+    );
+  },
+  ["getBreadcrumbTitles"],
+  {
+    tags: ["pages", "faqs", "supportos", "resources", "dati", "news"],
   },
 );
 

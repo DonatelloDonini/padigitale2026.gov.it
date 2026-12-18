@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { getDatiData } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
 
@@ -30,5 +31,11 @@ export default async function OpenDataPage() {
 
   const { page } = pageData;
 
-  return <ModularContent content={{ page }} pageContentType="dati" />;
+  return (
+    <ModularContent
+      content={{ page }}
+      pageContentType="dati"
+      breadcrumbs={await getBreadcrumbs("/open-data")}
+    />
+  );
 }

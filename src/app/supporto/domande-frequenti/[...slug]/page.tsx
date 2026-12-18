@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { faq, faqWithOption } from "@/lib/datocms";
 import { generateFaqStaticParams } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
@@ -81,7 +82,15 @@ export default async function FaqPage({
 
     const { page } = pageData;
 
-    return <ModularContent content={{ page }} pageContentType="supporto" />;
+    return (
+      <ModularContent
+        content={{ page }}
+        pageContentType="supporto"
+        breadcrumbs={
+          await getBreadcrumbs(`/supporto/domande-frequenti/${fullSlug}`)
+        }
+      />
+    );
   }
 
   // Per le FAQ vere, usa getFaqData
@@ -91,5 +100,13 @@ export default async function FaqPage({
 
   const faq = pageData.faq;
 
-  return <ModularContent content={{ page: faq }} pageContentType="faq" />;
+  return (
+    <ModularContent
+      content={{ page: faq }}
+      pageContentType="faq"
+      breadcrumbs={
+        await getBreadcrumbs(`/supporto/domande-frequenti/${fullSlug}`)
+      }
+    />
+  );
 }

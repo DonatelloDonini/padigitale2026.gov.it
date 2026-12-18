@@ -1,31 +1,6 @@
 #import "./fragments.graphql"
 
 query LayoutContext {
-  allPages(first: 500) {
-    id
-    slug
-    title
-  }
-  allFaqs(first: 500) {
-    id
-    slug
-    title
-  }
-  allSupportos(first: 500) {
-    id
-    slug
-    title
-  }
-  allResources(first: 500) {
-    id
-    slug
-    title
-  }
-  allDatis(first: 500) {
-    id
-    slug
-    title
-  }
   allNews(first: 500, orderBy: customUpdateDate_DESC) {
     id
     slug

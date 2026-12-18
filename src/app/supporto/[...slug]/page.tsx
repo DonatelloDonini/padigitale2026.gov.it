@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import {
   generateSupportoStaticParams,
   getPageData,
@@ -57,5 +58,11 @@ export default async function SupportoPage({
 
   const { page } = pageData;
 
-  return <ModularContent content={{ page }} pageContentType="supporto" />;
+  return (
+    <ModularContent
+      content={{ page }}
+      pageContentType="supporto"
+      breadcrumbs={await getBreadcrumbs(`/supporto/${fullSlug}`)}
+    />
+  );
 }

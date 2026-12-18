@@ -1,0 +1,26 @@
+query BreadcrumbTitles {
+  allPages(first: 500) {
+    slug
+    title
+  }
+  allFaqs(first: 500) {
+    slug
+    title
+  }
+  allSupportos(first: 500) {
+    slug
+    title
+  }
+  allResources(first: 500) {
+    slug
+    title
+  }
+  allDatis(first: 500) {
+    slug
+    title
+  }
+  allNews(first: 500) {
+    slug
+    title
+  }
+}

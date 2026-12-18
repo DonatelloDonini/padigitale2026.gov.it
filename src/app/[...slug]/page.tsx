@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import {
   generatePageStaticParams,
   getPageData,
@@ -68,7 +69,13 @@ export default async function Page({
 
     const { page } = pageData;
 
-    return <ModularContent content={{ page }} pageContentType="supporto" />;
+    return (
+      <ModularContent
+        content={{ page }}
+        pageContentType="supporto"
+        breadcrumbs={await getBreadcrumbs(`/${slug.join("/")}`)}
+      />
+    );
   }
 
   // Per tutte le altre pagine, usa getPageData
@@ -78,5 +85,11 @@ export default async function Page({
 
   const { page } = pageData;
 
-  return <ModularContent content={{ page }} pageContentType="page" />;
+  return (
+    <ModularContent
+      content={{ page }}
+      pageContentType="page"
+      breadcrumbs={await getBreadcrumbs(`/${slug.join("/")}`)}
+    />
+  );
 }
