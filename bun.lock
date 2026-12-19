@@ -9,7 +9,7 @@
         "@datocms/cma-client": "6.11.0",
         "@google-recaptcha/react": "2.5.3",
         "@marsidev/react-turnstile": "1.7.0",
-        "@socialgouv/matomo-next": "1.14.2",
+        "@socialgouv/matomo-next": "1.15.1",
         "algoliasearch": "5.67.0",
         "bootstrap-italia": "2.18.3",
         "classnames": "2.5.1",
@@ -458,7 +458,7 @@
 
     "@sindresorhus/is": ["@sindresorhus/is@4.6.0", "", {}, "sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw=="],
 
-    "@socialgouv/matomo-next": ["@socialgouv/matomo-next@1.14.2", "", { "peerDependencies": { "next": ">= 13.0.0", "react": ">= 18.0.0" } }, "sha512-K7blGIQdkV9+ihxxtR/ABxeMsTTet/MiIluPW7BMkBBmoTOhWKzIfxzjc1MrLvZHC5aInCLeuNdW8hRMi4jkog=="],
+    "@socialgouv/matomo-next": ["@socialgouv/matomo-next@1.15.1", "", { "peerDependencies": { "next": ">= 13.0.0", "react": ">= 18.0.0" } }, "sha512-bbVXNV+rq0nK2DXPcnGGJITGWFwHKG1pZ12BUhBiW/wn/d58IWjKKAh4KlFtwVT9RpD4bzlh7Bg1X1LjsAKAfA=="],
 
     "@splidejs/react-splide": ["@splidejs/react-splide@0.7.12", "", { "dependencies": { "@splidejs/splide": "^4.1.3" } }, "sha512-UfXH+j47jsMc4x5HA/aOwuuHPqn6y9+ZTNYPWDRD8iLKvIVMZlzq2unjUEvyDAU+TTVPZOXkG2Ojeoz0P4AkZw=="],
 

@@ -20,7 +20,7 @@
     "@datocms/cma-client": "6.11.0",
     "@google-recaptcha/react": "2.5.3",
     "@marsidev/react-turnstile": "1.7.0",
-    "@socialgouv/matomo-next": "1.14.2",
+    "@socialgouv/matomo-next": "1.15.1",
     "algoliasearch": "5.67.0",
     "bootstrap-italia": "2.18.3",
     "classnames": "2.5.1",
