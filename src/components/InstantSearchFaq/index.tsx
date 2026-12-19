@@ -175,7 +175,7 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
           <Link
             prefetch={false}
             className="btn btn-sm btn-outline-primary"
-            href={`/cerca?q=${query}&filters=faq`}
+            href={`/cerca?q=${encodeURIComponent(query)}&filters=faq`}
             target={"_self"}
             title={
               results.items.length > 1 ? "Vai ai risultati" : "Vai al risultato"
