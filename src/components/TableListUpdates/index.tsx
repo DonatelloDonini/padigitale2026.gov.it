@@ -79,12 +79,6 @@ export function TableListUpdates({
     // remove before commit
   }
 
-  if (showLastItems) {
-    if (updates.length > 6) {
-      updates = updates.slice(0, 6);
-    }
-  }
-
   const filtersIds: string[] = filterByInstitute?.length
     ? filterByInstitute.map((i) => i.id)
     : [];
@@ -100,6 +94,12 @@ export function TableListUpdates({
       }
       return found;
     });
+  }
+
+  if (showLastItems) {
+    if (updates.length > 6) {
+      updates = updates.slice(0, 6);
+    }
   }
 
   const getButtonHref = (button: ButtonRecord) => {
