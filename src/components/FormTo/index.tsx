@@ -333,10 +333,7 @@ export function FormTo({ props }: { props: FormToRecord }) {
 
             <p className="text-muted mt-5">
               Cliccando su INVIA dichiaro di aver letto e compreso{" "}
-              <Link
-                prefetch={false}
-                href="/informativa-privacy"
-              >
+              <Link prefetch={false} href="/informativa-privacy">
                 l&apos;informativa privacy
               </Link>
             </p>

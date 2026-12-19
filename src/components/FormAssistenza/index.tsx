@@ -501,10 +501,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
             <p className="text-muted mt-5">
               Cliccando su &quot;Invia richiesta&quot; dichiaro di aver letto e
               compreso{" "}
-              <Link
-                prefetch={false}
-                href="/informativa-privacy"
-              >
+              <Link prefetch={false} href="/informativa-privacy">
                 l&apos;informativa privacy
               </Link>
               .
