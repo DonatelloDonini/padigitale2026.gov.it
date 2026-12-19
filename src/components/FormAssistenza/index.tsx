@@ -503,7 +503,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
               compreso{" "}
               <Link
                 prefetch={false}
-                href="https://padigitale2026-gov-it-develop.vercel.app/informativa-privacy"
+                href="/informativa-privacy"
               >
                 l&apos;informativa privacy
               </Link>

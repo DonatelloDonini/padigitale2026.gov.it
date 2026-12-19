@@ -253,7 +253,7 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
               Cliccando su INVIA dichiaro di aver letto e compreso{" "}
               <Link
                 prefetch={false}
-                href="https://padigitale2026-gov-it-develop.vercel.app/informativa-privacy"
+                href="/informativa-privacy"
               >
                 l&apos;informativa privacy
               </Link>
