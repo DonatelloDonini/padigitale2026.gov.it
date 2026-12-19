@@ -15,6 +15,7 @@ import {
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   type HTMLAttributeAnchorTarget,
+  type ReactNode,
   Suspense,
   useEffect,
   useRef,
@@ -240,7 +241,8 @@ function SearchInput({
           suggestion && showSuggestions ? "search-suggestions" : undefined
         }
       />
-      {status === "loading" && (
+      {/* Nothing to report for the empty search InstantSearch runs on load */}
+      {status === "loading" && query && (
         <div role="status" aria-live="polite">
           Caricamento...
         </div>
@@ -532,10 +534,11 @@ function SearchResults({
  */
 export function HeroSearch({ props }: { props: HeroSearchRecord }) {
   // useSearchParams() requires a Suspense boundary on statically rendered
-  // pages. Nothing is lost on the server: <InstantSearch> renders nothing
-  // there anyway.
+  // pages. Its fallback, the one rendered on the server, is a static copy of
+  // the hero (breadcrumbs, h1, description, inert search box): the search
+  // itself only exists in the browser.
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<StaticHero props={props} />}>
       <HeroSearchContent props={props} />
     </Suspense>
   );
@@ -637,51 +640,130 @@ function HeroSearchContent({ props }: { props: HeroSearchRecord }) {
     navigate({ page: newPage });
   };
 
+  // <InstantSearch> renders nothing until its search instance starts, in an
+  // effect after mount: until then keep the static hero, which the live one
+  // replaces in the same update, so the page does not jump.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
-    <InstantSearch
-      searchClient={searchClient}
-      indexName={algoliaIndexName}
-      initialUiState={{
-        [algoliaIndexName as string]: {
-          page: 0,
-        },
-      }}
-    >
-      <Configure hitsPerPage={1000} />
-      <HeroComponent className={cn("wrapper")}>
-        <div className={"container-xxl px-md-4 position-relative"}>
-          <div className={"row"}>
-            {!hideBreadcrumbs && (
-              <section className={cn("pt-2 col-12")}>
-                <Breadcrumbs lightTheme />
-              </section>
-            )}
-            <div className={"pb-4 col-12 text-center"}>
-              {title && <HeroTitle className={cn("h1")}>{title}</HeroTitle>}
-              {description && <p className={cn("lead h6")}>{description}</p>}
-              <div className={cn("col-12 col-md-7 mx-auto my-5")}>
-                <SearchInput
-                  suggestion={suggestion || ({} as SearchSuggestionRecord)}
-                  onSearch={handleSearch}
-                  urlQuery={query}
-                  onReset={handleReset}
-                />
-              </div>
-            </div>
+    <>
+      {!mounted && <StaticHero props={props} query={query} />}
+      <InstantSearch
+        searchClient={searchClient}
+        indexName={algoliaIndexName}
+        initialUiState={{
+          [algoliaIndexName as string]: {
+            page: 0,
+          },
+        }}
+      >
+        <Configure hitsPerPage={1000} />
+        <HeroLayout
+          title={title}
+          description={description}
+          hideBreadcrumbs={hideBreadcrumbs}
+        >
+          <SearchInput
+            suggestion={suggestion || ({} as SearchSuggestionRecord)}
+            onSearch={handleSearch}
+            urlQuery={query}
+            onReset={handleReset}
+          />
+        </HeroLayout>
+        <div className={resultsWrapperClassName}>
+          <Filters
+            selectedFilters={selectedFilters}
+            onFilterChange={handleFilterChange}
+          />
+          <SearchResults
+            selectedFilters={selectedFilters}
+            currentPage={page}
+            onPageChange={handlePageChange}
+          />
+        </div>
+      </InstantSearch>
+    </>
+  );
+}
+
+const resultsWrapperClassName = cn("col-12 col-md-7 mx-auto my-5");
+
+function HeroLayout({
+  title,
+  description,
+  hideBreadcrumbs,
+  children,
+}: {
+  title: HeroSearchRecord["title"];
+  description: HeroSearchRecord["description"];
+  hideBreadcrumbs: HeroSearchRecord["hideBreadcrumbs"];
+  children: ReactNode;
+}) {
+  return (
+    <HeroComponent className={cn("wrapper")}>
+      <div className={"container-xxl px-md-4 position-relative"}>
+        <div className={"row"}>
+          {!hideBreadcrumbs && (
+            <section className={cn("pt-2 col-12")}>
+              <Breadcrumbs lightTheme />
+            </section>
+          )}
+          <div className={"pb-4 col-12 text-center"}>
+            {title && <HeroTitle className={cn("h1")}>{title}</HeroTitle>}
+            {description && <p className={cn("lead h6")}>{description}</p>}
+            <div className={cn("col-12 col-md-7 mx-auto my-5")}>{children}</div>
           </div>
         </div>
-      </HeroComponent>
-      <div className={cn("col-12 col-md-7 mx-auto my-5")}>
-        <Filters
-          selectedFilters={selectedFilters}
-          onFilterChange={handleFilterChange}
-        />
-        <SearchResults
-          selectedFilters={selectedFilters}
-          currentPage={page}
-          onPageChange={handlePageChange}
-        />
       </div>
-    </InstantSearch>
+    </HeroComponent>
+  );
+}
+
+/**
+ * The hero with an inert copy of the SearchInput markup on its first render,
+ * shown (and server-rendered) until the live search box is available.
+ */
+function StaticHero({
+  props,
+  query = "",
+}: {
+  props: HeroSearchRecord;
+  query?: string;
+}) {
+  const { title, description, hideBreadcrumbs = false } = props;
+  return (
+    <>
+      <HeroLayout
+        title={title}
+        description={description}
+        hideBreadcrumbs={hideBreadcrumbs}
+      >
+        <div className={cn("search-container")}>
+          <Input
+            buttonRight={
+              <Button color="primary" disabled={!query || query.length < 3}>
+                Cerca
+              </Button>
+            }
+            hasButtonRight
+            hasIconLeft
+            iconLeft={
+              <Icon aria-hidden color="primary" icon="it-search" size="sm" />
+            }
+            id="search"
+            label="Scrivi almeno 3 caratteri per cercare"
+            type="text"
+            wrapperClassName={cn("mb-0")}
+            value={query}
+            onChange={() => {}}
+          />
+        </div>
+      </HeroLayout>
+      {/* Same (empty) wrapper as the results: its margins take space */}
+      <div className={resultsWrapperClassName} />
+    </>
   );
 }
