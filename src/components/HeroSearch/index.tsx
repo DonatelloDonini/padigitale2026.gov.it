@@ -12,9 +12,10 @@ import {
   Label,
   Pager,
 } from "design-react-kit";
-import { useRouter } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   type HTMLAttributeAnchorTarget,
+  Suspense,
   useEffect,
   useRef,
   useState,
@@ -62,12 +63,12 @@ const cn = classNames.bind(styles);
 function SearchInput({
   suggestion,
   onSearch,
-  initialQuery,
+  urlQuery,
   onReset,
 }: {
   suggestion: SearchSuggestionRecord;
   onSearch: (query: string) => void;
-  initialQuery?: string;
+  urlQuery: string;
   onReset: () => void;
 }) {
   const { query, refine } = useSearchBox();
@@ -75,7 +76,7 @@ function SearchInput({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [inputValue, setInputValue] = useState(initialQuery || "");
+  const [inputValue, setInputValue] = useState(urlQuery);
   const { isMobile, isTablet } = useViewport();
 
   // Focus the input on component mount
@@ -88,12 +89,26 @@ function SearchInput({
     }
   }, []);
 
-  // Set initial query from URL if present
+  // Follow the query in the URL: on load, and when it changes through
+  // back/forward navigation. Only actual URL changes are applied, so what the
+  // user is typing is never overwritten.
+  const appliedQuery = useRef<string | null>(null);
   useEffect(() => {
-    if (initialQuery) {
-      refine(initialQuery);
-    }
-  }, [initialQuery, refine]);
+    if (appliedQuery.current === urlQuery) return;
+    const isFirstRun = appliedQuery.current === null;
+    appliedQuery.current = urlQuery;
+    // A plain load (no ?q=) has nothing to apply
+    if (isFirstRun && !urlQuery) return;
+    setInputValue(urlQuery);
+    refine(urlQuery);
+  }, [urlQuery, refine]);
+
+  // Searches started here are already applied: the URL change they cause
+  // must not run them again.
+  const search = (term: string) => {
+    appliedQuery.current = term;
+    refine(term);
+  };
 
   // Handle clicks outside the search container
   useEffect(() => {
@@ -145,7 +160,7 @@ function SearchInput({
 
   const handleSearch = () => {
     if (inputValue && inputValue.length >= 3) {
-      refine(inputValue);
+      search(inputValue);
       onSearch(inputValue);
       setShowSuggestions(false);
     }
@@ -153,15 +168,14 @@ function SearchInput({
 
   const handleSuggestionClick = (term: string) => {
     setInputValue(term);
-    refine(term);
+    search(term);
     onSearch(term);
     setShowSuggestions(false);
   };
 
   const handleReset = () => {
     setInputValue("");
-    refine("");
-    onSearch("");
+    search("");
     onReset();
     setShowSuggestions(false);
   };
@@ -333,52 +347,17 @@ function Filters({
   );
 }
 
-function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
+function SearchResults({
+  selectedFilters,
+  currentPage,
+  onPageChange,
+}: {
+  selectedFilters: string[];
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}) {
   const { results } = useHits();
   const { query } = useSearchBox();
-  const router = useRouter();
-  const [mounted, setMounted] = useState(false);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const previousFilters = useRef<string[] | null>(null);
-
-  // Inizializza il componente e leggi la pagina dall'URL
-  useEffect(() => {
-    setMounted(true);
-    const searchParams = new URLSearchParams(window.location.search);
-    const page = searchParams.get("page");
-    if (page) {
-      setCurrentPage(parseInt(page, 10));
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!mounted || previousFilters.current === selectedFilters) return;
-    previousFilters.current = selectedFilters;
-
-    if (currentPage > 1) {
-      setCurrentPage(1);
-      const searchParams = new URLSearchParams(window.location.search);
-      searchParams.delete("page");
-      router.push(`${window.location.pathname}?${searchParams.toString()}`, {
-        scroll: false,
-      });
-    }
-  }, [selectedFilters, currentPage, mounted, router]);
-
-  // Aggiorna l'URL quando cambia la pagina
-  useEffect(() => {
-    if (mounted) {
-      const searchParams = new URLSearchParams(window.location.search);
-      if (currentPage > 1) {
-        searchParams.set("page", currentPage.toString());
-      } else {
-        searchParams.delete("page");
-      }
-      router.push(`${window.location.pathname}?${searchParams.toString()}`, {
-        scroll: false,
-      });
-    }
-  }, [currentPage, mounted, router]);
 
   if (!query) return null;
 
@@ -509,7 +488,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
               <Pager aria-label="Naviga tra le pagine dei risultati">
                 <PaginationItem disabled={currentPage <= 1}>
                   <PaginationLink
-                    onClick={() => setCurrentPage(currentPage - 1)}
+                    onClick={() => onPageChange(currentPage - 1)}
                     aria-label="Vai alla pagina precedente"
                   >
                     <span className="visually-hidden">Pagina precedente</span>
@@ -522,7 +501,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                       <PaginationLink
                         aria-current={currentPage === page ? "page" : undefined}
                         aria-label={`Vai alla pagina ${page}`}
-                        onClick={() => setCurrentPage(page)}
+                        onClick={() => onPageChange(page)}
                       >
                         {page}
                       </PaginationLink>
@@ -531,7 +510,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                 )}
                 <PaginationItem disabled={currentPage >= totalPages}>
                   <PaginationLink
-                    onClick={() => setCurrentPage(currentPage + 1)}
+                    onClick={() => onPageChange(currentPage + 1)}
                     aria-label="Vai alla pagina successiva"
                   >
                     <span className="visually-hidden">Pagina successiva</span>
@@ -552,76 +531,110 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
  * It integrates with Algolia for search functionality and manages URL updates
  */
 export function HeroSearch({ props }: { props: HeroSearchRecord }) {
-  const { title, description, hideBreadcrumbs = false, suggestion } = props;
-  const router = useRouter();
-  const [mounted, setMounted] = useState(false);
-  const [initialQuery, setInitialQuery] = useState<string>();
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  // useSearchParams() requires a Suspense boundary on statically rendered
+  // pages. Nothing is lost on the server: <InstantSearch> renders nothing
+  // there anyway.
+  return (
+    <Suspense fallback={null}>
+      <HeroSearchContent props={props} />
+    </Suspense>
+  );
+}
 
-  // Initialize component and read query and filters from URL
-  useEffect(() => {
-    setMounted(true);
-    const searchParams = new URLSearchParams(window.location.search);
-    const query = searchParams.get("q");
-    const filters = searchParams.get("filters");
+type SearchUrlChanges = {
+  q?: string | null;
+  filters?: string[];
+  page?: number;
+};
 
-    if (query) {
-      setInitialQuery(query);
+/** Reads the search state from the URL search params. */
+function readSearchState(params: URLSearchParams) {
+  const filters = params.get("filters");
+  return {
+    params,
+    query: params.get("q") ?? "",
+    filters: filters ? filters.split(",") : [],
+    page: Math.max(1, Number.parseInt(params.get("page") ?? "", 10) || 1),
+  };
+}
+
+/**
+ * The search state (query, content type filters, page) lives in the URL:
+ * ?q=…&filters=a,b&page=n, so back/forward navigation updates the search
+ * too, and every user action is a single history entry.
+ *
+ * Next.js syncs useSearchParams() with history.pushState() a couple of frames
+ * later, so a local copy makes user actions show at once; it follows the URL
+ * whenever the URL changes on its own (back/forward).
+ */
+function useSearchUrlState() {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const urlSearch = searchParams.toString();
+
+  const [state, setState] = useState(() =>
+    readSearchState(new URLSearchParams(urlSearch)),
+  );
+  const [lastUrlSearch, setLastUrlSearch] = useState(urlSearch);
+  if (urlSearch !== lastUrlSearch) {
+    setLastUrlSearch(urlSearch);
+    setState(readSearchState(new URLSearchParams(urlSearch)));
+  }
+
+  const navigate = (changes: SearchUrlChanges) => {
+    const next = new URLSearchParams(state.params);
+    const set = (key: string, value: string | null | undefined) => {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    };
+    if ("q" in changes) set("q", changes.q);
+    if ("filters" in changes) set("filters", changes.filters?.join(","));
+    if ("page" in changes) {
+      set("page", changes.page && changes.page > 1 ? `${changes.page}` : null);
     }
-    if (filters) {
-      setSelectedFilters(filters.split(","));
-    }
-  }, []);
-
-  // Update URL with search query and filters
-  const handleSearch = (query: string) => {
-    if (mounted) {
-      // Reset filters when performing a new search
-      setSelectedFilters([]);
-
-      const searchParams = new URLSearchParams(window.location.search);
-      searchParams.set("q", query);
-      searchParams.delete("filters"); // Remove filters from URL
-      router.push(`${window.location.pathname}?${searchParams.toString()}`, {
-        scroll: false,
-      });
-    }
+    setState(readSearchState(next));
+    const search = next.toString();
+    // Native pushState: synced by Next.js with useSearchParams() without the
+    // server round trip of router.push()
+    window.history.pushState(
+      null,
+      "",
+      search ? `${pathname}?${search}` : pathname,
+    );
   };
 
+  return { ...state, navigate };
+}
+
+function HeroSearchContent({ props }: { props: HeroSearchRecord }) {
+  const { title, description, hideBreadcrumbs = false, suggestion } = props;
+  const {
+    query,
+    filters: selectedFilters,
+    page,
+    navigate,
+  } = useSearchUrlState();
+
+  // A new search clears the filters and goes back to the first page
+  const handleSearch = (newQuery: string) => {
+    navigate({ q: newQuery, filters: [], page: 1 });
+  };
+
+  // A filter change goes back to the first page
   const handleFilterChange = (contentType: string, checked: boolean) => {
-    let newFilters: string[];
-    if (checked) {
-      newFilters = [...selectedFilters, contentType];
-    } else {
-      newFilters = selectedFilters.filter((filter) => filter !== contentType);
-    }
-
-    setSelectedFilters(newFilters);
-
-    if (mounted) {
-      const searchParams = new URLSearchParams(window.location.search);
-      if (newFilters.length > 0) {
-        searchParams.set("filters", newFilters.join(","));
-      } else {
-        searchParams.delete("filters");
-      }
-      router.push(`${window.location.pathname}?${searchParams.toString()}`, {
-        scroll: false,
-      });
-    }
+    const newFilters = checked
+      ? [...selectedFilters, contentType]
+      : selectedFilters.filter((filter) => filter !== contentType);
+    navigate({ filters: newFilters, page: 1 });
   };
 
   const handleReset = () => {
-    setSelectedFilters([]);
-    if (mounted) {
-      const searchParams = new URLSearchParams(window.location.search);
-      searchParams.delete("q");
-      searchParams.delete("filters");
-      const newUrl = searchParams.toString()
-        ? `${window.location.pathname}?${searchParams.toString()}`
-        : window.location.pathname;
-      router.push(newUrl);
-    }
+    navigate({ q: null, filters: [], page: 1 });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handlePageChange = (newPage: number) => {
+    navigate({ page: newPage });
   };
 
   return (
@@ -650,7 +663,7 @@ export function HeroSearch({ props }: { props: HeroSearchRecord }) {
                 <SearchInput
                   suggestion={suggestion || ({} as SearchSuggestionRecord)}
                   onSearch={handleSearch}
-                  initialQuery={initialQuery}
+                  urlQuery={query}
                   onReset={handleReset}
                 />
               </div>
@@ -663,7 +676,11 @@ export function HeroSearch({ props }: { props: HeroSearchRecord }) {
           selectedFilters={selectedFilters}
           onFilterChange={handleFilterChange}
         />
-        <SearchResults selectedFilters={selectedFilters} />
+        <SearchResults
+          selectedFilters={selectedFilters}
+          currentPage={page}
+          onPageChange={handlePageChange}
+        />
       </div>
     </InstantSearch>
   );
