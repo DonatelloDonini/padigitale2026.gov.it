@@ -38,7 +38,7 @@ function AnnullaIscrizioneContent() {
       if (response.ok) {
         setStatus("success");
         setMessage(
-          "Hai annullato l'iscrizione: non riceverai ulteriori comuniazioni o aggiornamenti da PA Digitale 2026.",
+          "Hai annullato l'iscrizione: non riceverai ulteriori comunicazioni o aggiornamenti da PA Digitale 2026.",
         );
       } else {
         setStatus("error");
