@@ -198,8 +198,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
             const accordionId = createSlug(
               item.titleMisura?.slug ?? index.toString(),
             );
-            const visibleResources =
-              item.resources?.filter(matchesBeneficiario);
+            const visibleResources = item.resources.filter(matchesBeneficiario);
             // Il primo accordion (risorse generali) è sempre visibile. Gli
             // altri devono corrispondere alla misura selezionata o, se non ce
             // n'è una, avere almeno una risorsa per il beneficiario.
@@ -207,7 +206,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
               const isVisible =
                 selectedMisura !== ""
                   ? accordionId === selectedMisura
-                  : selectedBeneficiario === "" || visibleResources?.length > 0;
+                  : selectedBeneficiario === "" || visibleResources.length > 0;
               if (!isVisible) return null;
             }
             const isActive = collapseElementOpen === accordionId;
@@ -246,34 +245,28 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                     className={cn("custom-accordion-body")}
                     active={isActive}
                   >
-                    {item.resources && (
-                      <>
-                        <ul
-                          className={"row list-unstyled list-inherit-type mb-0"}
+                    <ul className={"row list-unstyled list-inherit-type mb-0"}>
+                      {visibleResources.map((resource) => (
+                        <li
+                          key={resource.id}
+                          className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
                         >
-                          {visibleResources.map((resource) => (
-                            <li
-                              key={resource.id}
-                              className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
-                            >
-                              <CardResource TitleTag={"h3"} props={resource} />
-                            </li>
-                          ))}
-                        </ul>
-                        {visibleResources.length === 0 && (
-                          <div className="row">
-                            <div
-                              className="col-12 py-1"
-                              role="status"
-                              aria-live="polite"
-                            >
-                              <p className="h5 text-muted">
-                                Nessun risultato trovato con i filtri attuali
-                              </p>
-                            </div>
-                          </div>
-                        )}
-                      </>
+                          <CardResource TitleTag={"h3"} props={resource} />
+                        </li>
+                      ))}
+                    </ul>
+                    {visibleResources.length === 0 && (
+                      <div className="row">
+                        <div
+                          className="col-12 py-1"
+                          role="status"
+                          aria-live="polite"
+                        >
+                          <p className="h5 text-muted">
+                            Nessun risultato trovato con i filtri attuali
+                          </p>
+                        </div>
+                      </div>
                     )}
                   </AccordionBody>
                 </AccordionItem>
