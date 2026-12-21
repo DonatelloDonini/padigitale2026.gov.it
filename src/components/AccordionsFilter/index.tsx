@@ -32,6 +32,12 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       .replace(/(^-|-$)/g, "");
   }, []);
 
+  const getAccordionId = useCallback(
+    (index: number) =>
+      createSlug(items[index]?.titleMisura?.slug ?? index.toString()),
+    [createSlug, items],
+  );
+
   const [collapseElementOpen, setCollapseElement] = useState(
     items[0]?.titleMisura?.slug ? createSlug(items[0].titleMisura.slug) : "",
   );
@@ -55,16 +61,21 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
     setSelectedMisura(selectedOption);
     // Open the accordion of the selected measure, or the first one if no
     // measure is selected
-    setCollapseElement(
-      selectedOption || createSlug(items[0]?.titleMisura?.slug ?? ""),
-    );
+    if (selectedOption === "") {
+      setCollapseElement(createSlug(items[0]?.titleMisura?.slug ?? ""));
+    } else {
+      const index = items.findIndex(
+        (item) => item.titleMisura?.id === selectedOption,
+      );
+      setCollapseElement(index === -1 ? "" : getAccordionId(index));
+    }
 
     // Update status message for screen readers
     if (selectedOption === "") {
       setStatusMessageMisura("Tutte le misure sono visibili");
     } else {
       const selectedMisura = misuras.allMisuras.find(
-        (misura) => createSlug(misura.label || "") === selectedOption,
+        (misura) => misura.id === selectedOption,
       );
       setStatusMessageMisura(
         `Contenuti filtrati per misura: ${selectedMisura?.label || ""}`,
@@ -128,17 +139,10 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                 .filter(
                   (misura) =>
                     misura.label !== "Risorse generali" &&
-                    items.some(
-                      (item) =>
-                        createSlug(item.titleMisura?.label || "") ===
-                        createSlug(misura.label || ""),
-                    ),
+                    items.some((item) => item.titleMisura?.id === misura.id),
                 )
                 .map((misura) => (
-                  <option
-                    key={misura.id}
-                    value={misura.label ? createSlug(misura.label) : ""}
-                  >
+                  <option key={misura.id} value={misura.id}>
                     {misura.label}
                   </option>
                 ))}
@@ -195,9 +199,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       <div className="row">
         <div className="col-12 it-page-sections-container">
           {items.map((item, index) => {
-            const accordionId = createSlug(
-              item.titleMisura?.slug ?? index.toString(),
-            );
+            const accordionId = getAccordionId(index);
             const visibleResources = item.resources.filter(matchesBeneficiario);
             // Il primo accordion (risorse generali) è sempre visibile. Gli
             // altri devono corrispondere alla misura selezionata o, se non ce
@@ -205,7 +207,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
             if (index !== 0) {
               const isVisible =
                 selectedMisura !== ""
-                  ? accordionId === selectedMisura
+                  ? item.titleMisura?.id === selectedMisura
                   : selectedBeneficiario === "" || visibleResources.length > 0;
               if (!isVisible) return null;
             }
