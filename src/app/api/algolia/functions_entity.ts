@@ -187,7 +187,7 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
   // Read straight from Salesforce: the index must not lag behind the cache.
   const avvisi = await getAvvisi(0, "DESC", undefined, false);
 
-  algoliaClient.batch({
+  await algoliaClient.batch({
     indexName: process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME,
 
     batchWriteParams: {
