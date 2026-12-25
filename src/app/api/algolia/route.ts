@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       case "delete":
         return Response.json(await removeEntity(data.entity.id, algoliaClient));
       default:
-        Response.json({
+        return Response.json({
           message: `Unmapped action ${data.event_type}`,
         });
     }
