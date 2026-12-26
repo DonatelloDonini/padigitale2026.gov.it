@@ -3,7 +3,7 @@ query BreadcrumbTitles {
     slug
     title
   }
-  allFaqs(first: 500) {
+  allFaqs(first: 5000) {
     slug
     title
   }
