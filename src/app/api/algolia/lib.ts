@@ -149,6 +149,14 @@ export function compressText(text: string): string {
 }
 
 /**
+ * Joins the given texts with a space, skipping empty fields, so that missing
+ * values are not indexed as the words "null" or "undefined".
+ */
+export function joinText(...parts: (string | null | undefined)[]): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+/**
  * Divide una stringa in un array di chunk di lunghezza massima specificata
  * @param text - La stringa da suddividere
  * @param maxLength - La lunghezza massima di ogni chunk

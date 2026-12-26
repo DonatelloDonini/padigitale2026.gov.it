@@ -13,7 +13,7 @@ import {
   getAlgoliaResource,
 } from "@/lib/datocms";
 import { type Avviso, getAvvisi } from "@/lib/salesforce";
-import { compressText, splitStringToChunks } from "./lib";
+import { compressText, joinText, splitStringToChunks } from "./lib";
 import type { AlgoliaDocument, AlgoliaResponse, ContentType } from "./types";
 
 const CHUNK_MAX_LENGTH = 200;
@@ -97,7 +97,7 @@ export async function indexEntity(
   entity_content?.body.forEach((el) => {
     switch (el.__typename) {
       case "RichTextSectionRecord":
-        content += `${render(el.rt_content)} `;
+        content += `${joinText(render(el.rt_content))} `;
         break;
 
       case "CardsGridGenericRecord":
@@ -106,22 +106,22 @@ export async function indexEntity(
       case "CardsGridResourceRecord":
       case "CardsGridNewsRecord":
       case "CardsGridAnnouncementRecord":
-        content += `${el.sectionFields?.title} ${el.sectionFields?.description} `;
+        content += `${joinText(el.sectionFields?.title, el.sectionFields?.description)} `;
         break;
 
       case "CardsGridImageRecord":
-        content += `${el.title} ${el.description} ${el.captions} `;
+        content += `${joinText(el.title, el.description, el.captions)} `;
         break;
 
       case "TableListRecord":
       case "TableListUpdateRecord":
-        content += `${el.title} `;
+        content += `${joinText(el.title)} `;
         break;
 
       case "LayoutSidebarRecord":
         el.ls_content.forEach((ls) => {
           if (ls.__typename === "RichTextRecord") {
-            content += `${render(ls.content)} `;
+            content += `${joinText(render(ls.content))} `;
           }
         });
         break;
@@ -129,7 +129,7 @@ export async function indexEntity(
       case "LayoutSidebarFilterRecord":
         el.content.forEach((ls) => {
           if (ls.__typename === "RichTextRecord") {
-            content += `${render(ls.content)} `;
+            content += `${joinText(render(ls.content))} `;
           }
         });
         break;
@@ -137,15 +137,15 @@ export async function indexEntity(
       case "HeroRecord":
       case "BannerRecord":
       case "SplitBannerRecord":
-        content += `${el.title} ${el.description} `;
+        content += `${joinText(el.title, el.description)} `;
         break;
 
       case "VideoPlayerRecord":
-        content += `${el.title} ${el.transcription} `;
+        content += `${joinText(el.title, el.transcription)} `;
         break;
 
       case "BloccoGraficoRecord":
-        content += `${el.title} ${el.subtitle} `;
+        content += `${joinText(el.title, el.subtitle)} `;
         break;
     }
   });
