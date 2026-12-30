@@ -12,7 +12,6 @@ import {
   getAlgoliaPage,
   getAlgoliaResource,
 } from "@/lib/datocms";
-import { type Avviso, getAvvisi } from "@/lib/salesforce";
 import { compressText, splitStringToChunks } from "./lib";
 import type { AlgoliaDocument, AlgoliaResponse, ContentType } from "./types";
 
@@ -170,50 +169,6 @@ export async function indexEntity(
 
   return {
     message: `Error indexing entity with id ${id}`,
-  };
-}
-
-/**
- * Funzione che si occupa di indicizzare in Algolia tutti gli Avvisi (SF).
- * Questa funzionalità è esposta tramite un "build trigger in DatoCMS".
- * @param algoliaClient client Algolia iniettato dal controller REST.
- * @returns oggetto con stato dopo l'indicizzazione.
- */
-export async function indexAvvisi(algoliaClient: Algoliasearch) {
-  if (!process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME) {
-    throw Error("process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME must be defined.");
-  }
-
-  // Read straight from Salesforce: the index must not lag behind the cache.
-  const avvisi = await getAvvisi(0, "DESC", undefined, false);
-
-  await algoliaClient.batch({
-    indexName: process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME,
-
-    batchWriteParams: {
-      requests: avvisi.map((avviso: Avviso) => {
-        return {
-          action: "partialUpdateObject",
-          body: {
-            objectID: avviso.id,
-            url: avviso.url,
-            title: avviso.name,
-            content: avviso.oggettoBando,
-            content_type: "avviso",
-            beneficiari: avviso.beneficiari,
-            misura: avviso.misura,
-            status: avviso.status,
-            start_date: avviso.startDate,
-            end_date: avviso.endDate,
-            ente_promotore: avviso.entePromotore,
-          },
-        };
-      }),
-    },
-  });
-
-  return {
-    message: `${avvisi.length} Avvisi indexed.`,
   };
 }
 

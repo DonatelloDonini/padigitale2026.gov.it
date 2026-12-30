@@ -1,3 +1,5 @@
+import type { ApiTypes } from "@datocms/cma-client";
+
 export type ContentType =
   "page" | "update" | "resource" | "news" | "supporto" | "faq" | "dati";
 
@@ -24,7 +26,7 @@ export interface WebhookPayload {
   environment: string;
   is_environment_primary: boolean;
   entity_type: string;
-  event_type: "publish" | "unpublish" | "delete" | "avvisi";
+  event_type: ApiTypes.WebhookCall["event_type"];
   entity: Entity;
   related_entities: RelatedEntity[];
 }

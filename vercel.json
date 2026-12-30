@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "avvisi-sync": {
+      "schedule": "0 5 * * *",
+      "timezone": "Europe/Rome",
+      "path": "/api/cron/avvisi"
+    }
+  }
+}
