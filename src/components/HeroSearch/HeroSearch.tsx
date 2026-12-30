@@ -37,7 +37,7 @@ import type {
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { SearchSuggestion } from "@/src/components/SearchSuggestion";
 import { useViewport } from "@/src/hooks/useViewport";
-import { withMatchedValuesOnly } from "@/src/lib/algolia";
+import { contentText, withMatchedValuesOnly } from "@/src/lib/algolia";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -456,7 +456,7 @@ function SearchResults({
                             separator=" "
                           />
                         ) : (
-                          hit.content
+                          contentText(hit.content)
                         )}
                       </div>
 

@@ -14,7 +14,7 @@ import {
   useSearchBox,
 } from "react-instantsearch";
 import type { InstantSearchFaqRecord } from "@/graphql/generated";
-import { withMatchedValuesOnly } from "@/src/lib/algolia";
+import { contentText, withMatchedValuesOnly } from "@/src/lib/algolia";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -36,7 +36,7 @@ const cn = classNames.bind(styles);
 interface FaqHit extends BaseHit {
   id?: string;
   title: string;
-  content?: string;
+  content?: string[];
   slug: string;
   category?: {
     label: string;
@@ -140,7 +140,7 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
                             separator=" "
                           />
                         ) : (
-                          item.content
+                          contentText(item.content)
                         )}
                       </div>
 
