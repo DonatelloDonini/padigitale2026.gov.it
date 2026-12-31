@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Select, Spinner } from "design-react-kit";
 import { useEffect, useMemo, useState } from "react";
@@ -58,7 +60,7 @@ export function SelectGrafico({ props }: { props: SelectGraficoRecord }) {
           onChange={setSelectedId}
           aria-label="Seleziona un progetto per visualizzare il grafico corrispondente"
           aria-describedby="filter-description"
-          className="w-auto mb-4"
+          className="w-auto mw-100 mb-4"
         >
           {charts.map((chart) => (
             <option key={chart.id} value={chart.id}>

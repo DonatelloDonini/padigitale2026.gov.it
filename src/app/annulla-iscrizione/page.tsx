@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Spinner } from "design-react-kit";
+import { Alert, Button, Spinner } from "design-react-kit";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -29,16 +29,14 @@ function AnnullaIscrizioneContent() {
 
     try {
       const response = await fetch(
-        `/api/newsletter/unsubscribe?address=${encodeURIComponent(
-          address,
-        )}&uuid=${encodeURIComponent(uuid)}`,
+        `/api/newsletter/unsubscribe?${new URLSearchParams({ address, uuid })}`,
       );
       const data = await response.json();
 
       if (response.ok) {
         setStatus("success");
         setMessage(
-          "Hai annullato l'iscrizione: non riceverai ulteriori comuniazioni o aggiornamenti da PA Digitale 2026.",
+          "Hai annullato l'iscrizione: non riceverai ulteriori comunicazioni o aggiornamenti da PA Digitale 2026.",
         );
       } else {
         setStatus("error");
@@ -56,7 +54,7 @@ function AnnullaIscrizioneContent() {
       <div className="container-xxl px-md-4 py-5 my-5 mx-auto">
         <div className="row justify-content-center">
           <div className="col-md-8">
-            <div className="alert alert-warning" role="alert">
+            <Alert color="warning" fade={false}>
               <h1 className="alert-heading h4">
                 Annullare l&apos;iscrizione agli aggiornamenti?
               </h1>
@@ -79,7 +77,7 @@ function AnnullaIscrizioneContent() {
                   </Button>
                 </Link>
               </div>
-            </div>
+            </Alert>
           </div>
         </div>
       </div>
@@ -107,7 +105,7 @@ function AnnullaIscrizioneContent() {
       <div className="row justify-content-center">
         <div className="col-md-8">
           {status === "success" ? (
-            <div className="alert alert-success" role="alert">
+            <Alert color="success" fade={false}>
               <h1 className="alert-heading h4">
                 Iscrizione aggiornamenti annullata
               </h1>
@@ -121,9 +119,9 @@ function AnnullaIscrizioneContent() {
                   <Button color="primary">Torna alla home</Button>
                 </Link>
               </div>
-            </div>
+            </Alert>
           ) : (
-            <div className="alert alert-danger" role="alert">
+            <Alert color="danger" fade={false}>
               <h1 className="alert-heading h4">
                 Errore durante la disiscrizione
               </h1>
@@ -137,7 +135,7 @@ function AnnullaIscrizioneContent() {
                   <Button color="primary">Torna alla home</Button>
                 </Link>
               </div>
-            </div>
+            </Alert>
           )}
         </div>
       </div>

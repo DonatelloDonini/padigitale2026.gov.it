@@ -29,7 +29,7 @@ function toAvviso(record: FundingProgram, misura?: string | null) {
     beneficiari: record.Enti_Beneficiari_CMS__c?.split(";"),
     plateaPotenziale: record.Platea_potenziale__c,
     oggettoBando: record.Oggetto_Bando__c,
-    url: `${process.env.AVVISI_URL}?id=${record.Id}`,
+    url: `${process.env.AVVISI_URL}?${new URLSearchParams({ id: record.Id })}`,
     misura,
   };
 }
@@ -46,7 +46,7 @@ const AVVISI_CACHE_REVALIDATE = 3600;
  * Fetches all avvisi from Salesforce, with the name of their parent misura.
  * Throws on failure, so errors are never cached.
  */
-async function fetchAllAvvisi(): Promise<Avviso[]> {
+export async function fetchAllAvvisi(): Promise<Avviso[]> {
   const conn = await connectToSalesforce();
 
   const records = await conn
@@ -89,17 +89,15 @@ function getCachedAvvisi(): Promise<Avviso[]> {
  * @param n Maximum number of avvisi to return. If 0, returns all of them.
  * @param sort Sort order by end date, ASC or DESC.
  * @param beneficiari If set, keeps only avvisi for these beneficiaries.
- * @param useCache If false, reads straight from Salesforce (default: true).
  * @returns The avvisi, or an empty array on error.
  */
 export async function getAvvisi(
   n: number = 0,
   sort: Sort = "DESC",
   beneficiari?: string[],
-  useCache: boolean = true,
 ): Promise<Avviso[]> {
   try {
-    let avvisi = useCache ? await getCachedAvvisi() : await fetchAllAvvisi();
+    let avvisi = await getCachedAvvisi();
 
     if (beneficiari && beneficiari.length > 0) {
       const wanted = beneficiari.map((b) => b.trim().toLowerCase());

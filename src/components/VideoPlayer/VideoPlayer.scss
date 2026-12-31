@@ -1,0 +1,7 @@
+// Bootstrap Italia's video player styles (video.js included): ~13K gzip that
+// only the pages with a video need, so they come with this component instead
+// of the global stylesheet (see src/styles/_bootstrap-italia.scss).
+@import "bootstrap-italia/src/scss/base/functions";
+@import "bootstrap-italia/src/scss/base/variables";
+@import "bootstrap-italia/src/scss/base/mixins";
+@import "bootstrap-italia/src/scss/components/videoplayer";

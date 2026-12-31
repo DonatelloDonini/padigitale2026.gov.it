@@ -1,5 +1,3 @@
-"use client";
-
 import type {
   AccordionsFilterRecord,
   BannerRecord,
@@ -118,6 +116,9 @@ type ModularContentProps =
       blockData: BlockData;
     };
 
+// Server Component: each client block is a separate client reference, so a
+// page only loads the JavaScript of the blocks it renders. Do not add
+// "use client" here; mark the individual blocks instead.
 export function ModularContent({
   content,
   pageContentType,

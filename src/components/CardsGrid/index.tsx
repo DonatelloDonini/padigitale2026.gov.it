@@ -407,7 +407,6 @@ export function CardsGrid({
                     "mb-0 lh-sm",
                     alignment === "center" ? "text-center" : "text-start",
                   )}
-                  aria-label={`Sezione: ${title}`}
                 >
                   {title}
                 </h2>
@@ -439,10 +438,10 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <div className={"row"}>
+                <ul className={"row list-unstyled list-inherit-type mb-0"}>
                   {announcements.map((announcement) => {
                     return (
-                      <div
+                      <li
                         key={announcement.id}
                         className={cn(
                           `${colClasses} d-flex flex-column justify-content-stretch`,
@@ -465,10 +464,10 @@ export function CardsGrid({
                           TitleTag={cardTitleTag}
                           props={announcement}
                         />
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               );
             })()) ||
             (__typename === "CardsGridAnnouncementRecord" &&
@@ -535,10 +534,10 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <div className={"row"}>
+                <ul className={"row list-unstyled list-inherit-type mb-0"}>
                   {resources.map((resource) => {
                     return (
-                      <div
+                      <li
                         key={resource.id}
                         className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                       >
@@ -546,10 +545,10 @@ export function CardsGrid({
                           TitleTag={cardTitleTag}
                           props={resource}
                         />
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               );
             })()) ||
             ""}
@@ -751,11 +750,13 @@ export function CardsGrid({
               }
 
               return (
-                <div className={"row h-100"}>
+                <ul
+                  className={"row h-100 list-unstyled list-inherit-type mb-0"}
+                >
                   {cards.map((card, idx) => {
                     if (card.__typename === "CardGenericRecord") {
                       return (
-                        <div
+                        <li
                           key={card.id}
                           className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                         >
@@ -769,11 +770,11 @@ export function CardsGrid({
                             }
                             props={card}
                           />
-                        </div>
+                        </li>
                       );
                     } else if (card.__typename === "CardAttachmentRecord") {
                       return (
-                        <div
+                        <li
                           key={card.id}
                           className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                         >
@@ -781,17 +782,19 @@ export function CardsGrid({
                             TitleTag={cardTitleTag}
                             props={card}
                           />
-                        </div>
+                        </li>
                       );
                     } else if (card.__typename === "CardServiceRecord") {
+                      // The row separators are decorative list items: hide
+                      // them so screen readers count only the cards.
                       return (
                         <Fragment key={card.id}>
                           {(idx === 0 || idx % 3 === 0) && (
-                            <div className={"col-12"}>
+                            <li className={"col-12"} aria-hidden="true">
                               <div className={"w-100 border-top-lg"}></div>{" "}
-                            </div>
+                            </li>
                           )}
-                          <div
+                          <li
                             className={cn(
                               "col-12 col-lg-4 d-flex flex-column pt-3 justify-content-stretch border-neutral-1-bg-a3",
                               {
@@ -804,18 +807,18 @@ export function CardsGrid({
                               TitleTag={cardTitleTag}
                               props={card}
                             />
-                          </div>
+                          </li>
                           {cards.length === idx + 1 && (
-                            <div className={"col-12"}>
+                            <li className={"col-12"} aria-hidden="true">
                               <div className={"w-100 border-top-lg"}></div>{" "}
-                            </div>
+                            </li>
                           )}
                         </Fragment>
                       );
                     }
                     return null;
                   })}
-                </div>
+                </ul>
               );
             })()) ||
             ""}
@@ -833,7 +836,9 @@ export function CardsGrid({
               }
 
               return (
-                <div className={"row h-100"}>
+                <ul
+                  className={"row h-100 list-unstyled list-inherit-type mb-0"}
+                >
                   {guidelines.map((card) => {
                     const props = {
                       __typename: "CardAttachmentRecord" as const,
@@ -846,19 +851,21 @@ export function CardsGrid({
                           : ""
                       }`,
                       date: card.customUpdateDate,
-                      href: card.allegato?.url || "",
+                      // As the uploaded file, so that the card can announce
+                      // its format and size.
+                      cmsAsset: card.allegato,
                     } as CardAttachmentRecord;
 
                     return (
-                      <div
+                      <li
                         key={card.id}
                         className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                       >
                         <CardAttachment TitleTag={cardTitleTag} props={props} />
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               );
             })()) ||
             ""}

@@ -1,3 +1,5 @@
+"use client";
+
 import { Col } from "design-react-kit";
 import { Fragment } from "react";
 import type { LayoutSidebarFragmentFragment } from "@/graphql/generated";

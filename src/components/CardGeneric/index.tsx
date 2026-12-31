@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ElementType } from "react";
 import type { CardGenericRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -91,6 +92,7 @@ export function CardGeneric({
               className={cn("decoration-1", "flex-grow-1")}
             >
               {title}
+              <LinkTargetHint href={href} target={targetLink} />
             </Link>
           )}
           {!href && !cmsPage?.slug && (

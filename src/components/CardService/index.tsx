@@ -59,6 +59,11 @@ export function CardService({
                 className={"fw-semibold"}
               >
                 <small>{button.text}</small>
+                {/* The button texts repeat across cards ("Vai alle risorse"):
+                    name each link after its card. */}
+                {title && (
+                  <span className="visually-hidden">{` — ${title}`}</span>
+                )}
                 {button.icon && (
                   <Icon
                     className="my-0"

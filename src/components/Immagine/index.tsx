@@ -1,4 +1,4 @@
-import { type ResponsiveImageType, SRCImage } from "react-datocms";
+import { type ResponsiveImageType, RSCImage } from "react-datocms";
 import type { ImmagineRecord } from "@/graphql/generated";
 
 export function Immagine({ props }: { props: ImmagineRecord }) {
@@ -11,7 +11,7 @@ export function Immagine({ props }: { props: ImmagineRecord }) {
 
   return (
     <div className="w-100 my-5 text-center">
-      <SRCImage
+      <RSCImage
         referrerPolicy="strict-origin-when-cross-origin"
         data={immagine.responsiveImage as ResponsiveImageType}
         sizes="100vw"

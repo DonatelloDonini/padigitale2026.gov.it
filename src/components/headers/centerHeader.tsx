@@ -25,13 +25,15 @@ export default function CenterHeader({
           href="/"
           className="d-flex align-items-center gap-4 text-decoration-none ms-4 ms-lg-0 ps-3 ps-lg-0"
         >
+          {/* The emblem is the only mention of the Republic in the link: give
+              it a text alternative. The site logo below repeats the site
+              name, which follows as text, so it stays decorative. */}
           <Image
             src="/images/logo-ri.svg"
-            alt=""
+            alt="Logo della Repubblica Italiana"
             title=""
             width={56}
             height={63}
-            aria-hidden="true"
           />
           <Image
             src="/images/site-logo.svg"
@@ -64,12 +66,14 @@ export default function CenterHeader({
         <HeaderRightZone>
           {/* Same markup as design-react-kit's HeaderSearch, which renders a
               plain <a> (full page reload): next/link navigates client-side.
-              <search> has an implicit search role (Safari 17+, Chrome 118+). */}
-          <search
-            className="it-search-wrapper"
-            aria-label="Cerca negli avvisi, notizie, guide e risorse - Apri la pagina di ricerca"
-          >
-            <span className="d-none d-md-block">Cerca</span>
+              <search> has an implicit search role (Safari 17+, Chrome 118+).
+              It is the only search landmark, so it needs no name: the link
+              alone is named "Cerca", and the visible label is hidden from
+              assistive technologies to avoid announcing it twice. */}
+          <search className="it-search-wrapper">
+            <span className="d-none d-md-block" aria-hidden="true">
+              Cerca
+            </span>
             <Link
               prefetch={false}
               href="/cerca"

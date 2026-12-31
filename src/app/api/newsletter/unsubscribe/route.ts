@@ -2,11 +2,11 @@ import { type NextRequest, NextResponse } from "next/server";
 import { connectToSalesforce } from "@/lib/salesforce-auth";
 import { ApiError, type ApiResponse, createErrorResponse } from "../lib";
 
-// GET /api/newsletter/unsubscribe?jwt=...
+// GET /api/newsletter/unsubscribe?address=<...>&uuid=<...>
 
 // Esempio sito vecchio:
 // https://padigitale2026.gov.it/annulla-iscrizione
-// ?address=matteo.rosati@akqa.com
+// ?address=user@example.org
 // &uuid=<...>
 
 export async function GET(

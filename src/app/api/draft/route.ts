@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 export async function GET(request: Request) {
   const PREVIEW_DOMAIN = "https://padigitale2026-gov-it-preview.vercel.app";
-  const TS = Date.now();
+  const timestamp = String(Date.now());
   // Parse query string parameters
   const { searchParams } = new URL(request.url);
   // const secret = searchParams.get('secret')
@@ -26,5 +26,5 @@ export async function GET(request: Request) {
 
   // Redirect to the path from the fetched post
   // We don't redirect to searchParams.slug as that might lead to open redirect vulnerabilities
-  redirect(`${PREVIEW_DOMAIN}/${slug}?timestamp=${TS}`);
+  redirect(`${PREVIEW_DOMAIN}/${slug}?${new URLSearchParams({ timestamp })}`);
 }

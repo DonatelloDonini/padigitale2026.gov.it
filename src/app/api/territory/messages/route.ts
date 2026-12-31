@@ -56,7 +56,7 @@ const phoneSchema = z
 const territoryMessageSchema = z.object({
   contact: z.string().trim().min(1),
   name: z.string().trim().min(1),
-  address: z.string().trim().email("Formato email non valido"),
+  address: z.string().trim().pipe(z.email("Formato email non valido")),
   phone: phoneSchema,
   area: z.enum(territoryAreas, {
     message: "Area non valida",

@@ -132,6 +132,14 @@ const nextConfig: NextConfig = {
         destination: "/supporto/team-territoriali",
         permanent: true,
       },
+      // The CMS slug was missing a slash: keep the published URL working.
+      {
+        source:
+          "/guide-e-risorse/verifica-e-rendicontazionerendicontare-un-progetto",
+        destination:
+          "/guide-e-risorse/verifica-e-rendicontazione/rendicontare-un-progetto",
+        permanent: true,
+      },
     ];
   },
 };

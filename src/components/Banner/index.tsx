@@ -1,7 +1,10 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
 import type { BannerRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -68,6 +71,10 @@ export function Banner({ props }: { props: BannerRecord }) {
                     padding
                   />
                 )}
+                <LinkTargetHint
+                  href={getButtonHref(button)}
+                  target={button.target || "_self"}
+                />
               </Link>
             </div>
           )}

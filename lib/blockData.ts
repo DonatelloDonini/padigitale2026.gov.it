@@ -70,10 +70,12 @@ export function collectBlockNeeds(content: unknown): BlockNeeds {
         if (!hasItems(record.guidelines)) needs.guidelines = true;
         break;
       case "TableListUpdateRecord":
-        // TableListUpdates: slices to 6 first (showLastItems), then filters
+        // TableListUpdates: filters by institute first, then slices to 6 (showLastItems)
         needs.updates = maxAmount(
           needs.updates,
-          record.showLastItems ? 6 : "all",
+          record.showLastItems && !hasItems(record.filterByInstitute)
+            ? 6
+            : "all",
         );
         break;
       case "CardsListFilterRecord":

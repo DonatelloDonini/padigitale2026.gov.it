@@ -11,6 +11,7 @@ import type {
   TableListUpdateRecord,
   UpdateRecord,
 } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { usePages } from "@/src/contexts/PagesContext";
 import styles from "./index.module.scss";
 
@@ -79,12 +80,6 @@ export function TableListUpdates({
     // remove before commit
   }
 
-  if (showLastItems) {
-    if (updates.length > 6) {
-      updates = updates.slice(0, 6);
-    }
-  }
-
   const filtersIds: string[] = filterByInstitute?.length
     ? filterByInstitute.map((i) => i.id)
     : [];
@@ -100,6 +95,12 @@ export function TableListUpdates({
       }
       return found;
     });
+  }
+
+  if (showLastItems) {
+    if (updates.length > 6) {
+      updates = updates.slice(0, 6);
+    }
   }
 
   const getButtonHref = (button: ButtonRecord) => {
@@ -136,112 +137,115 @@ export function TableListUpdates({
           </h2>
         </Col>
       </Row>
-      {updates && (
+      {updates.length > 0 && (
         <>
-          <div className={cn("tableList")}>
-            <div className={cn("tableListInner")}>
-              {updates && updates.length > 0 && (
-                <Row
-                  className="border-bottom border-2 py-4 px-0 mx-0"
-                  aria-hidden={true}
-                >
-                  <Col className="col-3 col-md-2 ps-0">
+          <div className={cn("tableList")} aria-live="polite">
+            <table
+              className={cn("tableListInner", "w-100")}
+              aria-labelledby={`${id}-title`}
+            >
+              <thead>
+                <tr>
+                  {/* The h6 style sits on an inner span, as in the grid
+                      the table replaced: on the cell itself Firefox lays
+                      out the row 1px shorter. */}
+                  <th
+                    scope="col"
+                    className="col-3 col-md-2 py-4 fw-normal border-bottom border-2"
+                  >
                     <span className="h6 text-secondary">Data</span>
-                  </Col>
-                  <Col className="col-9 col-md-10 ps-0">
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-4 fw-normal border-bottom border-2"
+                  >
                     <span className="h6 text-secondary">Descrizione</span>
-                  </Col>
-                </Row>
-              )}
-              <section aria-label="Lista aggiornamenti" aria-live="polite">
-                <ul className="list-unstyled list-inherit-type mb-0">
-                  {(updates as UpdateRecord[]).map(
-                    (update: UpdateRecord, itemIndex) => {
-                      const {
-                        cta,
-                        customUpdateDate,
-                        id: updateId,
-                        title: itemTitle,
-                      } = update;
-                      let shouldHide =
-                        !showLastItems &&
-                        (itemIndex < (currentPage - 1) * itemsPerPage ||
-                          itemIndex >= currentPage * itemsPerPage);
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(updates as UpdateRecord[]).map(
+                  (update: UpdateRecord, itemIndex) => {
+                    const {
+                      cta,
+                      customUpdateDate,
+                      id: updateId,
+                      title: itemTitle,
+                    } = update;
+                    let shouldHide =
+                      !showLastItems &&
+                      (itemIndex < (currentPage - 1) * itemsPerPage ||
+                        itemIndex >= currentPage * itemsPerPage);
 
-                      if (showLastItems) {
-                        shouldHide = false;
-                      }
+                    if (showLastItems) {
+                      shouldHide = false;
+                    }
 
-                      if (shouldHide) return null;
+                    if (shouldHide) return null;
 
-                      return (
-                        <li
-                          key={updateId}
-                          className="row border-bottom m-0 p-0 py-3 w-100 flex-nowrap"
-                        >
+                    return (
+                      <tr key={updateId}>
+                        <td className="py-3 align-top border-bottom">
                           {customUpdateDate && (
-                            <div className="col-3 col-md-2 ps-0">
-                              <span className="visually-hidden">
-                                Data di aggiornamento:
-                              </span>
-                              <time dateTime={customUpdateDate}>
-                                {new Intl.DateTimeFormat("it-IT", {
-                                  timeZone: "Europe/Rome",
-                                  day: "2-digit",
-                                  month: "long",
-                                  year: "numeric",
-                                }).format(Date.parse(customUpdateDate))}
-                              </time>
-                            </div>
+                            <time dateTime={customUpdateDate}>
+                              {new Intl.DateTimeFormat("it-IT", {
+                                timeZone: "Europe/Rome",
+                                day: "2-digit",
+                                month: "long",
+                                year: "numeric",
+                              }).format(Date.parse(customUpdateDate))}
+                            </time>
                           )}
-                          <div
-                            className={`${
-                              customUpdateDate ? "col-9 col-md-10" : "col-12"
-                            } ps-0`}
-                          >
-                            <div className="d-flex justify-content-between align-items-center">
-                              <span className="me-3">
-                                <span className="visually-hidden">
-                                  Descrizione dell&apos;aggiornamento:
-                                </span>
-                                {itemTitle}
-                              </span>
-                              {(() => {
-                                const buttonHref = getButtonHref(
-                                  cta as ButtonRecord,
-                                );
+                        </td>
+                        <td className="py-3 align-top border-bottom">
+                          <div className="d-flex justify-content-between align-items-center">
+                            <span className="me-3">{itemTitle}</span>
+                            {(() => {
+                              const buttonHref = getButtonHref(
+                                cta as ButtonRecord,
+                              );
 
-                                return buttonHref.length > 0 ? (
-                                  <Link
-                                    prefetch={false}
-                                    className="fw-semibold text-nowrap"
-                                    href={buttonHref}
-                                    aria-label={cta?.text || ""}
-                                    target={"_self"}
-                                  >
-                                    <span className="small">{cta?.text}</span>
-                                    {cta?.icon && (
-                                      <Icon
-                                        className="my-0"
-                                        color="primary"
-                                        icon={cta.icon}
-                                        size="sm"
-                                        aria-hidden
-                                        padding
-                                      />
-                                    )}
-                                  </Link>
-                                ) : null;
-                              })()}
-                            </div>
+                              return buttonHref.length > 0 ? (
+                                <Link
+                                  prefetch={false}
+                                  className="fw-semibold text-nowrap position-relative"
+                                  href={buttonHref}
+                                  target={"_self"}
+                                >
+                                  <span className="small">{cta?.text}</span>
+                                  {/* The CTA texts repeat across updates
+                                      ("Vai alla notizia"): name each link
+                                      after its update. The link is
+                                      position-relative so that this
+                                      absolute span stays inside the
+                                      horizontally scrolling table instead
+                                      of widening the page. */}
+                                  {itemTitle && (
+                                    <span className="visually-hidden">
+                                      {` — ${itemTitle}`}
+                                    </span>
+                                  )}
+                                  {cta?.icon && (
+                                    <Icon
+                                      className="my-0"
+                                      color="primary"
+                                      icon={cta.icon}
+                                      size="sm"
+                                      aria-hidden
+                                      padding
+                                    />
+                                  )}
+                                </Link>
+                              ) : null;
+                            })()}
                           </div>
-                        </li>
-                      );
-                    },
-                  )}
-                </ul>
-              </section>
-            </div>
+                        </td>
+                      </tr>
+                    );
+                  },
+                )}
+              </tbody>
+            </table>
           </div>
           {!showLastItems && updates?.length > itemsPerPage && (
             <Row>
@@ -327,6 +331,10 @@ export function TableListUpdates({
                   padding
                 />
               )}
+              <LinkTargetHint
+                href={getButtonHref(button)}
+                target={button.target || "_self"}
+              />
             </Link>
           </Col>
         </Row>

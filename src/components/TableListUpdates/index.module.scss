@@ -1,5 +1,3 @@
-@use "../../styles/index" as *;
-
 .tableList {
   @media (max-width: 856px) {
     overflow-x: scroll;
@@ -7,4 +5,15 @@
 }
 .tableListInner {
   min-width: 600px;
+  // Separate borders on the cells: collapsed borders are split between
+  // adjacent rows and would move the lines up by half their width.
+  border-collapse: separate;
+  border-spacing: 0;
+
+  // Same spacing as the grid columns the table replaced: no padding on the
+  // left, half a gutter on the right.
+  th,
+  td {
+    padding-inline: 0 0.75rem;
+  }
 }

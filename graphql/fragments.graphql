@@ -510,6 +510,8 @@ fragment CardAttachmentFragment on CardAttachmentRecord {
   cmsAsset {
     title
     url
+    format
+    size
   }
   target
   badge

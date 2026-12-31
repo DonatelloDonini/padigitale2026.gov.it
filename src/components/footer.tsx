@@ -17,6 +17,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { FooterQuery } from "@/graphql/generated";
 import { ACCESSIBILITY_STATEMENT_URL } from "@/lib/links";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 
 export default function Footer({ props }: { props: FooterQuery }) {
@@ -42,67 +43,73 @@ export default function Footer({ props }: { props: FooterQuery }) {
                   <h2 className="h4 mb-0 text-secondary">
                     Con il contributo di
                   </h2>
-                  <div className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2 me-4">
-                    <Link
-                      prefetch={false}
-                      href="https://commission.europa.eu/index_it"
-                      title="Vai al sito della Commissione Europea"
-                      className="d-flex align-items-center"
-                      target="_blank"
-                    >
-                      <Image
-                        src="/images/logo-eu.svg"
-                        alt="Logo Commissione Europea"
-                        width={153}
-                        height={49}
-                      />
-                    </Link>
-                  </div>
+                  <ul className="list-unstyled mb-0 d-lg-flex align-items-center gap-4">
+                    <li className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2 me-4">
+                      <Link
+                        prefetch={false}
+                        href="https://commission.europa.eu/index_it"
+                        title="Vai al sito della Commissione Europea"
+                        className="d-flex align-items-center"
+                        target="_blank"
+                      >
+                        <Image
+                          src="/images/logo-eu.svg"
+                          alt="Logo Commissione Europea"
+                          width={153}
+                          height={49}
+                        />
+                        <LinkTargetHint target="_blank" />
+                      </Link>
+                    </li>
 
-                  <div className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2 me-4">
-                    <Link
-                      prefetch={false}
-                      href="https://www.governo.it/"
-                      title="Vai al sito del Governo Italiano"
-                      className="d-flex align-items-center text-decoration-none"
-                      target="_blank"
-                    >
-                      <Image
-                        src="/images/logo-ri.svg"
-                        alt="Logo Repubblica Italiana"
-                        width={36}
-                        height={41}
-                        className="me-1"
-                      />
-                      <div className="it-brand-text ms-1 lh-1">
-                        <small
-                          className="text-primary d-block"
-                          style={{ fontSize: "0.75rem", minWidth: "181px" }}
-                        >
-                          Governo Italiano
-                          <br />
-                          Presidenza del Consiglio dei Ministri
-                        </small>
-                      </div>
-                    </Link>
-                  </div>
+                    <li className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2 me-4">
+                      <Link
+                        prefetch={false}
+                        href="https://www.governo.it/"
+                        title="Vai al sito del Governo Italiano"
+                        className="d-flex align-items-center text-decoration-none"
+                        target="_blank"
+                      >
+                        <Image
+                          src="/images/logo-ri.svg"
+                          alt="Logo Repubblica Italiana"
+                          width={36}
+                          height={41}
+                          className="me-1"
+                        />
+                        <div className="it-brand-text ms-1 lh-1">
+                          <small
+                            className="text-primary d-block"
+                            style={{ fontSize: "0.75rem", minWidth: "181px" }}
+                          >
+                            <span className="d-block">Governo Italiano</span>
+                            <span className="d-block">
+                              Presidenza del Consiglio dei Ministri
+                            </span>
+                          </small>
+                        </div>
+                        <LinkTargetHint target="_blank" />
+                      </Link>
+                    </li>
 
-                  <div className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2">
-                    <Link
-                      prefetch={false}
-                      href="https://innovazione.gov.it/"
-                      title="Vai al sito del Dipartimento per la trasformazione digitale"
-                      className="d-flex align-items-center text-decoration-none"
-                      target="_blank"
-                    >
-                      <Image
-                        src="/images/logo-dipartimento.svg"
-                        alt="Logo Dipartimento per la trasformazione digitale"
-                        width={217}
-                        height={41}
-                      />
-                    </Link>
-                  </div>
+                    <li className="d-flex align-items-center mt-4 mb-4 mt-lg-2 mb-lg-2">
+                      <Link
+                        prefetch={false}
+                        href="https://innovazione.gov.it/"
+                        title="Vai al sito del Dipartimento per la trasformazione digitale"
+                        className="d-flex align-items-center text-decoration-none"
+                        target="_blank"
+                      >
+                        <Image
+                          src="/images/logo-dipartimento.svg"
+                          alt="Logo Dipartimento per la trasformazione digitale"
+                          width={217}
+                          height={41}
+                        />
+                        <LinkTargetHint target="_blank" />
+                      </Link>
+                    </li>
+                  </ul>
                 </div>
               </Col>
             </Row>
@@ -118,7 +125,8 @@ export default function Footer({ props }: { props: FooterQuery }) {
                   {/* <Icon icon="it-pa" /> */}
                   <Image
                     src="/images/site-logo_white.svg"
-                    alt="Logo PA digitale 2026"
+                    // Decorative: the site name follows as text.
+                    alt=""
                     width={49}
                     height={48}
                     className="me-1"
@@ -134,7 +142,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
             <Row>
               {linkColonna1.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna1}</div>
+                  <h2 className="h4">{titleColonna1}</h2>
                   <LinkList className="footer-list clearfix">
                     <LinkListItem
                       tag={Link}
@@ -158,7 +166,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkColonna2.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna2}</div>
+                  <h2 className="h4">{titleColonna2}</h2>
                   <LinkList className="footer-list clearfix">
                     {linkColonna2.map((link) => (
                       <LinkListItem
@@ -175,7 +183,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkColonna3.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna3}</div>
+                  <h2 className="h4">{titleColonna3}</h2>
                   <LinkList className="footer-list clearfix">
                     {linkColonna3.map((link) => (
                       <LinkListItem
@@ -192,10 +200,10 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkNewsletter && (
                 <Col className="pb-2 bg-dark bg-transparent" lg={3} md={6}>
-                  <div className="d-flex align-items-center gap-2 h4">
+                  <h2 className="d-flex align-items-center gap-2 h4">
                     <Icon color="white" icon="it-mail" />
                     Newsletter
-                  </div>
+                  </h2>
                   <p>Ricevi via email le novità di PA digitale 2026.</p>
                   <Button
                     tag={NoPrefetchLink}
@@ -205,7 +213,12 @@ export default function Footer({ props }: { props: FooterQuery }) {
                     href={linkNewsletter.slug ? `/${linkNewsletter.slug}` : "#"}
                     title={`Vai alla pagina: ${linkNewsletter.title || ""}`}
                   >
-                    <span>Iscriviti</span>
+                    <span>
+                      Iscriviti
+                      {/* "Iscriviti" alone is too generic for assistive
+                          technologies. */}
+                      <span className="visually-hidden"> alla newsletter</span>
+                    </span>
                   </Button>
                 </Col>
               )}
@@ -227,6 +240,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
             <li className="list-inline-item">
               <Link href={ACCESSIBILITY_STATEMENT_URL} target="_blank">
                 Dichiarazione di accessibilità
+                <LinkTargetHint target="_blank" />
               </Link>
             </li>
           </ul>

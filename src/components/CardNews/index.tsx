@@ -3,6 +3,7 @@ import { Icon } from "design-react-kit";
 import Link from "next/link";
 import type { ElementType } from "react";
 import type { NewsRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -61,6 +62,10 @@ export function CardNews({
             id={parentId && title ? `title-${parentId}-${id}` : undefined}
           >
             {title}
+            <LinkTargetHint
+              href={externalLink}
+              target={externalLink ? "_blank" : "_self"}
+            />
           </Link>
 
           {externalLink && (

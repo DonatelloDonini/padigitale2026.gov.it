@@ -3,11 +3,6 @@ import { NextResponse } from "next/server";
 
 // Tipi e costanti
 
-const API_BASE_URL = "https://api.padigitale2026.gov.it/api";
-
-type ACTION = "confirm" | "unsubscribe";
-type METHOD = "PUT" | "PATCH";
-
 export const HTTP_STATUS = {
   OK_RANGE_START: 200,
   OK_RANGE_END: 299,
@@ -71,30 +66,4 @@ export async function verifyConfirmationToken(
     }
     throw error;
   }
-}
-
-export async function makeApiRequest(
-  method: METHOD,
-  address: string,
-  action: ACTION,
-  uuid: string,
-  jwt?: string,
-): Promise<Response> {
-  const requestOptions: RequestInit = {
-    method: method,
-    headers: {
-      "Content-Type": "application/json",
-    },
-  };
-
-  if (jwt) {
-    requestOptions.body = JSON.stringify({ jwt });
-  }
-
-  console.log(`${API_BASE_URL}/users/${address}/${uuid}/${action}`);
-
-  return fetch(
-    `${API_BASE_URL}/users/${address}/${uuid}/${action}`,
-    requestOptions,
-  );
 }

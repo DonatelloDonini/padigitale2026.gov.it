@@ -26,3 +26,11 @@ export function withMatchedValuesOnly<THit extends Hit<BaseHit>>(
     },
   };
 }
+
+/**
+ * Returns the indexed content as plain text. CMS records store it as an array
+ * of chunks split between words, Salesforce announcements as a single string.
+ */
+export function contentText(content?: string | string[]): string {
+  return Array.isArray(content) ? content.join(" ") : (content ?? "");
+}

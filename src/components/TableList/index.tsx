@@ -1,7 +1,10 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
 import type { TableListRecord } from "@/graphql/generated";
+import { linkTargetHintText } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 import { TableListItem } from "./TableListItem";
 import { TableListLinkItem } from "./TableListLinkItem";
@@ -103,7 +106,7 @@ export function TableList({
               href={getButtonHref(button)}
               target={button.target || "_self"}
               title={getButtonTitle(button)}
-              aria-label={getButtonTitle(button)}
+              aria-label={`${getButtonTitle(button)}${linkTargetHintText(getButtonHref(button), button.target)}`}
             >
               {button.text}
               {button.icon && (

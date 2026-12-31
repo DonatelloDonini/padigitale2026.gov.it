@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { ElementType } from "react";
 import type { CardAttachmentRecord } from "@/graphql/generated";
 import { CardBadge } from "@/src/components/CardBadge";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
+import { describeFile } from "@/src/lib/files";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -31,6 +33,15 @@ export function CardAttachment({
     }
   } catch {}
 
+  // The link points to href when set, otherwise to the uploaded file.
+  const fileDescription = href
+    ? describeFile({ url: href })
+    : describeFile({
+        format: cmsAsset?.format,
+        size: cmsAsset?.size,
+        url: cmsAsset?.url,
+      });
+
   let targetLink = "_self";
   if (typeof target !== "undefined" && target !== null) {
     targetLink = target;
@@ -56,6 +67,13 @@ export function CardAttachment({
               className={cn("decoration-1")}
             >
               {title}
+              {fileDescription && (
+                <span className="visually-hidden">{`, ${fileDescription}`}</span>
+              )}
+              <LinkTargetHint
+                href={href || cmsAsset?.url}
+                target={targetLink}
+              />
             </Link>
           )}
           {!href && !cmsAsset?.url && (

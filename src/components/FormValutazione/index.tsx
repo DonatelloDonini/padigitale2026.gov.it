@@ -2,6 +2,7 @@
 
 import classNames from "classnames/bind";
 import {
+  Alert,
   Button,
   CardBody,
   CardTitle,
@@ -96,14 +97,14 @@ export function FormValutazione({ id }: { id: string }) {
           <div className="rounded shadow h-100 bg-white">
             <CardBody className="p-4 p-md-5">
               {status === "success" ? (
-                <div className="alert alert-success mb-0" role="alert">
+                <Alert color="success" fade={false} className="mb-0">
                   <h2 className="alert-heading h4">Feedback inviato!</h2>
                   <p>{message}</p>
                   <hr />
                   <Button color="primary" onClick={resetForm}>
                     Invia un altro feedback
                   </Button>
-                </div>
+                </Alert>
               ) : (
                 <>
                   <CardTitle tag="h2" id={id} className="h4 fw-semibold mb-0">
@@ -145,7 +146,9 @@ export function FormValutazione({ id }: { id: string }) {
                     disabled={isUseful === null}
                     onClick={() => toggleModal(!isOpen)}
                   >
-                    Invia
+                    {/* "Invia" alone is too generic for assistive
+                        technologies: name the button "Invia feedback". */}
+                    Invia<span className="visually-hidden"> feedback</span>
                   </Button>
                 </>
               )}
@@ -166,9 +169,9 @@ export function FormValutazione({ id }: { id: string }) {
         </ModalHeader>
         <ModalBody>
           {status === "error" && (
-            <div className="alert alert-danger mb-3" role="alert">
+            <Alert color="danger" fade={false} className="mb-3">
               {message}
-            </div>
+            </Alert>
           )}
           <Form>
             <TextArea
@@ -198,7 +201,13 @@ export function FormValutazione({ id }: { id: string }) {
             onClick={handleSubmit}
             disabled={status === "loading"}
           >
-            {status === "loading" ? "Invio in corso..." : "Invia"}
+            {status === "loading" ? (
+              "Invio in corso..."
+            ) : (
+              <>
+                Invia<span className="visually-hidden"> feedback</span>
+              </>
+            )}
           </Button>
         </ModalFooter>
       </Modal>

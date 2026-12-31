@@ -1,14 +1,12 @@
-import { type JsonValue, sendPostToBetterStack } from "@/lib/datocms";
 import { connectToSalesforce } from "@/lib/salesforce-auth";
 import type { ContentVersionPayload, InformazioneAvvisoPayload } from "./types";
 
 const version = "v57.0";
 
-async function readSalesforceResponse(
-  functionName: string,
-  payload: object,
-  response: Response,
-): Promise<JsonValue> {
+type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+async function readSalesforceResponse(response: Response): Promise<JsonValue> {
   const responseText = await response.text();
   let responseData: JsonValue;
   try {
@@ -17,21 +15,6 @@ async function readSalesforceResponse(
     console.log(error);
     responseData = null;
   }
-
-  await sendPostToBetterStack({
-    message: `${functionName} called`,
-    level: "info",
-    metadata: {
-      function: functionName,
-      payload: JSON.stringify(payload),
-      response: {
-        status: response.status,
-        statusText: response.statusText,
-        text: responseText,
-        data: responseData,
-      },
-    },
-  });
 
   const firstResult: JsonValue | undefined = Array.isArray(responseData)
     ? responseData[0]
@@ -77,11 +60,7 @@ export async function upsertFaqAggiornamenti(
       },
     );
 
-    return await readSalesforceResponse(
-      "upsertFaqAggiornamenti",
-      payload,
-      response,
-    );
+    return await readSalesforceResponse(response);
   } catch (error) {
     console.error(
       "Errore durante l'aggiornamento dei record in Salesforce:",
@@ -118,11 +97,7 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(
       },
     );
 
-    return await readSalesforceResponse(
-      "cancellazioneLineeGuidaFaqAggiornamenti",
-      payload,
-      response,
-    );
+    return await readSalesforceResponse(response);
   } catch (error) {
     console.error(
       "Errore durante la cancellazione dei record in Salesforce:",
@@ -151,11 +126,7 @@ export async function creazioneLineeGuida(record: ContentVersionPayload) {
       },
     );
 
-    return await readSalesforceResponse(
-      "creazioneLineeGuida",
-      record,
-      response,
-    );
+    return await readSalesforceResponse(response);
   } catch (error) {
     console.error(
       "Errore durante la creazione dei record in Salesforce:",

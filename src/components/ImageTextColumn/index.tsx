@@ -1,6 +1,8 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Col, Container, Row, Section } from "design-react-kit";
-import { type ResponsiveImageType, SRCImage } from "react-datocms";
+import { type ResponsiveImageType, RSCImage } from "react-datocms";
 import type { ImageTextColumnRecord } from "@/graphql/generated";
 import styles from "./index.module.scss";
 
@@ -64,7 +66,7 @@ export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {
           </Col>
           {image && (
             <Col className="pe-0 pe-md-3 mb-0 text-center" lg="6">
-              <SRCImage
+              <RSCImage
                 referrerPolicy="strict-origin-when-cross-origin"
                 data={image.responsiveImage as ResponsiveImageType}
                 sizes="(max-width: 991px) 100vw, 50vw"

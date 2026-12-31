@@ -1,5 +1,3 @@
-@use "../../styles/index" as *;
-
 .wrapper {
   min-height: 0;
   background-color: #f2f7fc;
@@ -26,7 +24,7 @@
     height: auto;
     max-width: none;
 
-    @include mb(lg) {
+    @media (min-width: 992px) {
       height: 100%;
       // width: auto;
       object-fit: cover;

@@ -1,13 +1,17 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Icon, Hero as SplitBannerComponent } from "design-react-kit";
 import Link from "next/link";
-import { SRCImage } from "react-datocms";
+import { RSCImage } from "react-datocms";
 import type { SplitBannerRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
+import { getButtonContext } from "@/src/lib/buttons";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
-// SRCImage sets width, height and max-width inline; unset them so that the
+// RSCImage sets width, height and max-width inline; unset them so that the
 // CSS module controls the image size without !important.
 const heroImageStyle = {
   width: undefined,
@@ -47,6 +51,7 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
     imgLeft,
     button,
   } = props;
+  const buttonContext = getButtonContext(button);
   return (
     <SplitBannerComponent
       className={cn(
@@ -83,6 +88,9 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
                 title={getButtonTitle(button)}
               >
                 {button.text}
+                {buttonContext && (
+                  <span className="visually-hidden">{` — ${buttonContext}`}</span>
+                )}
                 {button.icon && (
                   <Icon
                     className="my-0"
@@ -93,6 +101,10 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
                     padding
                   />
                 )}
+                <LinkTargetHint
+                  href={getButtonHref(button)}
+                  target={button.target || "_self"}
+                />
               </Link>
             )}
 
@@ -117,7 +129,7 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
           {/* Image */}
           {image?.responsiveImage && (
             <div className={"h-100 w-100"}>
-              <SRCImage
+              <RSCImage
                 referrerPolicy="strict-origin-when-cross-origin"
                 data={image?.responsiveImage}
                 imgClassName={cn("hero-image")}

@@ -6,5 +6,12 @@
   },
   "nix": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Bootstrap Italia 2.18.3 does not compile with Sass 2 (abs() on percentages, darken(), desaturate(), opacity()). Drop this rule when it does.",
+      "matchPackageNames": ["sass"],
+      "allowedVersions": "<2"
+    }
+  ]
 }

@@ -2,6 +2,7 @@ import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
 import type { CardMisuraRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -78,6 +79,7 @@ export function CardMisura({ props }: { props: CardMisuraRecord }) {
                           className="ms-2"
                         />
                       )}
+                      <LinkTargetHint href={link.href} target={link.target} />
                     </Link>
                   )}
                 </div>
@@ -157,9 +159,16 @@ export function CardMisura({ props }: { props: CardMisuraRecord }) {
                   >
                     BENEFICIARI
                   </small>
-                  <p className="fw-semibold h6 mb-0">
-                    {entiBeneficiari.map((ente) => ente.label).join(", ")}
-                  </p>
+                  {/* A real list so assistive technologies announce the
+                      number of beneficiaries; shown inline, comma-separated. */}
+                  <ul className="list-unstyled fw-semibold h6 mb-0">
+                    {entiBeneficiari.map((ente, index) => (
+                      <li key={ente.id} className="d-inline">
+                        {ente.label?.trim()}
+                        {index < entiBeneficiari.length - 1 && ", "}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
@@ -181,6 +190,7 @@ export function CardMisura({ props }: { props: CardMisuraRecord }) {
                         className="ms-2"
                       />
                     )}
+                    <LinkTargetHint href={button.href} target={button.target} />
                   </Link>
                 </div>
               )}

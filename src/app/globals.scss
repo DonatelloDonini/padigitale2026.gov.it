@@ -1,6 +1,7 @@
 @use "sass:map";
 
-@import "bootstrap-italia/src/scss/bootstrap-italia";
+// Bootstrap Italia without the per-component parts (see the file)
+@import "../styles/bootstrap-italia";
 
 :root {
   //  --background: #ffffff;
@@ -99,6 +100,86 @@ $utilities: (
   }
 }
 
+// Let the slim and center headers grow with the text instead of clipping it
+// or letting it overflow when users enlarge the text or its spacing (WCAG
+// 1.4.4, 1.4.12): bootstrap-italia gives them fixed heights, and Bootstrap
+// keeps the brand on one line. The minimum heights keep the default look.
+.it-header-slim-wrapper .navbar-brand {
+  white-space: normal;
+}
+
+@include media-breakpoint-up(lg) {
+  .it-header-slim-wrapper,
+  .it-header-slim-wrapper .it-header-slim-wrapper-content,
+  .it-header-slim-wrapper
+    .it-header-slim-wrapper-content
+    .it-header-slim-right-zone {
+    height: auto;
+    min-height: $header-slim-height;
+  }
+
+  .it-header-slim-wrapper {
+    // With the fixed height, the 48px row covered the wrapper's 1px bottom
+    // border. Keep it that way, so that the default height stays 48px.
+    .it-header-slim-wrapper-content {
+      margin-bottom: -1px;
+    }
+
+    // Stretch rather than size to a fixed height, so that its h-100 items
+    // and the login button follow the row height.
+    .it-header-slim-wrapper-content .it-header-slim-right-zone {
+      align-self: stretch;
+    }
+
+    // bootstrap-italia's 12px padding makes the button 48.875px tall, which
+    // the fixed height used to cut to 48px. Size the padding so that the
+    // button is 48px tall at the default text size, with the text where it
+    // was, and shrinks to 0 when the text is enlarged.
+    .btn-full {
+      // biome-ignore-start lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important padding
+      padding-block: max(
+        0px,
+        (#{$header-slim-height} - 1.555em) / 2
+      ) !important;
+      // biome-ignore-end lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important padding
+    }
+  }
+}
+
+// bootstrap-italia draws the focus ring 5px outside the element. In the slim
+// header, the brand and the login button span the whole 48px row from lg, so
+// the top of the page and the center header cut their ring on two sides
+// (WCAG 2.4.7).
+//
+// The brand text is still vertically centered with less padding: keep its
+// ring within the row.
+@include media-breakpoint-up(lg) {
+  .it-header-slim-wrapper .it-header-slim-wrapper-content a.navbar-brand {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+// The login button must fill the row: draw the same two-color ring inside it,
+// and the forced-colors outline too.
+.it-header-slim-wrapper .btn-full:focus:not([data-focus-mouse="true"]) {
+  // biome-ignore-start lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important focus ring
+  box-shadow:
+    inset 0 0 0 3px $focus-outline-color-out,
+    inset 0 0 0 5px $focus-outline-color-in !important;
+  outline-offset: -3px !important;
+  // biome-ignore-end lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important focus ring
+}
+
+.it-header-center-wrapper {
+  height: auto;
+  min-height: $header-center-max-height-mob;
+
+  @include media-breakpoint-up(lg) {
+    min-height: $header-center-max-height;
+  }
+}
+
 // NavScroll title is an h2 (heading order): mirror bootstrap-italia's
 // `.navbar.it-navscroll-wrapper h3` styles.
 .navbar.it-navscroll-wrapper .navscroll-title {
@@ -164,4 +245,11 @@ body:has(.back-to-top.back-to-top-show) {
 .list-inherit-type {
   font-size: inherit;
   line-height: inherit;
+}
+
+// Break words that are wider than their line, such as long email addresses or
+// headings with enlarged text, instead of letting them widen the page (WCAG
+// 1.4.4, 1.4.10, 1.4.12). Text that fits is not affected.
+body {
+  overflow-wrap: break-word;
 }

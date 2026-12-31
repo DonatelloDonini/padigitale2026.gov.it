@@ -64,11 +64,14 @@ export default function AgentforceMessaging() {
     return null;
   }
 
+  // lazyOnload: the chat loads once the page has loaded and the browser is
+  // idle. afterInteractive also preloads the script from <head>, so that it
+  // competed with the page's own stylesheet, fonts and images.
   return (
     <Script
       id="agentforce-embedded-messaging"
       src={`${AGENTFORCE_SITE_URL}/assets/js/bootstrap.min.js`}
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       onLoad={initEmbeddedMessaging}
       onError={(error) => {
         console.error("Error loading Embedded Messaging script: ", error);

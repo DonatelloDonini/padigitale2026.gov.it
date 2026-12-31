@@ -13,6 +13,7 @@ import {
   // LinkListItem,
 } from "design-react-kit";
 import Link from "next/link";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 
 export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
@@ -41,6 +42,7 @@ export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
                 target="_blank"
               >
                 Italia digitale 2026
+                <LinkTargetHint target="_blank" />
               </Link>
             </li>
             <li
@@ -55,6 +57,7 @@ export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
                 target="_blank"
               >
                 Italia domani - PNRR
+                <LinkTargetHint target="_blank" />
               </Link>
             </li>
           </ul>

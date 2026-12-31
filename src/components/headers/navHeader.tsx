@@ -1,34 +1,29 @@
 "use client";
-import { Collapse, Header, HeaderToggler, Icon, Nav } from "design-react-kit";
+import { Collapse, Header, Nav } from "design-react-kit";
 import { usePathname } from "next/navigation";
-import { type MouseEvent, useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { NavItem, NavLink } from "reactstrap";
 import type { HeaderQuery } from "@/graphql/generated";
 import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
-import { useBreakpoint } from "@/src/hooks/useViewport";
+import { useFocusTrap } from "@/src/hooks/useFocusTrap";
 
+// The main menu. Its open state lives in Header, which also renders the
+// mobile menu button (NavToggler) before the center header.
 export default function NavHeader({
   theme,
   props,
+  openNav,
+  onClose,
 }: {
   theme?: "dark" | "light";
   props: HeaderQuery;
+  openNav: boolean;
+  onClose: () => void;
 }) {
-  const [openNav, setOpenNav] = useState(false);
   const pathname = usePathname();
-  const isDesktop = useBreakpoint("lg");
 
-  // Links navigate client-side now, so the page no longer reloads: close the
-  // mobile menu whenever the route changes (also on back/forward).
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
-    setOpenNav(false);
-  }
-
-  useEffect(() => {
-    if (isDesktop) setOpenNav(false);
-  }, [isDesktop]);
+  // Keep Tab inside the open mobile menu and start on its first control.
+  useFocusTrap("nav1", openNav);
 
   // design-react-kit's track-focus marks mouse-focused elements with
   // data-focus-mouse, and bootstrap-italia hides the bottom bar of such nav
@@ -84,6 +79,16 @@ export default function NavHeader({
     return false;
   };
 
+  // Tell assistive technologies which link is active: "page" when it is the
+  // current page, "true" when the current page is inside its section.
+  const getAriaCurrent = (
+    slug: string | null | undefined,
+    allLinks: Array<{ slug?: string | null | undefined }>,
+  ) => {
+    if (!isActiveLinkSpecific(slug, allLinks)) return undefined;
+    return pathname === `/${slug}` ? "page" : "true";
+  };
+
   return (
     <>
       <style jsx global>{`
@@ -100,28 +105,15 @@ export default function NavHeader({
                   className="navbar navbar-expand-lg px-0"
                   aria-label="Navigazione principale"
                 >
-                  <HeaderToggler
-                    aria-controls="nav1"
-                    aria-label="Toggle navigation"
-                    isOpen={openNav}
-                    onClick={() => setOpenNav((open) => !open)}
-                    className="p-4"
-                  >
-                    <Icon icon="it-burger" />
-                  </HeaderToggler>
                   <Collapse
                     id="nav1"
                     isOpen={openNav}
                     header
                     navbar
-                    onOverlayClick={() => setOpenNav(false)}
+                    onOverlayClick={onClose}
                   >
                     <div className="menu-wrapper">
-                      <Nav
-                        navbar
-                        aria-label="Menu principale"
-                        className="w-100"
-                      >
+                      <Nav navbar className="w-100">
                         <NavItem>
                           <NavLink href="https://areariservata.padigitale2026.gov.it/Pa_digitale2026_avvisi">
                             <span className="fw-semibold">Avvisi</span>
@@ -140,11 +132,12 @@ export default function NavHeader({
                                 mainLinks,
                               )}
                               href={`/${link.slug || "#"}`}
+                              aria-current={getAriaCurrent(
+                                link.slug,
+                                mainLinks,
+                              )}
                             >
                               <span className="fw-semibold">{link.title}</span>
-                              {isActiveLinkSpecific(link.slug, mainLinks) && (
-                                <span className="visually-hidden">current</span>
-                              )}
                             </NavLink>
                           </NavItem>
                         ))}
@@ -165,14 +158,12 @@ export default function NavHeader({
                                 secondaryLinks,
                               )}
                               href={`/${link.slug || "#"}`}
-                            >
-                              <span className="fw-semibold">{link.title}</span>
-                              {isActiveLinkSpecific(
+                              aria-current={getAriaCurrent(
                                 link.slug,
                                 secondaryLinks,
-                              ) && (
-                                <span className="visually-hidden">current</span>
                               )}
+                            >
+                              <span className="fw-semibold">{link.title}</span>
                             </NavLink>
                           </NavItem>
                         ))}

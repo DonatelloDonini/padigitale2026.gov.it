@@ -29,6 +29,7 @@ import { Alert } from "@/src/components/Alert";
 import { CardsGrid } from "@/src/components/CardsGrid";
 import { CardsGridImages } from "@/src/components/CardsGridImages";
 import { ImagesGrid } from "@/src/components/ImagesGrid";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { Table } from "@/src/components/Table";
 import { TableListUpdates } from "@/src/components/TableListUpdates";
 import { VideoPlayer } from "@/src/components/VideoPlayer";
@@ -72,10 +73,16 @@ export function RichText({ props }: { props: RichTextProps }) {
                 color="primary"
                 icon="it-external-link"
                 size="sm"
-                title="Link esterno"
+                // Decorative: the hint below announces the external link.
+                title=""
                 padding
               />
             )}
+            <LinkTargetHint
+              href={node.url}
+              target={isExternal ? "_blank" : undefined}
+              external
+            />
           </Link>
         );
       },
@@ -119,6 +126,7 @@ export function RichText({ props }: { props: RichTextProps }) {
                 padding
               />
             )}
+            <LinkTargetHint href={record.href} target={record.target} />
           </Link>
         );
       case "ButtonRecord":
@@ -142,6 +150,7 @@ export function RichText({ props }: { props: RichTextProps }) {
                 padding
               />
             )}
+            <LinkTargetHint href={record.href} target={record.target} />
           </Link>
         );
       case "CardsGridGenericRecord":

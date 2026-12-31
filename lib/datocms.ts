@@ -61,7 +61,11 @@ const baseOptions = {
 function getOptions(referer: string) {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://padigitale2026.gov.it";
-  const refererUrl = `${baseUrl}/api/${referer}`;
+  // The referer ends up in an HTTP header, which only accepts byte strings:
+  // percent-encode anything outside printable ASCII (e.g. slugs from
+  // non-Latin URLs) so lookups of unknown pages return 404 instead of 500.
+  const safeReferer = referer.replace(/[^\x21-\x7e]+/g, encodeURIComponent);
+  const refererUrl = `${baseUrl}/api/${safeReferer}`;
 
   return {
     ...baseOptions,
@@ -75,14 +79,6 @@ function getOptions(referer: string) {
 // Original cached functions
 export const page = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "page called",
-      level: "info",
-      metadata: {
-        function: "page",
-        slug,
-      },
-    });
     return await executeQuery(PageDocument, {
       ...getOptions(`fn_name:page|slug:${slug}`),
       variables: {
@@ -99,14 +95,6 @@ export const page = unstable_cache(
 
 export const supporto = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "supporto called",
-      level: "info",
-      metadata: {
-        function: "supporto",
-        slug,
-      },
-    });
     return await executeQuery(SupportoDocument, {
       ...getOptions(`fn_name:supporto|slug:${slug}`),
       variables: {
@@ -123,14 +111,6 @@ export const supporto = unstable_cache(
 
 export const faq = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "faq called",
-      level: "info",
-      metadata: {
-        function: "faq",
-        slug,
-      },
-    });
     return await executeQuery(FaqDocument, {
       ...getOptions(`fn_name:faq|slug:${slug}`),
       variables: {
@@ -147,13 +127,6 @@ export const faq = unstable_cache(
 
 export const getSharedCollections = unstable_cache(
   async () => {
-    await sendPostToBetterStack({
-      message: "getSharedCollections called",
-      level: "info",
-      metadata: {
-        function: "getSharedCollections",
-      },
-    });
     return await executeQueryWithAutoPagination(
       SharedCollectionsDocument,
       getOptions(`fn_name:getSharedCollections`),
@@ -174,13 +147,6 @@ export const getSharedCollections = unstable_cache(
 
 export const getBreadcrumbTitles = unstable_cache(
   async () => {
-    await sendPostToBetterStack({
-      message: "getBreadcrumbTitles called",
-      level: "info",
-      metadata: {
-        function: "getBreadcrumbTitles",
-      },
-    });
     return await executeQueryWithAutoPagination(
       BreadcrumbTitlesDocument,
       getOptions(`fn_name:getBreadcrumbTitles`),
@@ -194,14 +160,6 @@ export const getBreadcrumbTitles = unstable_cache(
 
 export const news = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "news called",
-      level: "info",
-      metadata: {
-        function: "news",
-        slug,
-      },
-    });
     return await executeQuery(NewsDocument, {
       ...getOptions(`fn_name:news|slug:${slug}`),
       variables: {
@@ -218,14 +176,6 @@ export const news = unstable_cache(
 
 export const dati = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "dati called",
-      level: "info",
-      metadata: {
-        function: "dati",
-        slug,
-      },
-    });
     return await executeQuery(DatiDocument, {
       ...getOptions(`fn_name:dati|slug:${slug}`),
       variables: {
@@ -242,14 +192,6 @@ export const dati = unstable_cache(
 
 export const resource = unstable_cache(
   async (slug: string) => {
-    await sendPostToBetterStack({
-      message: "resource called",
-      level: "info",
-      metadata: {
-        function: "resource",
-        slug,
-      },
-    });
     return await executeQuery(ResourceDocument, {
       ...getOptions(`fn_name:resource|slug:${slug}`),
       variables: {
@@ -266,13 +208,6 @@ export const resource = unstable_cache(
 
 export const getFooter = unstable_cache(
   async () => {
-    await sendPostToBetterStack({
-      message: "getFooter called",
-      level: "info",
-      metadata: {
-        function: "getFooter",
-      },
-    });
     return await executeQuery(FooterDocument, getOptions(`fn_name:getFooter`));
   },
   ["getFooter"],
@@ -283,13 +218,6 @@ export const getFooter = unstable_cache(
 
 export const getHeader = unstable_cache(
   async () => {
-    await sendPostToBetterStack({
-      message: "getHeader called",
-      level: "info",
-      metadata: {
-        function: "getHeader",
-      },
-    });
     return await executeQuery(HeaderDocument, getOptions(`fn_name:getHeader`));
   },
   ["getHeader"],
@@ -325,13 +253,6 @@ async function fetchAllSitemapRecords(): Promise<SitemapRecord[]> {
 
 export const getSitemapPages = unstable_cache(
   async () => {
-    await sendPostToBetterStack({
-      message: "getSitemapPages called",
-      level: "info",
-      metadata: {
-        function: "getSitemapPages",
-      },
-    });
     return await fetchAllSitemapRecords();
   },
   ["getSitemapPages"],
@@ -342,14 +263,6 @@ export const getSitemapPages = unstable_cache(
 
 export const misura = unstable_cache(
   async (id: string) => {
-    await sendPostToBetterStack({
-      message: "msiura called",
-      level: "info",
-      metadata: {
-        function: "misura",
-        id,
-      },
-    });
     return await executeQuery(MisuraDocument, {
       ...getOptions(`fn_name:misura|id:${id}`),
       variables: {
@@ -366,14 +279,6 @@ export const misura = unstable_cache(
 
 export const update = unstable_cache(
   async (id: string) => {
-    await sendPostToBetterStack({
-      message: "update called",
-      level: "info",
-      metadata: {
-        function: "update",
-        id,
-      },
-    });
     return await executeQuery(UpdateDocument, {
       ...getOptions(`fn_name:update|id:${id}`),
       variables: {
@@ -390,14 +295,6 @@ export const update = unstable_cache(
 
 export const guideline = unstable_cache(
   async (id: string) => {
-    await sendPostToBetterStack({
-      message: "guideline called",
-      level: "info",
-      metadata: {
-        function: "update",
-        id,
-      },
-    });
     return await executeQuery(GuidelineDocument, {
       ...getOptions(`fn_name:guideline|id:${id}`),
       variables: {
@@ -414,14 +311,6 @@ export const guideline = unstable_cache(
 
 export const argomento = unstable_cache(
   async (id: string) => {
-    await sendPostToBetterStack({
-      message: "argomento called",
-      level: "info",
-      metadata: {
-        function: "argomento",
-        id,
-      },
-    });
     return await executeQuery(ArgomentoDocument, {
       ...getOptions(`fn_name:argomento|id:${id}`),
       variables: {
@@ -441,15 +330,6 @@ export async function pageWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await page(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "page called (no cache)",
-      level: "info",
-      metadata: {
-        function: "page",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(PageDocument, {
       ...getOptions(`fn_name:page|slug:${slug}`),
       variables: {
@@ -467,15 +347,6 @@ export async function supportoWithOption(
   if (useCache) {
     return await supporto(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "supporto called (no cache)",
-      level: "info",
-      metadata: {
-        function: "supporto",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(SupportoDocument, {
       ...getOptions(`fn_name:supporto|slug:${slug}`),
       variables: {
@@ -488,14 +359,6 @@ export async function supportoWithOption(
 
 // Slug lists for generateStaticParams (build time, auto-paginated, no cache).
 export async function getAllFaqsSlug() {
-  await sendPostToBetterStack({
-    message: "getAllFaqsSlug called (no cache)",
-    level: "info",
-    metadata: {
-      function: "getAllFaqsSlug",
-      useCache: false,
-    },
-  });
   return await executeQueryWithAutoPagination(
     AllFaqsSlugDocument,
     getOptions(`fn_name:getAllFaqsSlug`),
@@ -534,15 +397,6 @@ export async function faqWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await faq(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "faq called (no cache)",
-      level: "info",
-      metadata: {
-        function: "faq",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(FaqDocument, {
       ...getOptions(`fn_name:faq|slug:${slug}`),
       variables: {
@@ -557,15 +411,6 @@ export async function newsWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await news(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "news called (no cache)",
-      level: "info",
-      metadata: {
-        function: "news",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(NewsDocument, {
       ...getOptions(`fn_name:news|slug:${slug}`),
       variables: {
@@ -580,15 +425,6 @@ export async function datiWithOption(slug: string, useCache: boolean = true) {
   if (useCache) {
     return await dati(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "dati called (no cache)",
-      level: "info",
-      metadata: {
-        function: "dati",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(DatiDocument, {
       ...getOptions(`fn_name:dati|slug:${slug}`),
       variables: {
@@ -606,15 +442,6 @@ export async function resourceWithOption(
   if (useCache) {
     return await resource(slug);
   } else {
-    await sendPostToBetterStack({
-      message: "resource called (no cache)",
-      level: "info",
-      metadata: {
-        function: "resource",
-        slug,
-        useCache: false,
-      },
-    });
     return await executeQuery(ResourceDocument, {
       ...getOptions(`fn_name:resource|slug:${slug}`),
       variables: {
@@ -629,14 +456,6 @@ export async function getFooterWithOption(useCache: boolean = true) {
   if (useCache) {
     return await getFooter();
   } else {
-    await sendPostToBetterStack({
-      message: "getFooter called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getFooter",
-        useCache: false,
-      },
-    });
     return await executeQuery(FooterDocument, getOptions(`fn_name:getFooter`));
   }
 }
@@ -645,14 +464,6 @@ export async function getHeaderWithOption(useCache: boolean = true) {
   if (useCache) {
     return await getHeader();
   } else {
-    await sendPostToBetterStack({
-      message: "getHeader called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getHeader",
-        useCache: false,
-      },
-    });
     return await executeQuery(HeaderDocument, getOptions(`fn_name:getHeader`));
   }
 }
@@ -661,14 +472,6 @@ export async function getSitemapPagesWithOption(useCache: boolean = true) {
   if (useCache) {
     return await getSitemapPages();
   } else {
-    await sendPostToBetterStack({
-      message: "getSitemapPages called (no cache)",
-      level: "info",
-      metadata: {
-        function: "getSitemapPages",
-        useCache: false,
-      },
-    });
     return await fetchAllSitemapRecords();
   }
 }
@@ -677,15 +480,6 @@ export async function misuraWithOption(id: string, useCache: boolean = true) {
   if (useCache) {
     return await misura(id);
   } else {
-    await sendPostToBetterStack({
-      message: "misura called (no cache)",
-      level: "info",
-      metadata: {
-        function: "misura",
-        id,
-        useCache: false,
-      },
-    });
     return await executeQuery(MisuraDocument, {
       ...getOptions(`fn_name:misura|id:${id}`),
       variables: {
@@ -700,15 +494,6 @@ export async function updateWithOption(id: string, useCache: boolean = true) {
   if (useCache) {
     return await update(id);
   } else {
-    await sendPostToBetterStack({
-      message: "update called (no cache)",
-      level: "info",
-      metadata: {
-        function: "update",
-        id,
-        useCache: false,
-      },
-    });
     return await executeQuery(UpdateDocument, {
       ...getOptions(`fn_name:update|id:${id}`),
       variables: {
@@ -726,15 +511,6 @@ export async function guidelineWithOption(
   if (useCache) {
     return await guideline(id);
   } else {
-    await sendPostToBetterStack({
-      message: "guideline called (no cache)",
-      level: "info",
-      metadata: {
-        function: "guideline",
-        id,
-        useCache: false,
-      },
-    });
     return await executeQuery(GuidelineDocument, {
       ...getOptions(`fn_name:guideline|id:${id}`),
       variables: {
@@ -752,15 +528,6 @@ export async function argomentoWithOption(
   if (useCache) {
     return await argomento(id);
   } else {
-    await sendPostToBetterStack({
-      message: "argomento called (no cache)",
-      level: "info",
-      metadata: {
-        function: "argomento",
-        id,
-        useCache: false,
-      },
-    });
     return await executeQuery(ArgomentoDocument, {
       ...getOptions(`fn_name:argomento|id:${id}`),
       variables: {
@@ -813,95 +580,4 @@ export async function getAlgoliaFaq(id: string) {
       id: id,
     } as AlgoliaFaqQueryVariables,
   });
-}
-
-export type JsonValue =
-  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
-
-/**
- * Sends a log message to Better Stack with metadata and caller information
- * @param data - The log data object containing:
- *   - message: The main log message
- *   - level: Optional log level ('info', 'warning', 'error')
- *   - metadata: Optional additional metadata to include in the log
- * @returns Promise<boolean> - Returns true if the log was sent successfully, false otherwise
- */
-export async function sendPostToBetterStack(data: {
-  message: string;
-  level?: "info" | "warning" | "error";
-  metadata?: Record<string, JsonValue>;
-}) {
-  // Get Better Stack configuration from environment variables
-  const enable = process.env.BETTERSTACK_ENABLE === "true";
-  const url = process.env.BETTERSTACK_URL;
-  const token = process.env.BETTERSTACK_TOKEN;
-
-  // Return false if configuration is missing
-  if (!url || !token || !enable) {
-    return false;
-  }
-
-  // Format current timestamp in UTC
-  const now = new Date();
-  const dt = now
-    .toISOString()
-    .replace("T", " ")
-    .replace(/\.\d+Z$/, " UTC");
-
-  // Get caller information from stack trace
-  const stack = new Error().stack;
-
-  // Get all stack lines, skipping the first line (Error:)
-  const stackLines = stack?.split("\n").slice(1) || [];
-
-  // Find the first line that doesn't contain internal Next.js or Node.js paths
-  const relevantStack = stackLines
-    .map((line) => line.trim().replace("at ", ""))
-    .filter((line) => {
-      // Only filter out pure Node.js internals
-      const isInternal =
-        line.includes("node:async_hooks") ||
-        line.includes("AsyncLocalStorage") ||
-        line.includes("unstable-cache.js");
-      return !isInternal;
-    })
-    .slice(0, 6); // Take the first 6 relevant lines
-
-  // Clean up each line in the stack
-  const cleanStack = relevantStack.map(
-    (line) =>
-      line
-        .replace("webpack-internal:///(rsc)/", "")
-        .replace("webpack-internal:///(ssr)/", "")
-        .replace("./", ""), // Remove leading ./
-  );
-
-  // Prepare the log payload
-  const body = JSON.stringify({
-    message: data.message,
-    level: data.level || "info",
-    metadata: {
-      ...data.metadata,
-      environment: process.env.NODE_ENV,
-      timestamp: dt,
-      user: process.env.BETTERSTACK_USER,
-      callStack: cleanStack,
-    },
-  });
-
-  // Send the log to Better Stack
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body,
-  });
-
-  // Return true if the request was successful, false otherwise
-  if (!response.ok) {
-    return false;
-  }
-  return true;
 }

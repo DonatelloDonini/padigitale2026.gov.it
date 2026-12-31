@@ -32,93 +32,55 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       .replace(/(^-|-$)/g, "");
   }, []);
 
+  const getAccordionId = useCallback(
+    (index: number) =>
+      createSlug(items[index]?.titleMisura?.slug ?? index.toString()),
+    [createSlug, items],
+  );
+
   const [collapseElementOpen, setCollapseElement] = useState(
     items[0]?.titleMisura?.slug ? createSlug(items[0].titleMisura.slug) : "",
   );
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [isUserClick, setIsUserClick] = useState(false);
-  const [visibleCards, setVisibleCards] = useState<{ [key: string]: boolean }>(
-    {},
-  );
   const [statusMessageMisura, setStatusMessageMisura] = useState<string>("");
   const [statusMessageBeneficiario, setStatusMessageBeneficiario] =
     useState<string>("");
   const [selectedBeneficiario, setSelectedBeneficiario] = useState<string>("");
   const [selectedMisura, setSelectedMisura] = useState<string>("");
 
-  const updateVisibleCards = useCallback(() => {
-    const newVisibleCards: { [key: string]: boolean } = {};
-    items.forEach((item, index) => {
-      const accordionId = createSlug(
-        item.titleMisura?.slug ?? index.toString(),
-      );
-      const hasVisibleCards = item.resources?.some((resource) => {
-        const element = document.querySelector(
-          `[data-beneficiari="${resource.entiBeneficiari
-            ?.map((b) =>
-              b.label
-                ?.toLowerCase()
-                .replace(/à/g, "a")
-                .replace(/è/g, "e")
-                .replace(/ì/g, "i")
-                .replace(/ò/g, "o")
-                .replace(/ù/g, "u")
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, ""),
-            )
-            .join(" ")}"]`,
-        );
-        return !element?.classList.contains("d-none");
-      });
-      newVisibleCards[accordionId] = hasVisibleCards;
-    });
-    setVisibleCards(newVisibleCards);
-  }, [createSlug, items]);
+  const matchesBeneficiario = (
+    resource: AccordionsFilterRecord["items"][number]["resources"][number],
+  ) =>
+    selectedBeneficiario === "" ||
+    resource.entiBeneficiari.some(
+      (b) => createSlug(b.label || "") === selectedBeneficiario,
+    );
 
   const handleChangeMisura = (selectedOption: string) => {
     setSelectedMisura(selectedOption);
-    const accordions = document.querySelectorAll(".accordion");
+    // Open the accordion of the selected measure, or the first one if no
+    // measure is selected
+    if (selectedOption === "") {
+      setCollapseElement(createSlug(items[0]?.titleMisura?.slug ?? ""));
+    } else {
+      const index = items.findIndex(
+        (item) => item.titleMisura?.id === selectedOption,
+      );
+      setCollapseElement(index === -1 ? "" : getAccordionId(index));
+    }
 
     // Update status message for screen readers
     if (selectedOption === "") {
       setStatusMessageMisura("Tutte le misure sono visibili");
     } else {
       const selectedMisura = misuras.allMisuras.find(
-        (misura) => createSlug(misura.label || "") === selectedOption,
+        (misura) => misura.id === selectedOption,
       );
       setStatusMessageMisura(
         `Contenuti filtrati per misura: ${selectedMisura?.label || ""}`,
       );
     }
-
-    accordions.forEach((accordion, index) => {
-      if (index === 0) {
-        // First accordion is always visible
-        accordion.classList.remove("d-none");
-
-        if (!selectedOption) {
-          // If no measure is selected, keep first accordion open
-          setCollapseElement(createSlug(items[0]?.titleMisura?.slug ?? ""));
-        } else {
-          // If a measure is selected, close first accordion
-          setCollapseElement("");
-        }
-      } else if (!selectedOption) {
-        // If no measure is selected, show all accordions
-        accordion.classList.remove("d-none");
-      } else {
-        const accordionSlug = createSlug(items[index]?.titleMisura?.slug ?? "");
-        if (accordionSlug === selectedOption) {
-          // Show and open the selected accordion
-          accordion.classList.remove("d-none");
-          setCollapseElement(accordionSlug);
-        } else {
-          // Hide other accordions
-          accordion.classList.add("d-none");
-        }
-      }
-    });
-    updateVisibleCards();
   };
 
   const handleChangeBeneficiario = (selectedOption: string) => {
@@ -134,60 +96,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
         `Contenuti filtrati per beneficiario: ${selectedEnte?.label || ""}`,
       );
     }
-
-    // Filter management
-    const elements = document.querySelectorAll("[data-beneficiari]");
-    elements.forEach((element) => {
-      if (!selectedOption) {
-        // If no value is selected, show all elements
-        element.classList.remove("d-none");
-      } else {
-        const beneficiari =
-          element.getAttribute("data-beneficiari")?.split(" ") || [];
-        if (beneficiari.includes(selectedOption)) {
-          element.classList.remove("d-none");
-        } else {
-          element.classList.add("d-none");
-        }
-      }
-    });
-
-    // --- LOGICA AGGIUNTA: nascondi accordion senza risultati se Misura è "" e beneficiario selezionato ---
-    const misuraSelect = document.getElementById(
-      "select-misura",
-    ) as HTMLSelectElement;
-    const selectedMisura = misuraSelect ? misuraSelect.value : "";
-    const accordions = document.querySelectorAll(".accordion");
-    if (selectedMisura === "" && selectedOption !== "") {
-      accordions.forEach((accordion, index) => {
-        if (index === 0) {
-          // Primo accordion sempre visibile
-          accordion.classList.remove("d-none");
-        } else {
-          // Controlla se ci sono risorse visibili in questo accordion
-          const visibleResources = accordion.querySelectorAll(
-            "[data-beneficiari]:not(.d-none)",
-          );
-          if (visibleResources.length === 0) {
-            accordion.classList.add("d-none");
-          } else {
-            accordion.classList.remove("d-none");
-          }
-        }
-      });
-    } else if (selectedOption === "") {
-      // Se beneficiario torna su "", mostra tutti gli accordion
-      accordions.forEach((accordion) => {
-        accordion.classList.remove("d-none");
-      });
-    }
-
-    updateVisibleCards();
   };
-
-  useEffect(() => {
-    updateVisibleCards();
-  }, [updateVisibleCards]);
 
   // Scroll automatico all'apertura di un accordion
   useEffect(() => {
@@ -230,17 +139,10 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                 .filter(
                   (misura) =>
                     misura.label !== "Risorse generali" &&
-                    items.some(
-                      (item) =>
-                        createSlug(item.titleMisura?.label || "") ===
-                        createSlug(misura.label || ""),
-                    ),
+                    items.some((item) => item.titleMisura?.id === misura.id),
                 )
                 .map((misura) => (
-                  <option
-                    key={misura.id}
-                    value={misura.label ? createSlug(misura.label) : ""}
-                  >
+                  <option key={misura.id} value={misura.id}>
                     {misura.label}
                   </option>
                 ))}
@@ -297,26 +199,18 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       <div className="row">
         <div className="col-12 it-page-sections-container">
           {items.map((item, index) => {
-            // Logica per mostrare/nascondere gli accordion in base ai filtri
-            if (
-              selectedMisura === "" &&
-              selectedBeneficiario !== "" &&
-              index !== 0
-            ) {
-              // Mostra solo gli accordion che hanno almeno una risorsa visibile per il beneficiario selezionato
-              const hasVisibleResource = item.resources?.some((resource) =>
-                resource.entiBeneficiari?.some(
-                  (b) => createSlug(b.label || "") === selectedBeneficiario,
-                ),
-              );
-              if (!hasVisibleResource) {
-                return null;
-              }
+            const accordionId = getAccordionId(index);
+            const visibleResources = item.resources.filter(matchesBeneficiario);
+            // Il primo accordion (risorse generali) è sempre visibile. Gli
+            // altri devono corrispondere alla misura selezionata o, se non ce
+            // n'è una, avere almeno una risorsa per il beneficiario.
+            if (index !== 0) {
+              const isVisible =
+                selectedMisura !== ""
+                  ? item.titleMisura?.id === selectedMisura
+                  : selectedBeneficiario === "" || visibleResources.length > 0;
+              if (!isVisible) return null;
             }
-            // Gli altri casi: mostra normalmente
-            const accordionId = createSlug(
-              item.titleMisura?.slug ?? index.toString(),
-            );
             const isActive = collapseElementOpen === accordionId;
             return (
               <Accordion
@@ -353,64 +247,28 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                     className={cn("custom-accordion-body")}
                     active={isActive}
                   >
-                    {item.resources && (
-                      <>
-                        <ul
-                          className={"row list-unstyled list-inherit-type mb-0"}
+                    <ul className={"row list-unstyled list-inherit-type mb-0"}>
+                      {visibleResources.map((resource) => (
+                        <li
+                          key={resource.id}
+                          className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
                         >
-                          {item.resources.map((resource) => {
-                            // Mostra solo le risorse che corrispondono al beneficiario selezionato (se presente)
-                            if (
-                              selectedBeneficiario !== "" &&
-                              selectedMisura === "" &&
-                              !resource.entiBeneficiari?.some(
-                                (b) =>
-                                  createSlug(b.label || "") ===
-                                  selectedBeneficiario,
-                              )
-                            ) {
-                              return null;
-                            }
-                            return (
-                              <li
-                                key={resource.id}
-                                className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
-                                data-beneficiari={resource.entiBeneficiari
-                                  ?.map((b) =>
-                                    b.label
-                                      ?.toLowerCase()
-                                      .replace(/à/g, "a")
-                                      .replace(/è/g, "e")
-                                      .replace(/ì/g, "i")
-                                      .replace(/ò/g, "o")
-                                      .replace(/ù/g, "u")
-                                      .replace(/[^a-z0-9]+/g, "-")
-                                      .replace(/(^-|-$)/g, ""),
-                                  )
-                                  .join(" ")}
-                              >
-                                <CardResource
-                                  TitleTag={"h3"}
-                                  props={resource}
-                                />
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        {!visibleCards[accordionId] && (
-                          <div className="row">
-                            <div
-                              className="col-12 py-1"
-                              role="status"
-                              aria-live="polite"
-                            >
-                              <p className="h5 text-muted">
-                                Nessun risultato trovato con i filtri attuali
-                              </p>
-                            </div>
-                          </div>
-                        )}
-                      </>
+                          <CardResource TitleTag={"h3"} props={resource} />
+                        </li>
+                      ))}
+                    </ul>
+                    {visibleResources.length === 0 && (
+                      <div className="row">
+                        <div
+                          className="col-12 py-1"
+                          role="status"
+                          aria-live="polite"
+                        >
+                          <p className="h5 text-muted">
+                            Nessun risultato trovato con i filtri attuali
+                          </p>
+                        </div>
+                      </div>
                     )}
                   </AccordionBody>
                 </AccordionItem>

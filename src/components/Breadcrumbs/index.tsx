@@ -38,7 +38,9 @@ export function Breadcrumbs({
               >
                 {item.title}
               </Link>
+              {/* Decorative: the ordered list already conveys the path. */}
               <span
+                aria-hidden="true"
                 className={cn("separator mb-0", {
                   "text-secondary": lightTheme,
                   "text-white": !lightTheme,

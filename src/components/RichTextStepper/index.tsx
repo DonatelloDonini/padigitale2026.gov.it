@@ -19,6 +19,7 @@ import type {
 import { Alert } from "@/src/components/Alert";
 import { CardAttachment } from "@/src/components/CardAttachment";
 import { ImagesGrid } from "@/src/components/ImagesGrid";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { VideoPlayer } from "@/src/components/VideoPlayer";
 import { Immagine } from "../Immagine";
 import styles from "./index.module.scss";
@@ -65,10 +66,16 @@ export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
                 color="primary"
                 icon="it-external-link"
                 size="sm"
-                title="Link esterno"
+                // Decorative: the hint below announces the external link.
+                title=""
                 padding
               />
             )}
+            <LinkTargetHint
+              href={node.url}
+              target={isExternal ? "_blank" : undefined}
+              external
+            />
           </Link>
         );
       },
@@ -108,6 +115,7 @@ export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
                 padding
               />
             )}
+            <LinkTargetHint href={record.href} target={record.target} />
           </Link>
         );
       case "CardAttachmentRecord":
@@ -137,6 +145,7 @@ export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
                 padding
               />
             )}
+            <LinkTargetHint href={record.href} target={record.target} />
           </Link>
         );
       case "VideoPlayerRecord":

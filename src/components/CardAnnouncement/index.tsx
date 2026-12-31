@@ -4,6 +4,7 @@ import classNames from "classnames/bind";
 import { Badge, Chip, ChipLabel, Icon } from "design-react-kit";
 import Link from "next/link";
 import type { ElementType } from "react";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -86,6 +87,7 @@ export function CardAnnouncement({
               className={cn("decoration-1")}
             >
               {titolo}
+              <LinkTargetHint href={href} target={targetLink} />
             </Link>
           )}
           {!href && (

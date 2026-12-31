@@ -1,14 +1,18 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Hero as HeroComponent, HeroTitle, Icon } from "design-react-kit";
 import Link from "next/link";
-import { SRCImage } from "react-datocms";
+import { RSCImage } from "react-datocms";
 import type { HeroRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
+import { getButtonContext } from "@/src/lib/buttons";
 import { Breadcrumbs } from "../Breadcrumbs";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
-// SRCImage sets width, height and max-width inline; unset them so that the
+// RSCImage sets width, height and max-width inline; unset them so that the
 // CSS module controls the image size without !important.
 const heroImageStyle = {
   width: undefined,
@@ -48,6 +52,10 @@ export function Hero({ props }: { props: HeroRecord }) {
     image,
     updateDate,
   } = props;
+  const buttonContext = getButtonContext(button);
+  const buttonContextText = buttonContext && (
+    <span className="visually-hidden">{` — ${buttonContext}`}</span>
+  );
   return (
     <HeroComponent className={cn("wrapper", { "light-theme": lightTheme })}>
       <div
@@ -100,6 +108,7 @@ export function Hero({ props }: { props: HeroRecord }) {
                     title={getButtonTitle(button)}
                   >
                     {button.text}
+                    {buttonContextText}
                     {button.icon && (
                       <Icon
                         className="my-0"
@@ -110,6 +119,10 @@ export function Hero({ props }: { props: HeroRecord }) {
                         padding
                       />
                     )}
+                    <LinkTargetHint
+                      href={getButtonHref(button)}
+                      target={button.target || "_self"}
+                    />
                   </Link>
                 ) : (
                   <Link
@@ -120,6 +133,7 @@ export function Hero({ props }: { props: HeroRecord }) {
                     title={getButtonTitle(button)}
                   >
                     {button.text}
+                    {buttonContextText}
                     {button.icon && (
                       <Icon
                         className="my-0"
@@ -130,6 +144,10 @@ export function Hero({ props }: { props: HeroRecord }) {
                         padding
                       />
                     )}
+                    <LinkTargetHint
+                      href={getButtonHref(button)}
+                      target={button.target || "_self"}
+                    />
                   </Link>
                 )}
               </div>
@@ -153,7 +171,7 @@ export function Hero({ props }: { props: HeroRecord }) {
           {/* Image */}
           {image?.responsiveImage && (
             <div className={"h-100 w-100"}>
-              <SRCImage
+              <RSCImage
                 referrerPolicy="strict-origin-when-cross-origin"
                 data={image?.responsiveImage}
                 imgClassName={cn("hero-image")}

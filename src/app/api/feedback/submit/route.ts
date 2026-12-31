@@ -4,6 +4,8 @@ import { createClient } from "redis";
 import { z } from "zod/v4";
 
 const redis = createClient({ url: process.env.REDIS_URL });
+// Without a listener, a connection error would crash the process.
+redis.on("error", (error) => console.error("Redis error", error));
 await redis.connect();
 
 // TODO: Muovere in env var?
@@ -57,13 +59,16 @@ export async function POST(request: NextRequest) {
   const ip = getIP(request);
   const key = `rate_limit:${ip}`;
 
-  const count = await redis.incr(key);
-
-  if (count === 1) {
-    await redis.expire(key, WINDOW_SECONDS);
-  }
-
-  const ttl = await redis.ttl(key);
+  // SET NX EX creates the key with its expiry, INCR keeps it.
+  const [, count, ttl] = await redis
+    .multi()
+    .set(key, 0, {
+      condition: "NX",
+      expiration: { type: "EX", value: WINDOW_SECONDS },
+    })
+    .incr(key)
+    .ttl(key)
+    .execTyped();
   const remaining = Math.max(RATE_LIMIT - count, 0);
 
   const headers = new Headers({

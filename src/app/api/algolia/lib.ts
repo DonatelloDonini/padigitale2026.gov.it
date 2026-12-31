@@ -84,7 +84,7 @@ export function compressText(text: string): string {
   const patterns = {
     urls: /https?:\/\/[^\s]+/g,
     emails: /[\w.-]+@[\w.-]+\.\w+/g,
-    numbers: /\d+/g,
+    numbers: /\d/,
     punctuation: /[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/g,
     extraSpaces: /\s+/g,
   };
@@ -158,6 +158,9 @@ export function joinText(...parts: (string | null | undefined)[]): string {
 
 /**
  * Divide una stringa in un array di chunk di lunghezza massima specificata
+ * (tagliando solo tra una parola e l'altra: una parola spezzata in due chunk
+ * non si troverebbe più cercandola; solo le parole più lunghe di maxLength
+ * vengono spezzate)
  * @param text - La stringa da suddividere
  * @param maxLength - La lunghezza massima di ogni chunk
  * @returns Array di TextChunk contenenti le sottostringhe di lunghezza massima specificata
@@ -169,11 +172,23 @@ export function splitStringToChunks(text: string, maxLength: number): string[] {
   }
 
   const result: string[] = [];
-  let remainingText = text;
+  let chunk = "";
 
-  while (remainingText.length > 0) {
-    result.push(remainingText.slice(0, maxLength));
-    remainingText = remainingText.slice(maxLength);
+  for (const word of text.split(/\s+/)) {
+    for (let start = 0; start < word.length; start += maxLength) {
+      const piece = word.slice(start, start + maxLength);
+      if (!chunk) {
+        chunk = piece;
+      } else if (chunk.length + 1 + piece.length <= maxLength) {
+        chunk += ` ${piece}`;
+      } else {
+        result.push(chunk);
+        chunk = piece;
+      }
+    }
+  }
+  if (chunk) {
+    result.push(chunk);
   }
 
   return result;

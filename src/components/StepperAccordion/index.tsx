@@ -56,10 +56,7 @@ export function StepperAccordion({
                 })}
                 id={`label${stepperStepRecord.id}`}
               >
-                <span
-                  aria-hidden={true}
-                  className={"accordion-button-order lh-sm"}
-                >
+                <span className={"accordion-button-order lh-sm"}>
                   {idx + 1}
                 </span>
                 <span className={"accordion-button-text lh-sm"}>

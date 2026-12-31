@@ -1,0 +1,10 @@
+// Below lg, bootstrap-italia places the navbar halfway down the header and
+// shifts it up by a fixed 22px: once the text is enlarged, the button (whose
+// padding is in rem) grows and drops below the logos. Center it instead.
+// The selector outweighs bootstrap-italia's
+// `.it-header-wrapper .it-nav-wrapper .it-header-navbar-wrapper`.
+:global(.it-header-wrapper .it-nav-wrapper)
+  .wrapper:global(.it-header-navbar-wrapper) {
+  margin-top: 0;
+  transform: translateY(-50%);
+}

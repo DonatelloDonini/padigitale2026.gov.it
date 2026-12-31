@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Col, Container, Row, Section } from "design-react-kit";
 import type { TextColumnRecord } from "@/graphql/generated";
